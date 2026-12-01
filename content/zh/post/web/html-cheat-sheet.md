@@ -11,12 +11,12 @@ categories:
   - web
 ---
 
-只记写法与易错点。标签定义以 MDN 为准[^1]。
+标签定义以 MDN[^1] 为准，部分表述参考 Coddy[^2]。
 
 ## 文档骨架
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
@@ -25,47 +25,48 @@ categories:
     <title>页面标题</title>
     <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
   </head>
   <body>
-    ...
+    <!-- 页面内容 -->
   </body>
 </html>
 ```
 
-- `<!doctype html>`：标准模式，放首行。
-- `lang`：页面语言，影响翻译与朗读。
-- `charset`：UTF-8，放 `head` 最前。
-- `viewport`：移动端布局。
+- `<!DOCTYPE html>`：声明文档为 HTML5，放首行；case-insensitive。
+- `lang`：写在 `<html>` 上，影响翻译、朗读与字体回退。
+- `charset`：UTF-8 放 `<head>` 最前，保证后续非 ASCII 内容正确解码。
+- `viewport`：移动端布局必备。
 - `description`：搜索结果摘要；`keywords` 已被主流搜索引擎忽略，可省。
-- `author`：作者信息，可选。
 - `title`：标签页与搜索结果标题，每页唯一。
+- `favicon` 用 `rel="icon"`；脚本加 `defer`：不阻塞解析，DOM 就绪后按顺序执行。
 
 ## 文本
 
 ### 标题
 
-`h1` 每页一个，`h2`–`h6` 按层级递进，不跳级。
+每页一个 `h1`；`h2`–`h6` 按层级递进，不跳级。标题表达结构，字号交给 CSS。
 
 ### 行内语义
 
-| 元素              | 用途           | 示例                              |
-| :---------------- | :------------- | :-------------------------------- |
-| `<strong>`        | 重要           | `<strong>重要</strong>`           |
-| `<em>`            | 强调           | `<em>强调</em>`                   |
-| `<b>`             | 加粗，无语义   | `<b>加粗</b>`                     |
-| `<i>`             | 斜体，无语义   | `<i>斜体</i>`                     |
-| `<mark>`          | 高亮           | `<mark>高亮</mark>`               |
-| `<s>`             | 已过时         | `<s>旧价</s>`                     |
-| `<del>`           | 已删除         | `<del>删除</del>`                 |
-| `<ins>`           | 已插入         | `<ins>插入</ins>`                 |
-| `<u>`             | 下划线，无语义 | `<u>下划线</u>`                   |
-| `<small>`         | 小字           | `<small>小字</small>`             |
-| `<sup>` / `<sub>` | 上标 / 下标    | `x<sup>2</sup>`、`H<sub>2</sub>O` |
-| `<kbd>`           | 键盘输入       | `<kbd>Ctrl</kbd>`                 |
-| `<samp>`          | 程序输出       | `<samp>OK</samp>`                 |
-| `<var>`           | 变量名         | `<var>x</var>`                    |
-| `<code>`          | 行内代码       | `<code>npm i</code>`              |
-| `<pre>`           | 预格式化文本   | 代码块                            |
+| 元素              | 用途                           | 示例                              |
+| :---------------- | :----------------------------- | :-------------------------------- |
+| `<strong>`        | 重要                           | `<strong>重要</strong>`           |
+| `<em>`            | 强调                           | `<em>强调</em>`                   |
+| `<b>`             | 引起注意，无额外语义           | `<b>加粗</b>`                     |
+| `<i>`             | 惯用文体/术语，无强调语义      | `<i>斜体</i>`                     |
+| `<mark>`          | 高亮                           | `<mark>高亮</mark>`               |
+| `<s>`             | 不再准确或相关                 | `<s>旧价</s>`                     |
+| `<del>`           | 已删除                         | `<del>删除</del>`                 |
+| `<ins>`           | 已插入                         | `<ins>插入</ins>`                 |
+| `<u>`             | 标注文本（专有名词、拼写错误） | `<u>下划线</u>`                   |
+| `<small>`         | 旁注、免责声明等小字           | `<small>小字</small>`             |
+| `<sup>` / `<sub>` | 上标 / 下标                    | `x<sup>2</sup>`、`H<sub>2</sub>O` |
+| `<kbd>`           | 键盘输入                       | `<kbd>Ctrl</kbd>`                 |
+| `<samp>`          | 程序输出                       | `<samp>OK</samp>`                 |
+| `<var>`           | 变量名                         | `<var>x</var>`                    |
+| `<code>`          | 行内代码                       | `<code>npm i</code>`              |
+| `<pre>`           | 预格式化文本                   | `<pre><code>…</code></pre>`       |
 
 ### 引用与联系
 
@@ -81,7 +82,7 @@ categories:
 <address>主大街 67 号</address>
 ```
 
-`q` 自动加引号；`cite` 属性只存来源 URL，不显示；`<cite>` 元素显示作品名；`address` 表示联系信息。
+`q` 自动加引号；`blockquote` / `q` 的 `cite` 只记录来源 URL、不显示；`<cite>` 元素才显示作品名；`address` 表联系信息，不是普通地址排版。
 
 ### 代码
 
@@ -93,7 +94,7 @@ categories:
 }</code></pre>
 ```
 
-`pre` 保留空格与换行；代码里的 `<` 写成 `&lt;`。
+`pre` 保留空格与换行，常与 `code` 搭配；代码中的 `<` 和 `&` 分别写成 `&lt;` 和 `&amp;`。
 
 ### 时间、数据与其他
 
@@ -108,14 +109,14 @@ Supercalifragilistic<wbr />expialidocious
 ```
 
 - `wbr` 只给浏览器换行机会，不强制换行。
-- `rp` 是不支持 `ruby` 的浏览器回退。
+- `rp` 是不支持 `ruby` 的浏览器回退括号。
 - `bdo dir="rtl"` 覆盖文字方向。
 - `time` 的 `datetime` 与 `data` 的 `value` 都是机器可读值。
-- `abbr` 用 `title` 给全称；`dfn` 标记术语首次定义。
+- `abbr` 用 `title` 给全称；`dfn` 标记术语的定义实例（定义文本写在最近的祖先元素里）。
 
 ### 换行与分隔
 
-`br` 只用于强制换行，间距交给 CSS；`hr` 表示主题切换。
+`br` 只用于诗歌、地址等强制换行，间距交给 CSS；`hr` 表示段落间的主题分隔。
 
 ## 列表
 
@@ -138,7 +139,7 @@ Supercalifragilistic<wbr />expialidocious
 </menu>
 ```
 
-- `ol` 的 `type` 可取 `1`、`a`、`A`、`i`、`I`。
+- `ol` 的 `type` 可取 `1`、`a`、`A`、`i`、`I`；另可用 `start` 设起始值、`reversed` 倒序。
 - `menu` 表示命令列表，结构同 `ul`。
 
 ## 表格
@@ -172,28 +173,28 @@ Supercalifragilistic<wbr />expialidocious
   <tfoot>
     <tr>
       <td colspan="4">平均分</td>
-      <td>259.7</td>
+      <td>255</td>
     </tr>
   </tfoot>
 </table>
 ```
 
-- `caption` 是第一个子元素；`colgroup` 在 `caption` 后、`thead` 前。
+- `caption` 是第一个子元素；`colgroup` 紧跟其后，在 `thead` 前。
 - `th` 加 `scope="col"` / `scope="row"`。
 - `colspan` 合并列，`rowspan` 合并行。
-- `border` 属性废弃，边框用 CSS；表格只放数据。
+- `border` 属性已废弃，边框用 CSS；表格只放数据，布局不要用表格。
 
 ## 链接
 
 ```html
 <a href="https://example.org">外链</a>
-<a href="https://example.org" target="_blank" rel="noopener">新标签页</a>
+<a href="https://example.org" target="_blank" rel="noopener noreferrer">新标签页</a>
 <a href="mailto:hi@example.com?subject=Hello">邮件</a>
 <a href="tel:+8613800000000">电话</a>
 <a href="#forms">页内锚点</a>
 ```
 
-`target="_blank"` 配 `rel="noopener"`；链接文本写目标，不写「点击这里」。
+`target="_blank"` 配 `rel="noopener noreferrer"`（至少要有 `noopener`）；链接文本写目标，不写「点击这里」。
 
 ## 图片
 
@@ -215,6 +216,7 @@ Supercalifragilistic<wbr />expialidocious
 - `alt` 必填；装饰图写 `alt=""`。`title` 只作补充提示。
 - `width` / `height` 预留比例，防止布局抖动。
 - `source` 自上而下匹配 `media` 与 `type`；最后的 `img` 兜底，承载 `alt` 与尺寸。
+- 单个 `img` 用 `srcset` + `sizes` 按 DPR / 视口选图；首屏大图别加 `loading="lazy"`。
 
 ## 音频、视频与嵌入
 
@@ -241,8 +243,8 @@ Supercalifragilistic<wbr />expialidocious
 
 - `source` 按顺序选第一个支持的 `type`；`ogg` 免专利，`mp3` 兼容更广。
 - 后备文本写在不支持时显示的位置。
-- `iframe` 必须有描述性 `title`；`loading="lazy"` 延迟加载。
-- `preload="metadata"` 只取时长，`auto` 会预加载全部。
+- `iframe` 必须有描述性 `title`，需要时用 `sandbox` 限制权限；`loading="lazy"` 延迟加载。
+- `preload="metadata"` 只取元数据，`auto` 会预加载全部；自动播放须配合 `muted`。
 
 图像映射：
 
@@ -277,28 +279,28 @@ Supercalifragilistic<wbr />expialidocious
 ```
 
 - `action` 提交地址，`method` 为 `get` / `post`。
-- `label` 的 `for` 对应控件的 `id`；`name` 是提交时的键名。
+- `label` 的 `for` 对应控件的 `id`；也可直接把控件包在 `label` 里。`name` 是提交时的键名，缺失不提交。
 - 演示页可用 JavaScript 的 `preventDefault()` 拦截提交。
 
 ### 输入类型
 
-| `type`                        | 用途         | 关键属性                               |
-| :---------------------------- | :----------- | :------------------------------------- |
-| `text`                        | 单行文本     | `placeholder`、`required`、`minlength` |
-| `email`                       | 邮箱         | 浏览器校验格式                         |
-| `password`                    | 密码         | 输入掩码                               |
-| `number`                      | 数字         | `min`、`max`、`step`                   |
-| `radio`                       | 单选         | 同组同 `name`                          |
-| `checkbox`                    | 多选         | 同组同 `name`                          |
-| `file`                        | 文件         | `accept`                               |
-| `color`                       | 颜色         | 值为十六进制                           |
-| `range`                       | 滑块         | `min`、`max`、`value`                  |
-| `date`                        | 日期         | —                                      |
-| `datetime-local`              | 本地日期时间 | —                                      |
-| `hidden`                      | 隐藏字段     | 随表单提交                             |
-| `submit` / `reset` / `button` | 按钮         | `value` 是按钮文字                     |
+| `type`                        | 用途         | 关键属性                                        |
+| :---------------------------- | :----------- | :---------------------------------------------- |
+| `text`                        | 单行文本     | `placeholder`、`required`、`minlength`          |
+| `email`                       | 邮箱         | 浏览器校验格式                                  |
+| `password`                    | 密码         | 输入掩码                                        |
+| `number`                      | 数字         | `min`、`max`、`step`                            |
+| `radio`                       | 单选         | 同组同 `name`                                   |
+| `checkbox`                    | 多选         | 同组同 `name`                                   |
+| `file`                        | 文件         | `accept`                                        |
+| `color`                       | 颜色         | 值为十六进制                                    |
+| `range`                       | 滑块         | `min`、`max`、`value`                           |
+| `date`                        | 日期         | —                                               |
+| `datetime-local`              | 本地日期时间 | —                                               |
+| `hidden`                      | 隐藏字段     | 随表单提交                                      |
+| `submit` / `reset` / `button` | 按钮         | `value` 是按钮文字（`<button>` 文字写在标签间） |
 
-`button` 默认 `type="submit"`，不提交时必须写 `type="button"`；`button` 内可以放元素，`input` 不能。
+`button` 默认 `type="submit"`，不提交时必须写 `type="button"`；`button` 内可以放元素，`input` 不能。`disabled` 字段不提交，`readonly` 字段会提交。
 
 ### 下拉、文本域与候选
 
@@ -320,8 +322,8 @@ Supercalifragilistic<wbr />expialidocious
 </datalist>
 ```
 
-- `selected` 指定默认项。
-- `textarea` 用 `rows` / `cols` 定尺寸。
+- `selected` 指定默认项；`multiple` 允许多选。
+- `textarea` 用 `rows` / `cols` 定尺寸，默认值写在标签之间（没有 `value` 属性）。
 - `datalist` 提供候选，但不限制输入。
 
 ### 计算与按钮
@@ -372,8 +374,8 @@ Supercalifragilistic<wbr />expialidocious
 <footer>版权信息</footer>
 ```
 
-- 每页一个 `main`。
-- `aria-label` / `aria-labelledby` 给没有可见标题的区块命名。
+- 每页一个 `main`，且不要放在 `article`、`aside`、`header`、`footer`、`nav` 内。
+- `aria-label` / `aria-labelledby` 给没有可见标题的区块命名；优先使用原生语义标签。
 - `article` 可嵌套：列表 → 单篇 → 评论。
 - 无语义容器：`div` 块级，`span` 行内；优先用语义标签。
 - `noscript` 在禁用 JavaScript 时显示提示。
@@ -410,7 +412,7 @@ dialog.showModal(); // 模态；show() 为非模态
 dialog.close();
 ```
 
-`open` 属性默认打开；`Esc` 关闭；`::backdrop` 改遮罩。
+`open` 属性默认打开；`Esc` 关闭；`::backdrop` 改遮罩样式。
 
 ### 进度与模板
 
@@ -436,9 +438,11 @@ dialog.close();
 | `lang`     | 元素语言                                 |
 | `dir`      | 文字方向，`ltr` / `rtl`                  |
 | `hidden`   | 隐藏元素                                 |
-| `tabindex` | Tab 顺序                                 |
+| `tabindex` | Tab 顺序，常用 `0` / `-1`，避免正数      |
 | `data-*`   | 自定义数据，JavaScript 用 `dataset` 读取 |
 | `aria-*`   | 无障碍名称与状态                         |
+
+`data-user-id` 对应 `dataset.userId`（连字符转驼峰）。
 
 | 实体     | 显示     | 说明       |
 | :------- | :------- | :--------- |
@@ -451,4 +455,17 @@ dialog.close();
 
 完整列表见 [HTML 实体表](html-entities.md)。
 
+## 易错点速记
+
+- 空元素（`<br>` `<hr>` `<img>` `<input>` `<meta>` `<link>` `<source>` `<wbr>` `<area>` `<col>`）没有结束标签，尾斜杠可省略。
+- 布尔属性写属性名即生效（`required`、`disabled`、`hidden`、`checked`、`selected`），不要写 `="true"`。
+- 标签名与属性名大小写不敏感，统一用小写；属性值建议始终加引号。
+- `p` 不能包块级元素（浏览器会自动闭合）；`a` 不能嵌套 `a`；`ul` / `ol` 的直接子元素应是 `li`；`form` 不能嵌套 `form`。
+- `textarea` 的默认值写在标签之间，没有 `value` 属性；`input` 没有 `name` 不参与提交。
+- `button` 在表单内默认提交，普通按钮写 `type="button"`。
+- `autoplay` 需配合 `muted`；首屏图片避免 `loading="lazy"`。
+- `hidden` 可被 CSS `display` 覆盖；`tabindex` 避免正数。
+- HTML 注释 `<!-- -->` 不能嵌套，内容中不能出现 `--`。
+
 [^1]: [MDN HTML 元素参考](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements)
+[^2]: [Coddy 速查表](https://coddy.tech/cheat-sheets/html)
