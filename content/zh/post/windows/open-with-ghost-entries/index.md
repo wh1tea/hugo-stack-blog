@@ -10,7 +10,6 @@ tags:
   - troubleshooting
 categories:
   - windows
-draft: true
 ---
 
 装完 Motrix 发现，右键 `.torrent` 文件时的「打开方式」列表长歪了：两个一模一样的 `Motrix.exe`（通用图标）、一个早就卸载掉的「夸克网盘」，而点「夸克网盘」打开的却是 Motrix。
@@ -37,11 +36,11 @@ winget install -e --id agalwood.Motrix
 
 一句话：列表由三类记录合并而成，任何一类留下垃圾，菜单里就会多一条。
 
-| 来源 | 注册表位置 | 显示名和图标从哪来 |
-| :--- | :--- | :--- |
-| 程序级注册 | `HKCU\Software\Classes\Applications\<exe>` | `shell\open` 下的 `FriendlyAppName`、根键下的 `DefaultIcon` |
-| ProgID 注册 | `HKCU\Software\Classes\<ProgID>` | 同上；两者缺其一就退回备用显示 |
-| 扩展名关联 | `HKCU\Software\Classes\<ext>`、`...\Explorer\FileExts\<ext>\OpenWithProgids` | 引用上面两类 ProgID |
+| 来源        | 注册表位置                                                                   | 显示名和图标从哪来                                          |
+| :---------- | :--------------------------------------------------------------------------- | :---------------------------------------------------------- |
+| 程序级注册  | `HKCU\Software\Classes\Applications\<exe>`                                   | `shell\open` 下的 `FriendlyAppName`、根键下的 `DefaultIcon` |
+| ProgID 注册 | `HKCU\Software\Classes\<ProgID>`                                             | 同上；两者缺其一就退回备用显示                              |
+| 扩展名关联  | `HKCU\Software\Classes\<ext>`、`...\Explorer\FileExts\<ext>\OpenWithProgids` | 引用上面两类 ProgID                                         |
 
 `FriendlyAppName` 缺了，显示名就只能用 exe 文件名；`DefaultIcon` 缺了，就只剩下通用图标。这就是那两个灰扑扑的 `Motrix.exe` 的成因——不是 Motrix 没带图标，是那两条记录里没写。
 
