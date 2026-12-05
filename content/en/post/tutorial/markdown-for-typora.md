@@ -10,6 +10,7 @@ tags:
   - vscode
 categories:
   - tutorial
+math: true
 ---
 
 ## Overview

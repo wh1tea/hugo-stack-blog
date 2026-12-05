@@ -8,6 +8,7 @@ tags:
   - typora
 categories:
   - tutorial
+math: true
 ---
 
 ## Typora
