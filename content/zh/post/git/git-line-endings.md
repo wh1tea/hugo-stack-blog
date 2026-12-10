@@ -11,7 +11,7 @@ categories:
   - git
 ---
 
-仓库里明明只有 LF，工作区却总是 CRLF；手动改成 LF，下次 checkout 又变回去，`git diff` 还看不见这次改动。这不是操作问题，是 Git for Windows 的默认配置在起作用。下面从换行符本身讲到这个坑的成因和唯一解法。
+仓库里明明只有 LF，工作区却总是 CRLF；手动改成 LF，下次 checkout 又变回去，`git diff` 还看不见这次改动。这不是操作问题，是 Git for Windows 的默认配置在起作用——`core.autocrlf=true` 会在检出时把 LF 写成 CRLF，而仓库侧始终是 LF，于是工作区永远回不到 LF。
 
 ## LF 与 CRLF
 
@@ -114,4 +114,4 @@ Git for Windows 安装时默认勾选 `core.autocrlf=true`，它是系统级 git
 
 ## 结语
 
-换行符问题的根源不在仓库，而在 checkout 时的自动转换。手动改工作区只是一时的，`git diff` 也看不见；加一个 `.gitattributes` 声明 `*.md text eol=lf`，才能同时锁死工作区和仓库，让整文件 diff 和 CRLF 反复出现的问题永久消失。
+换行符问题的根源在 checkout 时的自动转换，不在仓库。手动把工作区改成 LF 只是一时的，`git diff` 还看不见这次改动；加一个 `.gitattributes` 声明 `*.md text eol=lf`，才能同时锁死工作区和仓库。`.gitattributes` 优先级高于 `core.autocrlf`，这条优先级正是它能解决问题的原因。

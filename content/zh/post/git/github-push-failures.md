@@ -12,7 +12,7 @@ categories:
   - git
 ---
 
-在 WSL 与 Windows 两侧向 GitHub 推送代码，一次成功需要同时满足：git 身份已配置、凭据可读取、网络链路可用，共享仓库还要注意配置作用域。本文记录三次真实的排查：凭据读取失败、代理 TLS 握手失败、共享配置导致的 Windows 侧误报，每一步的排查命令与最终方案都写在下面，可直接对照复现。
+在 WSL 与 Windows 两侧向 GitHub 推送代码，一次成功要同时满足四个条件：git 身份已配置、凭据可读取、网络链路可用，共享仓库还要注意配置作用域。下面三次排查分别卡在不同的层——第一次缺身份与凭据，第二次是代理在 TLS 握手阶段失败，第三次看起来失败其实推送已经成功，只是 local 配置里混进了 WSL 专属的路径。
 
 ## 场景一：读不到凭据
 
@@ -140,9 +140,9 @@ git config --global credential.helper "$HOME/.local/bin/git-credential-win"
 git config --local --unset credential.helper
 ```
 
-## 排查思路小结
+## 分层排查的思路
 
-三类报错对应四个层面，可复用这套分层法：
+三类报错落在四个不同的层上，可以照着这张表逐层往下查：
 
 | 层   | 检查手段                                            | 本次结论                              |
 | :--- | :-------------------------------------------------- | :------------------------------------ |
@@ -162,7 +162,9 @@ git config --local --unset credential.helper
 
 ## 结语
 
-GitHub 推送失败不要急着怀疑账号，先按「身份 → 凭据 → 网络 → 配置」分层排查：身份缺失补 `user.name` / `user.email`；凭据缺失在 WSL 下优先复用 Windows 的 Git Credential Manager（包装脚本解决路径空格）；TLS 握手失败用 `curl` 对比直连与代理，确认是代理问题后按域名跳过即可；共享仓库两侧共用 local 配置，WSL 专属设置要挪到 WSL 全局，避免 Windows 侧误报。本次几个问题都在这套思路下几分钟内定位，推送链路从此稳定。[^4]
+GitHub 推送失败不要急着怀疑账号，先按「身份 → 凭据 → 网络 → 配置」分层排查。身份缺失补 `user.name` / `user.email`；凭据缺失在 WSL 下优先复用 Windows 的 Git Credential Manager（包装脚本解决路径空格）；TLS 握手失败用 `curl` 对比直连与代理，确认是代理问题后按域名跳过即可。
+
+最后一层最容易被忽略：共享仓库两侧共用 local 配置，WSL 专属设置要挪到 WSL 全局，否则 Windows 侧会拿一个不存在的路径去读凭据，报错却长得像网络问题。[^4]
 
 [^1]: [Git Credential Manager 官方文档](https://github.com/git-ecosystem/git-credential-manager)
 

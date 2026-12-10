@@ -10,7 +10,7 @@ categories:
   - git
 ---
 
-给个人练习项目加 License 时，最常见的诉求是「不允许别人拿去商用」。GitHub 上的许可证差别很大，本文按需求强度对比主流选择，并给出可以直接复制的模板。
+给个人练习项目加 License，最常见的诉求是「不允许别人拿去商用」。但 GitHub 上常见的几款许可证在这个问题上分成了两派：NC 系列明确禁止商用，GPL 系列允许商用却用传染性让公司不敢用，MIT / Apache 则完全不拦。选哪款取决于你想要的是「法律禁止」还是「事实劝退」。
 
 ## 许可证对比
 
@@ -46,6 +46,6 @@ You are free to share and adapt the material for non-commercial purposes only.
 
 ## 结语
 
-练手项目不想被白嫖商用，`CC-BY-NC-4.0` 最省事、最直白；有开源意愿就上 `GPL v3`。两者都能吓退绝大多数商用场景，放一个 LICENSE 文件成本几乎为零。[^1]
+不想被白嫖就用 `CC-BY-NC-4.0`，NC 标签是唯一在法律上直接禁止商用的选项；想让项目还有转正开源的可能就用 `GPL v3`——它不禁止商用，但强制衍生代码开源，实际效果接近劝退。这两条的差别不在「能不能防」，而在「防的是法律还是意愿」。放一个 LICENSE 文件成本几乎为零，选错了改起来成本却很高。[^1]
 
 [^1]: [为仓库颁发许可证](https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)

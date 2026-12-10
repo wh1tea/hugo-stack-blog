@@ -93,7 +93,9 @@ categories:
 | 删除未跟踪文件                       | `git clean`                                                  |
 | 暂存（stash）全部已暂存和未暂存更改  | `git stash`                                                  |
 
-`reset` 和 `revert` 都能撤销提交，选哪个取决于是否已经推送：没推送过用 `git reset` 直接挪指针；已经推送、别人可能已经拉到，用 `git revert` 生成一条反向提交，历史保持线性不动。要改写已推送的历史，只能 `git push --force-with-lease`——它会先检查远端有没有你未见过的提交，比 `--force` 安全。详细场景见 [Git 撤销与修改提交历史](git-undo-and-rewrite.md)。
+`reset` 和 `revert` 都能撤销提交，选哪个取决于是否已经推送。没推送过就用 `git reset` 直接挪指针，改坏了还能靠 `reflog` 找回。
+
+已经推送、别人可能已经拉到，就用 `git revert` 生成一条反向提交，历史保持线性不动。要改写已推送的历史，只能 `git push --force-with-lease`——它会先检查远端有没有你未见过的提交，比 `--force` 安全。详细场景见 [Git 撤销与修改提交历史](git-undo-and-rewrite.md)。
 
 ## 编辑历史
 
@@ -262,7 +264,8 @@ GitHub 在 **2020 年 10 月 1 日**正式将新仓库的默认分支名从 `mas
 
 ## 扩展阅读
 
-表格覆盖的是命令本身，完整流程和更长的排错场景在下面这些文章里：
+表格覆盖的是命令本身，完整流程和更长的排错场景在这里：
+
 
 - [Git 入门：从安装到第一次推送](git-quickstart.md)
 - [GitHub SSH 认证配置指南](git-github-ssh.md)
@@ -272,6 +275,6 @@ GitHub 在 **2020 年 10 月 1 日**正式将新仓库的默认分支名从 `mas
 
 ## 结语
 
-速查表的价值在于查得快，不在于背得全。日常八成操作集中在 `status`、`add`、`commit`、`push`、`log`、`branch`、`switch` 这七条上，其余的用到再来翻表。
+速查表的价值在于查得快，不在于背得全。日常八成操作集中在 `status`、`add`、`commit`、`push`、`log`、`branch`、`switch` 这七条上，其余的用到再来翻表。真正容易记混的是同功能的新旧命令——`switch` 与 `checkout`、`restore` 与 `reset`，上文各表里成对出现的地方都标了推荐用法。
 
 [^1]: [Git cheat sheet](https://git-scm.com/cheat-sheet)

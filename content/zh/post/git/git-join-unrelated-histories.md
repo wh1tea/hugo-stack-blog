@@ -108,6 +108,6 @@ git branch -u origin/main
 
 ## 结语
 
-需要「历史拼接 + 工作区不变」时，merge 会引入第二个父提交，rebase 会把旧文件带进新树。用 `commit-tree` 以原树重建提交、只换根提交的父节点，再用 `update-ref` 移动分支，才能同时满足两个条件。[^1]
+这个需求的约束其实只有两条：历史要接上、树不能变。merge 违反第一条（多了第二个父提交），rebase 违反第二条（旧文件被重放进新树）。`commit-tree` 之所以是唯一出路，是因为它把「树」和「父」拆成两个独立参数——正好对应这两条约束。整个流程的危险点不在重建，而在移动分支前没做那三条校验，所以校验那一步别省。[^1]
 
 [^1]: [git-commit-tree manual](https://git-scm.com/docs/git-commit-tree)

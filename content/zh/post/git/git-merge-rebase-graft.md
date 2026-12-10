@@ -20,7 +20,7 @@ categories:
 
 分支只是一个指向提交的指针，`HEAD` 表示你当前站在哪个分支上。`git diff` 不是存下来的，是拿两张快照现算的。
 
-所以「合并历史」本质上只做两件事：改父指针、造新快照。下面三种做法的所有差异，都从这里来。
+所以「合并历史」本质上只做两件事：改父指针、造新快照。merge、rebase、graft 三者的差异，全部落在这两件事上谁动了、谁没动。
 
 ## merge：新增一个双父提交
 
@@ -94,6 +94,6 @@ git filter-repo --force --replace-refs delete-no-add
 
 ## 结语
 
-先确定最终工作区要谁的文件，再决定历史要不要单线，最后确认能否接受 hash 改写。三句话定完，merge、rebase、graft 该用哪个就没有歧义了。[^1]
+三种做法真正的区别只有一个：动的是父指针还是文件快照。merge 两个都动（合并快照 + 加第二个父），rebase 用改父指针的方式重放补丁，结果仍是并集，只有 graft 是纯粹改父指针、树一字节不动。想清楚「最终工作区要谁的文件」，剩下的选择几乎是自动的。[^1]
 
 [^1]: [Pro Git: Git Internals](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects)

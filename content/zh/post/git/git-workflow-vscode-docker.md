@@ -10,7 +10,7 @@ categories:
   - git
 ---
 
-终端之外，VS Code 的内置 Git 集成让提交、分支、推送变得更直观；配合 Dev Containers，容器内的版本控制体验与本地一致。本文介绍这两套工作流，以及配套的忽略规则配置。
+终端里的 `git` 命令能干所有事，但日常的暂存、提交、切分支在 VS Code 面板里点两下更省事；项目一旦容器化，还要多维护一套 `.dockerignore`，否则 `node_modules` 会被复制进镜像。这两件事都不复杂，容易出错的是身份配置：容器不继承宿主机的全局 Git 身份。
 
 ## VS Code 内置 Git
 
@@ -86,7 +86,7 @@ git push
 
 ## 结语
 
-VS Code 面板适合直观管理小改动，命令行适合批量与复杂操作，两者互补。容器开发的关键是同时维护 `.gitignore` 与 `.dockerignore`，避免把依赖目录推进仓库；完整命令速查见 [Git 常用命令速查表](git-cheat-sheet/index.md)。
+面板和命令行不是二选一：小改动在面板里点，批量操作和需要看输出的场景（`rebase -i`、`fetch` 大仓库）还是终端快。容器开发真正容易忽略的点不在命令，而在环境——容器内没有宿主机的全局配置，`user.name`、`user.email` 和 SSH 代理都要在容器里单独确认一遍。完整命令速查见 [Git 常用命令速查表](git-cheat-sheet/index.md)。
 
 [^1]: [VS Code 文档 — Source Control](https://code.visualstudio.com/docs/sourcecontrol/overview)
 

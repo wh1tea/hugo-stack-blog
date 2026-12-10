@@ -12,7 +12,7 @@ categories:
   - git
 ---
 
-Git for Windows 安装时提供了多项配置选项，理解它们的区别有助于搭建更高效、更稳定的开发环境。本文从实际场景出发，逐一讲解各选项的含义与推荐配置。[^1]
+Git for Windows 的安装向导里有三项选择会长期影响使用体验：SSH 客户端、HTTPS 传输后端、行尾处理。多数人一路回车，之后碰上 `ssh` 找不到密钥、换行符反复变化、大仓库 `git status` 越来越慢，回头才发现源头在这里。下面按这三项分开说，每项都给推荐值。[^1]
 
 ## SSH 客户端选择
 
@@ -22,35 +22,21 @@ Git for Windows 安装时提供了多项配置选项，理解它们的区别有�
 
 Git for Windows 自带的 OpenSSH 实现，安装后位于 `C:\Program Files\Git\usr\bin\ssh.exe`。[^3]
 
-**特点：**
+特点：随 Git 一并安装、无需额外配置，OpenSSH 版本与 Git 版本同步，包含 `ssh`、`ssh-add`、`ssh-agent`、`ssh-keygen` 全套工具，并默认加入 Git 的 PATH。
 
-- **自包含**：随 Git 一并安装，无需额外配置，开箱即用
-- **版本一致**：OpenSSH 版本与 Git 版本同步，稳定性有保障
-- **工具完整**：包含 `ssh`、`ssh-add`、`ssh-agent`、`ssh-keygen` 等全套工具
-- **路径集成**：默认加入 Git 的 PATH 环境变量，Git 命令优先使用
+好处是开箱即用、与 Git 高度兼容，适合不熟悉系统配置的用户或临时开发环境。代价是版本可能滞后于官方 OpenSSH，且不与 Windows 系统共享 SSH 配置，容易出现「Git 用一套、其他工具用另一套」的重复配置。
 
-**优点：** 开箱即用，与 Git 高度兼容，适合不熟悉系统配置的用户或临时开发环境。
-
-**缺点：** 版本可能滞后于官方 OpenSSH；不与 Windows 系统共享 SSH 配置，可能导致配置重复。
-
-**适用场景：** 初学者、仅需 Git 相关 SSH 操作（`git clone`、`git push`）的场景、不想依赖外部工具的独立环境。
+适用场景：初学者、只需要 `git clone` / `git push` 这类 Git 自带 SSH 操作、不想依赖外部工具的环境。
 
 ### External OpenSSH
 
 使用系统已安装的 OpenSSH 客户端，通常是 Windows 10/11 自带的 OpenSSH（位于 `C:\Windows\System32\OpenSSH\ssh.exe`）或手动安装的其他实现。
 
-**特点：**
+特点：利用 Windows 10/11 内置的 OpenSSH 客户端（1803 及以上版本），Git 走系统 PATH 里的 `ssh.exe`；Windows 的 OpenSSH 还能把 `ssh-agent` 注册成系统服务自动管理密钥。不足是自带版本可能缺 `ssh-copy-id`、`sshd` 等工具。
 
-- **系统集成**：利用 Windows 内置的 OpenSSH 客户端（1803 及以上版本）
-- **配置灵活**：Git 使用系统 PATH 中的 `ssh.exe`
-- **服务支持**：Windows OpenSSH 支持以系统服务运行 `ssh-agent`，自动管理密钥
-- **工具可能不全**：Windows 自带的版本可能缺少 `ssh-copy-id`、`sshd` 等工具
+好处是 SSH 密钥和配置文件能被 Git、VS Code、终端共用，省掉重复配置；版本随系统更新保持最新，与智能卡、GPG 代理这类系统级工具集成更好。代价是要手动启用 Windows 可选功能，可能得设 `GIT_SSH` 环境变量，个别 Git 依赖的工具还得另装。
 
-**优点：** SSH 密钥和配置文件可被 Git、VS Code、终端等工具共用，减少重复配置；版本随系统更新保持最新；更适合与系统级工具（智能卡、GPG 代理）集成。
-
-**缺点：** 需手动启用 Windows 可选功能；可能需要设置 `GIT_SSH` 环境变量；缺少部分 Git 依赖工具。
-
-**适用场景：** 需要与系统其他工具共享 SSH 配置的环境；使用 Windows 自带 OpenSSH 或第三方 SSH 客户端的复杂环境。
+适用场景：需要与其他工具共享 SSH 配置的环境；已经在用 Windows 自带或第三方 SSH 客户端的环境。
 
 ### 配置 External OpenSSH
 
@@ -66,7 +52,7 @@ sc config ssh-agent start=auto
 net start ssh-agent
 ```
 
-### 小结
+### 两种客户端的对比
 
 | 对比维度   | Bundled OpenSSH  | External OpenSSH     |
 | ---------- | ---------------- | -------------------- |
@@ -80,23 +66,15 @@ net start ssh-agent
 
 ## HTTPS 传输后端
 
-Git for Windows 提供两个 HTTPS 传输后端：**OpenSSL Library** 和 **Windows Secure Channel（Schannel）**。
+Git for Windows 提供两个 HTTPS 传输后端：OpenSSL Library 和 Windows Secure Channel（Schannel）。
 
 ### OpenSSL Library
 
-Git for Windows 使用独立的 OpenSSL 库处理 HTTPS 连接。
-
-**优点：** 与 Linux/macOS 行为一致，支持更广泛的加密算法和自定义 TLS 配置，适合自签名证书等特殊场景。
-
-**缺点：** 需要手动维护 CA 证书束（`ca-bundle.crt`），增加安装包体积，不与 Windows 证书管理集成。
+用 Git 自带的独立 OpenSSL 库处理 HTTPS 连接。好处是与 Linux/macOS 行为一致，加密算法和自定义 TLS 配置的余地更大，自签名证书这类特殊场景也更顺手。代价是要手动维护 CA 证书束（`ca-bundle.crt`），安装包更大，且不与 Windows 证书管理集成。
 
 ### Windows Secure Channel (Schannel)
 
-使用 Windows 原生安全通道库处理 HTTPS 连接。
-
-**优点：** 与 Windows 证书存储深度集成，证书随 Windows Update 自动更新，无需手动维护，安装包更轻量。
-
-**缺点：** 跨平台行为与 Linux/macOS 不一致，自定义 TLS 能力较弱。
+用 Windows 原生安全通道库处理 HTTPS 连接。好处是与 Windows 证书存储深度集成，证书随 Windows Update 自动更新、不用手动维护，安装包也更轻。代价是跨平台行为与 Linux/macOS 不一致，自定义 TLS 能力较弱。
 
 ### 对比总结
 
@@ -122,7 +100,7 @@ git config --global http.sslCAInfo /path/to/ca-bundle.crt  # 可选，自定义�
 git config --global http.sslBackend schannel
 ```
 
-> **建议**：绝大多数用户（连接 GitHub、GitLab 等公共托管服务）选择 Schannel 即可，配置简单、证书自动更新。企业环境使用自签名证书时，OpenSSL 更灵活。
+> 建议：连接 GitHub、GitLab 这类公共托管服务的用户选 Schannel 就够，配置简单、证书自动更新。企业内网用自签名证书时，OpenSSL 更灵活。
 
 ## 行尾处理（Line Endings）
 
@@ -130,16 +108,16 @@ git config --global http.sslBackend schannel
 
 不同操作系统使用不同的行尾字符：
 
-- **Windows**：CRLF（`\r\n`）
-- **Linux / macOS**：LF（`\n`）
+- Windows：CRLF（`\r\n`）
+- Linux / macOS：LF（`\n`）
 
 跨平台协作时，行尾不一致会导致 Git 检测到不必要的文件变化，或引发工具格式问题。
 
 ### Git 配置选项
 
-Git 通过以下配置管理行尾：
+Git 通过以下配置管理行尾。
 
-**`core.autocrlf`**
+`core.autocrlf`：
 
 | 值      | 提交时    | 检出时    | 适用场景         |
 | ------- | --------- | --------- | ---------------- |
@@ -147,9 +125,7 @@ Git 通过以下配置管理行尾：
 | `input` | CRLF → LF | 不转换    | Linux/macOS      |
 | `false` | 不转换    | 不转换    | 需精细控制的项目 |
 
-**`core.eol`**
-
-指定检出时使用的行尾：`lf`、`crlf` 或 `native`（操作系统默认）。
+`core.eol` 指定检出时使用的行尾：`lf`、`crlf` 或 `native`（操作系统默认）。
 
 ### 推荐配置：`.gitattributes`（最佳实践）
 
@@ -174,7 +150,7 @@ Git 通过以下配置管理行尾：
 *.pdf    binary
 ```
 
-**命令行配置辅助：**
+全局默认值按系统设置：
 
 ```bash
 # Windows 用户
@@ -184,7 +160,7 @@ git config --global core.autocrlf true
 git config --global core.autocrlf input
 ```
 
-**修复已有项目的行尾问题：**
+已经有历史的项目要修行尾，提交 `.gitattributes` 后跑一次归一：
 
 ```bash
 # 提交 .gitattributes 后执行
@@ -194,10 +170,10 @@ git commit -m "Normalize line endings"
 
 ### 要点
 
-- **优先使用 `.gitattributes`**：项目级控制，强制所有协作者遵守相同规则
-- **仓库统一存储 LF**：LF 是 Linux/macOS 和多数工具的标准，更简洁
-- **二进制文件务必标记为 `binary`**：避免 Git 误进行行尾转换
-- **编辑器配置配合**：VS Code 中设置 `"files.eol": "\n"`
+- 优先用 `.gitattributes`：项目级控制，所有协作者强制遵守同一套规则
+- 仓库统一存 LF：LF 是 Linux/macOS 和多数工具的标准，也更简洁
+- 二进制文件务必标记 `binary`，避免 Git 误做行尾转换
+- 编辑器配合：VS Code 里设 `"files.eol": "\n"`
 
 ## 额外功能配置
 
@@ -219,13 +195,9 @@ git config --global core.preloadIndex true # 加速索引操作
 git config --global core.symlinks true
 ```
 
-**Windows 注意事项：**
+Windows 上有三个前提：系统版本 1703 及以上、启用开发者模式或让终端以管理员身份运行、文件系统是 NTFS（FAT32 不支持）。另外 Git for Windows 安装时可以选择是否启用符号链接支持，默认是禁用的。
 
-- Windows 10 1703 及以上版本支持符号链接，但需要**启用开发者模式**或**以管理员身份运行**
-- 确保使用 NTFS 文件系统（FAT32 不支持符号链接）
-- Git for Windows 安装时可选是否启用符号链接支持（默认禁用）
-
-**验证符号链接：**
+验证符号链接是否被正确记录：
 
 ```bash
 ln -s target_file symlink_file
@@ -252,7 +224,7 @@ git config --global core.ignoreCase true
 git --version
 ```
 
-如未安装，请从 [git-scm.com](https://git-scm.com/) 下载。
+没装的话从 [git-scm.com](https://git-scm.com/) 下载安装包，或者用 `winget install Git.Git`。
 
 ### 配置用户信息
 
@@ -266,7 +238,7 @@ git config --global user.email "your.email@example.com"
 git config --global --list
 ```
 
-以上配置写入 `~/.gitconfig`，可直接查看或备份同步。作者的真实配置示例（含 Git LFS 过滤器）：
+以上配置写入 `~/.gitconfig`，可以直接查看或备份同步。带 Git LFS 过滤器的完整 `~/.gitconfig` 长这样（身份部分用占位值替换）：
 
 ```ini
 [filter "lfs"]
@@ -339,19 +311,13 @@ git remote add origin https://github.com/username/repository.git
 git push -u origin main
 ```
 
-首次推送可能需要登录 GitHub 或配置访问令牌 / SSH 密钥。
+首次推送需要登录 GitHub，或者提前配好访问令牌 / SSH 密钥。SSH 这条路的完整流程见 [GitHub SSH 认证配置指南](git-github-ssh.md)。
 
-## 总结
+## 结语
 
-Git for Windows 的配置选项繁多，但核心原则是清晰的：
+安装向导里的三项选择各有一个默认答案：SSH 客户端看是否需要与系统其他工具共享配置，换来的是「一套密钥还是两套」；HTTPS 后端看证书来源，公共托管用 Schannel 省事，企业自签证书才需要 OpenSSL；行尾只有 `.gitattributes` 能真正锁死，`core.autocrlf` 只是系统级便利设置，管不住工作区。[^4]
 
-- **SSH**：简单场景用 Bundled OpenSSH，系统集成需求用 External OpenSSH
-- **HTTPS**：普通用户选 Schannel，企业特殊证书场景选 OpenSSL
-- **行尾**：统一使用 `.gitattributes` + `eol=lf`，配合操作系统的 `core.autocrlf`
-- **性能**：Windows 用户推荐启用 `core.fscache` 和 `core.preloadIndex`
-- **符号链接**：跨平台项目按需启用，Windows 需注意权限
-
-良好的 Git 配置能有效减少跨平台协作中的摩擦，让版本控制回归其本质——管理代码变更，而非处理环境差异。[^4]
+后面几节（文件系统缓存、符号链接、初始化与提交）都不依赖这三项选择，属于装机后随手补的常规配置。
 
 [^1]: [Stack Overflow — Git with SSH on Windows](https://stackoverflow.com/questions/2499331/git-with-ssh-on-windows)
 

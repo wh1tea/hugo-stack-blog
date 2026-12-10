@@ -10,7 +10,7 @@ categories:
   - git
 ---
 
-每次 `git push` 都要输密码很烦，而且 GitHub 早已禁用密码认证，HTTPS 方式会直接报 `Authentication failed`。配置 SSH 密钥后可以永久免密推送，本文给出完整流程与排错方法。
+GitHub 早已禁用密码认证，用 HTTPS 方式推送会直接报 `Authentication failed`，即使输对密码也不行。换成 SSH 密钥后可以永久免密推送，代价是每台机器要生成一次密钥、上传一次公钥。
 
 ## 检查并生成密钥
 
@@ -92,4 +92,4 @@ git push -u origin main
 
 ## 结语
 
-SSH 认证是 Git 日常使用的第一道坎，配置一次终身受益。核心三步：生成密钥、agent 加载、上传公钥，之后所有仓库的 `git push` / `git pull` 都不再需要任何密码。
+这套配置的代价集中在首次：生成密钥、把公钥加载进 agent、上传到 GitHub，此后该机器上所有仓库的 `git push` / `git pull` 都不再询问密码。最常卡住的地方是 agent 没启动或密钥没加载——`ssh-add -l` 能立刻看出是「没有身份」还是「有但 GitHub 不认」，比反复重传公钥快得多。

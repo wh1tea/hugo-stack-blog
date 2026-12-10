@@ -10,7 +10,7 @@ categories:
   - git
 ---
 
-本地用 `git init` 建好的项目，想推送到 GitHub 上已存在的仓库，经常碰到一堆报错：先是认证失败，再是 `refusing to merge unrelated histories`。本文给出完整的排坑流程。
+本地用 `git init` 建好的项目推送到 GitHub 上已存在的仓库，通常会连撞两次墙：先是认证失败，换 SSH 后又撞上 `refusing to merge unrelated histories`。两次报错的原因完全不同，需要分开处理。
 
 ## 完整的失败路径
 
@@ -75,4 +75,4 @@ git push origin main
 
 ## 结语
 
-`refusing to merge unrelated histories` 的本质是本地与远程没有共同祖先。个人项目首选 `--allow-unrelated-histories` 合并，远程默认文件无所谓就强制推送，最重要的是创建仓库时选空仓库，从源头避开这个问题。
+`refusing to merge unrelated histories` 的本质是本地与远程没有共同祖先，所以任何「让两边变成一条历史」的方案都能用，区别只在于要不要保留远程内容。想留远程的 README / LICENSE 就合并，不在乎就强制覆盖，想让本地跟着远程走就重置。真正的省事办法在事前——建仓库时不勾选任何初始化文件，空仓库推送永远不会有这个冲突。
