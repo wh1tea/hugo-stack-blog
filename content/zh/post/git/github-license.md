@@ -48,4 +48,9 @@ You are free to share and adapt the material for non-commercial purposes only.
 
 不想被白嫖就用 `CC-BY-NC-4.0`，NC 标签是唯一在法律上直接禁止商用的选项；想让项目还有转正开源的可能就用 `GPL v3`——它不禁止商用，但强制衍生代码开源，实际效果接近劝退。这两条的差别不在「能不能防」，而在「防的是法律还是意愿」。放一个 LICENSE 文件成本几乎为零，选错了改起来成本却很高。[^1]
 
+## 延伸阅读
+
+- [用 GitHub Pages 搭一个博客：最小可用的起步流程](../hugo/setting-up-github-io-blog.md)：公开仓库从零起步
+- [Git 常用命令速查表](git-cheat-sheet/index.md)：仓库日常操作速查
+
 [^1]: [为仓库颁发许可证](https://docs.github.com/zh/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)

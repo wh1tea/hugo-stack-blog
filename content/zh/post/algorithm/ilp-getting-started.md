@@ -134,3 +134,8 @@ print(value(x1), value(x2), value(prob.objective))
 - 教材：《Introduction to Linear Optimization》（Bertsimas）第 1–4 章；《Integer Programming》（Wolsey）；《Model Building in Mathematical Programming》（Williams，侧重建模）；清华版《运筹学》第 1、2 章
 - 视频：B 站搜"运筹学 线性规划 单纯形"，或 Stephen Boyd 的 Convex Optimization
 - 在线工具：[Simplex Calculator](https://www.phpsimplex.com/)、[OR-Tools LP 示例](https://developers.google.com/optimization/lp)
+
+## 延伸阅读
+
+- [NSGA-II 的拥挤距离与截断](nsga2-crowding-distance.md)：多目标优化的另一个侧面
+- [数据结构入门：复杂度分析与核心数据结构](../data-structure/data-structures-and-algorithms-intro.md)：前置的数据结构与复杂度

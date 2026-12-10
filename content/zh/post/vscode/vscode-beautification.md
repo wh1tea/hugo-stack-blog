@@ -68,4 +68,10 @@ VS Code 默认的配色和字体未必适合长时间盯着看。要改的其实
 
 改完保存即刻生效，不需要重启。这些配置值得同步到 Settings Sync——换机器或进容器时，主题和字体是最容易漏、也最影响手感的两项。
 
+## 延伸阅读
+
+- [编程字体怎么选：从等宽到 Maple Mono](../devtool/programming-font-choosing.md)：编程字体怎么选
+- [Iosevka Nerd Font 安装与配置](../devtool/iosevka-font-guide.md)：装字体与填族名
+- [VS Code 插件配置](vscode-extensions-config.md)：插件清单
+
 [^1]: [vscode 主题选择网站](https://vscodethemes.com/)

@@ -231,6 +231,11 @@ chinese = re.findall(r'[\u4e00-\u9fa5]+', 'Hello 你好 World')
 
 真正拉开差距的是调试习惯：先写样本再写表达式，用 regex101 逐段验证，把量词的贪婪性当成默认假设。零宽断言和递归模式可以后学，前四类元素用熟了，绝大多数文本处理需求都不需要它们。
 
+## 延伸阅读
+
+- [Linux 命令速查手册](../linux/linux-commands-cheatsheet.md)：grep 与 sed 用到的子集
+- [Markdown 语法参考：Typora 使用指南](markdown-for-typora.md)：另一种语法参考
+
 [^1]: [正则表达式 30 分钟入门教程](https://deerchao.cn/tutorials/regex/regex.htm) —— 经典中文入门教程，涵盖基础到进阶。
 
 [^2]: [MDN 正则表达式文档](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Regular_Expressions) —— JavaScript 正则表达式权威参考

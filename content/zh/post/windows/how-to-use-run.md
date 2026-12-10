@@ -193,3 +193,8 @@ D:\Projects>
 ```
 
 `cd /d` 直接切盘并进入目标目录；`D:` 只切盘符，目录已经被上一条 `cd` 记住了；`pushd` 会压栈，配 `popd` 能回原位置。PowerShell 没有这个问题，`Set-Location D:\Projects` 直接生效。
+
+## 延伸阅读
+
+- [Windows 11 高效操作与快捷键指南](win11-efficient-operations-guide.md)：快捷键与窗口操作
+- [Windows 开发环境](dev-env-map.md)：这些命令打开的工具装在哪

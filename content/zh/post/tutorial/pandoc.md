@@ -153,5 +153,10 @@ I’m a sentence with ‘single quotes’, “double quotes”.
 
 Pandoc 参数极多，遇到问题优先查 Pandoc 用户手册[^2]。R Markdown 开发者谢益辉的建议值得听：至少完整读一遍手册，才会真正体会到 Pandoc's Markdown 的强大。
 
+## 延伸阅读
+
+- [Markdown 语法参考：Typora 使用指南](markdown-for-typora.md)：Markdown 写法参考
+- [Mermaid 图表语法入门](mermaid-intro.md)：文档里的图表
+
 [^1]:[Pandoc 从入门到精通，你也可以学会这一个文本转换利器 - 少数派](https://sspai.com/post/77206)
 [^2]:[Pandoc 手册](https://pandoc.cn/)

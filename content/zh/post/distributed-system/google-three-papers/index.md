@@ -68,6 +68,11 @@ GFS 存字节流，MapReduce 在这批字节上做批量计算，Bigtable 在 GF
 
 三者的定位可以一句话记住：GFS 解决这么大怎么存，MapReduce 解决这么多怎么算，Bigtable 解决这么杂怎么查。今天的开源对应物是 HDFS、Hadoop MapReduce（引擎多被 Spark 取代，编程模型仍在）与 HBase / Cassandra。
 
+## 延伸阅读
+
+- [容器技术入门：从 LXC 到 Docker 再到 K8s](../../tutorial/understanding-containers-docker.md)：从单机容器到集群调度
+- [数据结构入门：复杂度分析与核心数据结构](../../data-structure/data-structures-and-algorithms-intro.md)：读论文前的基础
+
 [^1]: [The Google File System](https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf)
 
 [^2]: [Massive Information processing - Concurrency and Fault-Tolerance: The Google Approach](https://cis.temple.edu/~giorgio/cis307/readings/MapReduce/MapReduce.html)

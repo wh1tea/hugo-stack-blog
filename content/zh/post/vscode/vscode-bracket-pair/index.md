@@ -63,3 +63,8 @@ categories:
 排查顺序和症状的对应关系很紧：完全不着色，先看 `editor.bracketPairColorization.enabled`；设了还是不着色，看 `settings.json` 里那两个空数组；只有光标附近着色、其余没有，是 `editor.guides.bracketPairs` 停在了 `"active"`。
 
 空数组那一项最容易被忽略——它不是没配置，而是把默认值主动清空了，搜索 `editor.language` 才能翻到。
+
+## 延伸阅读
+
+- [VS Code 美化](../vscode-beautification.md)：编辑器外观的其他设置
+- [VS Code 中 Emmet 的 Tab 展开功能](../vscode-emmet-tab.md)：另一个容易被误判为坏掉的开关

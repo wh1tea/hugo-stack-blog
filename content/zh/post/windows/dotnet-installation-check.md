@@ -119,6 +119,11 @@ dotnet-core-uninstall remove --runtime 6.0.36
 
 真要动手整理，容易踩的坑集中在两处：卸载前没确认项目依赖，用 `dotnet-core-uninstall` 删掉了某个仍在用的运行时；以及卸载 IIS 上跑着的站点对应的运行时，应用池直接起不来。这两类都不属于「先备份再说」能兜住的，得逐个站点、逐个 `global.json` 对一遍。
 
+## 延伸阅读
+
+- [Windows 开发环境](dev-env-map.md)：开发环境里还有哪些运行时
+- [Windows 11 本地软件速查表](win11-software-cheatsheet.md)：本机软件的清单
+
 [^1]: [dotnet-core-uninstall 工具](https://github.com/dotnet/cli-lab)
 
 [^2]: [.NET 官方下载页](https://dotnet.microsoft.com/download)

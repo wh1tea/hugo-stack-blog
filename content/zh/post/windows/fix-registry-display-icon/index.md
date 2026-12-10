@@ -58,3 +58,8 @@ C:\Program Files\Typora\Typora.exe,0
 ## 结语
 
 注册表 `DisplayIcon` 的值必须指向真实存在的 `exe` 路径，结尾加 `,0` 指定第一个图标资源。改完重启一次，让系统重新抓取即可。
+
+## 延伸阅读
+
+- [给 .exe 更换图标的三种方法](../change-exe-icon.md)：换图标的三种方法
+- [打开方式里的幽灵条目：一次文件关联残留的排查与清理](../open-with-ghost-entries/index.md)：另一处注册表残留

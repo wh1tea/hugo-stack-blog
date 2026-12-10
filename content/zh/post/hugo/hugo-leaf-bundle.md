@@ -91,4 +91,10 @@ Leaf Bundle 的取舍很清楚：**用文件查找便利性换资源打包能力
 - 写旅游、摄影、教程类博客，每篇动辄十几张配图：Leaf Bundle 是更合适的选择。
 - 两者可以混合共存，按单篇是否需要资源管理来决定。
 
-Hugo 官方教程偏爱 Leaf Bundle，是因为它要展示资产管道（Asset Pipeline）与图片处理能力；这不是「唯一正确」，只是特定目标下的推荐。。
+Hugo 官方教程偏爱 Leaf Bundle，是因为它要展示资产管道（Asset Pipeline）与图片处理能力；这不是「唯一正确」，只是特定目标下的推荐。
+
+## 延伸阅读
+
+- [Hugo 构建失败排查：跳过不该解析的文件](hugo-ignore-content-files.md)：Hugo 读哪些文件由挂载决定
+- [Hugo 模板函数参数写反，站内链接全变死链](hugo-render-link-trimsuffix.md)：站内链接怎么被渲染
+- [用 Hugo + Stack 主题 + GitHub Pages 搭建博客](hugo-stack-github-pages/index.md)：用这套结构搭整站

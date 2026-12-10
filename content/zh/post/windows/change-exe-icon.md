@@ -89,3 +89,8 @@ rcedit "你的程序.exe" --set-icon "你的图标.ico"
 ## 结语
 
 给程序换图标按需求选路线：想永久改变 exe 图标，用 Resource Hacker 或 rcedit；只是想让桌面图标好看，创建快捷方式改图标最稳妥；遇到属性框报「Start In 无效」，先用 PowerShell 检查快捷方式的 WorkingDirectory 字段，修好起始位置再改图标即可。
+
+## 延伸阅读
+
+- [手动修复注册表图标路径](fix-registry-display-icon/index.md)：图标路径的另一种修法
+- [去掉 Windows 快捷方式的小箭头](remove-shortcut-arrow.md)：快捷方式的外观也能改

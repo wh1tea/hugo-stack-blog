@@ -55,3 +55,8 @@ $$\mathrm{e}^{\mathrm{i}\pi} + 1 = 0$$
 $$r_1 \mathrm{e}^{\mathrm{i}\theta_1} \cdot r_2 \mathrm{e}^{\mathrm{i}\theta_2} = r_1 r_2\, \mathrm{e}^{\mathrm{i}(\theta_1 + \theta_2)}$$
 
 与三角形式对照，这正是 $\sin$ 与 $\cos$ 的和角公式。
+
+## 延伸阅读
+
+- [非归一化 Sinc 函数](unnormalized-sinc-function.md)：复指数与积分
+- [高数竞赛题的双曲函数类比](calculus-hyperbolic-analogue.md)：三角与双曲的对照

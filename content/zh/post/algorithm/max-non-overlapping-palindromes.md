@@ -116,4 +116,9 @@ var maxPalindromes = function (s, k) {
 
 「预处理 + 线性 DP」是字符串类题目的常见组合，先解决判定问题（哪些子串是回文），再解决选择问题（怎么选最多且不重叠）。遇到新题可以先问：判定和选择能不能拆成两步？
 
+## 延伸阅读
+
+- [大小为 K 的不重叠线段的数目](max-non-overlapping-line-segments.md)：同一类不重叠区间的 DP
+- [数据结构入门：复杂度分析与核心数据结构](../data-structure/data-structures-and-algorithms-intro.md)：复杂度分析的前置知识
+
 [^1]: [LeetCode 2472. Maximum Number of Non-overlapping Palindrome Substrings](https://leetcode.com/problems/maximum-number-of-non-overlapping-palindrome-substrings/)

@@ -136,6 +136,10 @@ Resolve-DnsName www.5eplay.com    # 应返回真实 IP
 
 ## 延伸阅读
 
+- [网络入门：DNS、CGNAT、MTU 与常用命令](network-basics.md)：DNS、NAT 与 MTU 的基础
+- [网页打不开但 ping 通：MTU 黑洞排查](mtu-blackhole-troubleshooting/index.md)：另一种能 ping 通却打不开
+- [GitHub 访问慢：先分清卡在哪一层](github-access-troubleshooting.md)：网络慢时的分层判断
+
 DNS 基础科普：
 
 - [什么是 DNS？（Cloudflare 学习中心）](https://www.cloudflare.com/learning/dns/what-is-dns/)

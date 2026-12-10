@@ -82,3 +82,8 @@ print(my_function.__doc__)    # My function docstring
 - 权限检查：验证用户权限
 - 缓存：缓存函数返回值
 - 重试机制：失败时自动重试
+
+## 延伸阅读
+
+- [reorder_fm.py：批量重排 Markdown Front Matter](reorder-fm.md)：另一个 Python 小工具
+- [在编程之前](../tutorial/before-programming.md)：Python 环境装在哪一层

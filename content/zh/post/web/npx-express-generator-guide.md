@@ -228,6 +228,12 @@ Node 版本用 16 以上，多版本靠 `nvm` 切换。生成器本身对版本�
 
 Docker 和 Dev Containers 那两节本质上是同一件事——把 Node 环境和依赖装进镜像，让「在我机器上能跑」变成可复现的事实。骨架不提供这层保障，得自己补 Dockerfile 和 `.dockerignore`。[^3]
 
+## 延伸阅读
+
+- [npm、pnpm 与 Node.js 入门指南](npm-pnpm-nodejs-guide.md)：包管理器怎么选
+- [HTTP 4xx 状态码排查指南：403、404、405、429](http-4xx-error.md)：跑起来之后的状态码
+- [Git 开发工作流：VS Code 与 Docker 集成](../git/git-workflow-vscode-docker.md)：用 Dev Containers 复现环境
+
 [^1]: [npx 文档](https://docs.npmjs.com/cli/v9/commands/npx)
 
 [^2]: [express-generator GitHub](https://github.com/expressjs/generator)

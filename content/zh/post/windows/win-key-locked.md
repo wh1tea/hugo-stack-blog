@@ -45,3 +45,8 @@ Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' |
 ## 结语
 
 排查顺序：先按 Fn 组合键解锁，再查 `Scancode Map`，然后排除软件劫持；三者都排除后才轮到驱动与键盘硬件。
+
+## 延伸阅读
+
+- [Windows 11 高效操作与快捷键指南](win11-efficient-operations-guide.md)：Win 键还能干什么
+- [Win+R 运行窗口：命令速查与使用技巧](how-to-use-run.md)：先确认键盘输入有没有到

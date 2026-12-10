@@ -172,4 +172,9 @@ net localgroup "Event Log Readers" $env:USERNAME /add
 
 装 Sysmon 是一次性动作，配置才是长期维护的部分。拿一份成熟配置当起点，再用配置哈希和 `RuleName` 确认它真的在起作用，比反复重装有用。
 
+## 延伸阅读
+
+- [PowerToys 干净重装：为什么 winget 不灵](../powertoys-clean-reinstall.md)：同样的卸载与重装套路
+- [关闭 UAC 的代价](../dont-disable-uac.md)：为什么需要管理员权限
+
 [^1]: [SwiftOnSecurity/sysmon-config exported config](https://raw.githubusercontent.com/SwiftOnSecurity/sysmon-config/master/sysmonconfig-export.xml)

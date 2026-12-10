@@ -128,6 +128,11 @@ Windows Registry Editor Version 5.00
 
 右键菜单里的 Armoury Crate 项不影响系统性能，只是把菜单拉长。仍在用软件就走方法一，已卸载只剩余项就走方法二，不想碰注册表就走方法三——三种都能回退，区别只在「可逆」靠软件开关、导回备份的注册表，还是靠工具里的启用按钮。[^4]
 
+## 延伸阅读
+
+- [为右键菜单“新建”添加 Markdown 文件类型](add-md-to-context-menu.md)：反过来给菜单加项
+- [手动修复注册表图标路径](fix-registry-display-icon/index.md)：按 GUID 找图标路径
+
 [^1]: [Armoury Crate 官方支持页面](https://www.asus.com/cn/support/FAQ/1044459/)
 
 [^2]: [火绒安全](https://www.huorong.cn/)

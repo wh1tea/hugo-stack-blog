@@ -93,3 +93,9 @@ git push -u origin main
 ## 结语
 
 这套配置的代价集中在首次：生成密钥、把公钥加载进 agent、上传到 GitHub，此后该机器上所有仓库的 `git push` / `git pull` 都不再询问密码。最常卡住的地方是 agent 没启动或密钥没加载——`ssh-add -l` 能立刻看出是「没有身份」还是「有但 GitHub 不认」，比反复重传公钥快得多。
+
+## 延伸阅读
+
+- [Git for Windows 配置指南](git-for-windows.md)：SSH 客户端从哪来
+- [GitHub 推送失败排查](github-push-failures.md)：认证通过之后仍可能失败
+- [Git 入门：从安装到第一次推送](git-quickstart.md)：从安装到第一次推送

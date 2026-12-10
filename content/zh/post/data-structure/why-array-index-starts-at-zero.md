@@ -64,6 +64,11 @@ Dijkstra 的论证并非无懈可击。Ned Batchelder[^3]和 Hacker News[^4]转�
 
 理解 0 基的来源，能更自然地读写切片、循环与指针运算，也能在遇到「第 N 个」这类表述时，立刻反应过来该用 `N-1`。
 
+## 延伸阅读
+
+- [哈希表：冲突、装载因子与扩容](hash-table.md)：另一种以空间换时间的结构
+- [数据结构入门：复杂度分析与核心数据结构](data-structures-and-algorithms-intro.md)：从复杂度讲到地址计算
+
 [^1]: [Zero-based numbering — Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering)
 [^2]: [EWD831: Why numbering should start at zero — Dijkstra](https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html)
 [^3]: [Why numbering should start at zero — Ned Batchelder](https://nedbatchelder.com/blog/200909/why_numbering_should_start_at_zero)

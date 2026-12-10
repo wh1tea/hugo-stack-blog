@@ -133,6 +133,11 @@ categories:
 
 写 API 的人还有一件事要做：405 的响应里带上 `Allow` 头，429 的响应里带上 `Retry-After` 头。少了这两个头，客户端连「该改成哪个方法」「该等多久」都无从判断，只能靠猜。[^7]
 
+## 延伸阅读
+
+- [网络入门：DNS、CGNAT、MTU 与常用命令](../network/network-basics.md)：分层定位网络问题
+- [npx express-generator 快速生成 Express 项目](npx-express-generator-guide.md)：本地起服务时的 404
+
 [^1]: [404 not found 状态码报错如何排查](https://help.yunaq.com/faq/9006/index.html)
 
 [^2]: [HTTP 403错误全面解析：根源诊断与系统化修复方案](https://www.dns.com/zh/supports/2457.html)

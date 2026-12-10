@@ -243,6 +243,12 @@ categories:
 
 清理完还有一个问题：这些插件是按语言铺开的，同时开 Python 和 Java 项目时它们会全部激活。VS Code 的 Profiles 功能[^5] 正是为此存在——按项目类型建几套插件集合，切换 profile 时只加载对应的那一套。
 
+## 延伸阅读
+
+- [VS Code Profiles：当前配置全览](vscode-profiles.md)：按用途拆分配置
+- [Front Matter CMS：在 VS Code 里管理 Hugo 博客](front-matter-cms.md)：写博客时要装的那一个
+- [编程字体怎么选：从等宽到 Maple Mono](../devtool/programming-font-choosing.md)：编辑器字体
+
 [^1]: [VS Code Extension Marketplace](https://marketplace.visualstudio.com/vscode)
 
 [^2]: [Vue Volar 官方指南](https://github.com/vuejs/language-tools)

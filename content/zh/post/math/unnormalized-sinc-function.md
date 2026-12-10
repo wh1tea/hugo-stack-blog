@@ -92,6 +92,11 @@ $$
 
 遇到 $\sin r/r$ 形式的表达式，先确认原点能否补值为 $1$；能补就按连续函数处理，数值上对 $r=0$ 单独赋值。零点、包络和极值都只由 $r$ 决定，分析时把问题降成一元问题即可；同时要记住，本文这种嵌入方式得到的水平集是圆柱面，而不是球面。
 
+## 延伸阅读
+
+- [复数与欧拉公式](complex-number-euler-formula.md)：欧拉公式里的 e 指数
+- [正方形内与抛物线相切的圆](circle-tangent-parabola.md)：另一道积分型题目
+
 [^1]: [Sinc function](https://en.wikipedia.org/wiki/Sinc_function)
 
 [^2]: [Diffraction](https://en.wikipedia.org/wiki/Diffraction)

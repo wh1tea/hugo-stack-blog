@@ -115,3 +115,8 @@ Git for Windows 安装时默认勾选 `core.autocrlf=true`，它是系统级 git
 ## 结语
 
 换行符问题的根源在 checkout 时的自动转换，不在仓库。手动把工作区改成 LF 只是一时的，`git diff` 还看不见这次改动；加一个 `.gitattributes` 声明 `*.md text eol=lf`，才能同时锁死工作区和仓库。`.gitattributes` 优先级高于 `core.autocrlf`，这条优先级正是它能解决问题的原因。
+
+## 延伸阅读
+
+- [Git for Windows 配置指南](git-for-windows.md)：安装向导里的 autocrlf 选项
+- [Git 常用命令速查表](git-cheat-sheet/index.md)：按场景查命令

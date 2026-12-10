@@ -163,3 +163,8 @@ Remove-ItemProperty 'HKCU:\SOFTWARE\Microsoft\PowerToys' -Name 'installed' -Erro
 
 Write-Host '清理完成。建议重启后再安装 PowerToys。'
 ```
+
+## 延伸阅读
+
+- [Windows 11 本地软件速查表](win11-software-cheatsheet.md)：本机还装了什么
+- [Windows 开发环境](dev-env-map.md)：装的东西都落在哪一层

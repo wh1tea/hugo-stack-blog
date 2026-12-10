@@ -68,3 +68,8 @@ git status    # 提示 not a git repository
 ## 结语
 
 三条命令的破坏力是递增的：`git rm --cached` 可逆（文件还在、历史还在，重新 `add` 就回来了），`git remote remove` 也只是断开连接（随时能 `git remote add` 接回），只有 `rm -rf .git` 不可逆。所以判断该用哪条，看的是「你想让哪一层消失」——单个文件的跟踪、远程关联、还是整个仓库。
+
+## 延伸阅读
+
+- [Git 撤销与修改提交历史](git-undo-and-rewrite.md)：撤销与改写提交历史
+- [Git 常用命令速查表](git-cheat-sheet/index.md)：高频命令速查

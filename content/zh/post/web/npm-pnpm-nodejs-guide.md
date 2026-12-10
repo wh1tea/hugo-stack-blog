@@ -166,6 +166,11 @@ npm 和 pnpm 的命令几乎可以互换，真正的差别藏在磁盘和依赖�
 
 Docker 场景下这个差别被放大：镜像层里少一份重复依赖，体积和构建时间都会明显下降，所以容器化项目更值得优先考虑 pnpm。[^4]
 
+## 延伸阅读
+
+- [npx express-generator 快速生成 Express 项目](npx-express-generator-guide.md)：不装全局也能跑脚手架
+- [DeepSeek Harness 入门：安装、配置与核心能力](../dsh/dsh-installation.md)：Node 18+ 的另一个使用场景
+
 [^1]: [Node.js 官方文档](https://nodejs.org/zh-cn)
 
 [^2]: [npm 官网](https://www.npmjs.com/)

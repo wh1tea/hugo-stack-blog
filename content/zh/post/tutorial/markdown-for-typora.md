@@ -396,6 +396,12 @@ GFM 添加了创建删除线文本的语法，这是标准 Markdown 所没有的
 
 更多详情请参见[此处](https://support.typora.io/HTML/)。[^5]
 
+## 延伸阅读
+
+- [Mermaid 图表语法入门](mermaid-intro.md)：图表也能写进 Markdown
+- [Pandoc 入门：一个命令搞定文档转换](pandoc.md)：把 Markdown 转成别的格式
+- [Front Matter CMS：在 VS Code 里管理 Hugo 博客](../vscode/front-matter-cms.md)：给 Markdown 加元数据
+
 [GFM]: https://help.github.com/articles/github-flavored-markdown/ "GitHub Flavored Markdown"
 
 [^1]: [Obsidian basic formatting syntax](https://obsidian.md/help/syntax)

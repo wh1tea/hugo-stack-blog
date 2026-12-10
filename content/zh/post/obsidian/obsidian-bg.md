@@ -28,3 +28,8 @@ Obsidian 本身不提供背景图设置，官方也无意加这个功能。社�
 2. 设置背景。进入 Background Image 设置页，在“Background Image URL”（浅色）或“Dark theme image URL”（深色）填入 `http://localhost:8989/wallpaper.jpg` 这类地址。透明度（Background opacity）和模糊（Image blur）按需调，应用范围也在这里选。
 
 两个插件的分工决定了排查顺序：背景不显示时先看图片服务有没有起来——`8989` 端口没监听，Background Image 那边填什么地址都是空白。
+
+## 延伸阅读
+
+- [VS Code 美化](../vscode/vscode-beautification.md)：编辑器美化的同一思路
+- [Markdown 语法参考：Typora 使用指南](../tutorial/markdown-for-typora.md)：Markdown 写作工具

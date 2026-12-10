@@ -76,6 +76,11 @@ const idx = rest.map(c =>
 
 这个细节的教训不是「花色顺序该怎样」，而是：**编码协议里的每一个约定都必须在两端同时成立**。排序键、平局规则、`PERMS` 表的下标起点，任何一处不一致，错误都会以「魔术师说错牌」的形式出现，而且很难从结果反推是哪一步出的问题。改协议时把编解码两侧的代码放在一起看，比单独测试每一侧有效得多。
 
+## 延伸阅读
+
+- [生日悖论：为什么 23 人就够](../math/birthday-paradox.md)：同为组合计数的小题
+- [整数线性规划入门：知识层级与学习路径](ilp-getting-started.md)：算法题材的入门路径
+
 [^1]: [Fitch Cheney's Five Card Trick PPT](https://cklixx.people.wm.edu/teaching/math400/2020cards.pdf)
 
 [^2]: [Fitch Cheney's Five Card Trick](https://www.jstor.org/stable/25678404)

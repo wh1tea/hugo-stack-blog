@@ -89,4 +89,9 @@ categories:
 
 这道题的核心就一句话：**移除前缀和后缀 = 留下一个非空连续子数组**。抓住这一点，题目就变成了「枚举所有连续子数组、统计乘积余数」。写代码时记得边乘边对 `k` 取余，防止数字过大。
 
+## 延伸阅读
+
+- [动态规划求不重叠回文子串最大数目](max-non-overlapping-palindromes.md)：同为数组上的循环优化
+- [哈希表：冲突、装载因子与扩容](../data-structure/hash-table.md)：想再优化一步要先看哈希
+
 [^1]: [3524. Find X Value of Array I](https://leetcode.com/problems/find-x-value-of-array-i/)

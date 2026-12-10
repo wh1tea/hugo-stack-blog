@@ -83,4 +83,9 @@ Typora 在较新版本中提供了图形化的注册选项，本应是最便捷�
 
 排查按两步走：先 `reg query HKEY_CLASSES_ROOT\.md\ShellNew` 看键在不在；在的话再看 `NullFile` 是不是字符串值。两步都没问题就重启资源管理器，让 Explorer 重新读一次。
 
+## 延伸阅读
+
+- [如何清除右键菜单中选项](context-menu-cleanup-guide.md)：加错了怎么清
+- [手动修复注册表图标路径](fix-registry-display-icon/index.md)：注册表里其他路径问题
+
 [^1]: [Windows 注册表 ShellNew 项说明](https://learn.microsoft.com/en-us/windows/win32/shell/launch)

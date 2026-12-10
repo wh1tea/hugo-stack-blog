@@ -84,6 +84,11 @@ Emmet 展开后会预留若干可编辑位置（如 `title`、`src` 属性），
 
 换新环境或远程开发容器时，这三项都不会跟着走，值得在动手写页面之前先确认一次。
 
+## 延伸阅读
+
+- [Bracket Pair 括号着色：是什么与不着色怎么修](vscode-bracket-pair/index.md)：同类开关问题的排查
+- [VS Code 插件配置](vscode-extensions-config.md)：插件与设置清单
+
 [^1]: [VS Code 官方文档 — Emmet](https://code.visualstudio.com/docs/editor/emmet) —— 介绍 VS Code 中 Emmet 的集成与配置
 
 [^2]: [VS Code 设置 — Emmet 配置项列表](https://code.visualstudio.com/docs/getstarted/settings#_emmet) —— 所有与 Emmet 相关的可调参数

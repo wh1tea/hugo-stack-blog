@@ -92,4 +92,9 @@ pie title 时间都去哪了
 
 流程图记住三段就够用：方向、形状、连线；其余图（`sequenceDiagram`、`classDiagram`、`gantt`、`gitGraph`）各对应官网一页。当前主版本是 12，v12 把流程图默认布局从 Dagre 换成了 ELK、默认主题也改了，同一份代码在新版本里样式会变，语义不变。
 
+## 延伸阅读
+
+- [Markdown 语法参考：Typora 使用指南](markdown-for-typora.md)：Markdown 的完整语法
+- [Pandoc 入门：一个命令搞定文档转换](pandoc.md)：文档格式转换
+
 [^1]: [mermaid](https://mermaid.ai/)

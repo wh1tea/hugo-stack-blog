@@ -180,6 +180,12 @@ WSL2 的价值在于把「我需要一个 Linux」从一件重活变成一条命
 
 跨文件系统的性能是最后一个容易忽略的点——把项目放在 `/home` 下，别放在 `/mnt/c`，后者走 9P 协议，小文件读写会慢一个量级。
 
+## 延伸阅读
+
+- [Linux 命令速查手册](linux-commands-cheatsheet.md)：常用的 Linux 命令
+- [PowerShell 7 入门与配置](../windows/pwsh/pwsh-intro/index.md)：Windows 侧的命令行
+- [Git 换行符：LF、CRLF 与整文件 diff 的坑](../git/git-line-endings.md)：跨文件系统的换行符
+
 [^1]: [Microsoft Learn - 设置 WSL 开发环境](https://learn.microsoft.com/zh-cn/windows/wsl/setup/environment)
 
 [^2]: [Ubuntu - Install Ubuntu on WSL 2](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2)

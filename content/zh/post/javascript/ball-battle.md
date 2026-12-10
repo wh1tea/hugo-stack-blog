@@ -564,6 +564,11 @@ if (ball.isImmuneTo('sting')) continue;
 
 钩子架构把这个过程收在了一处——新增冰冻球、爆炸球、联机对战或 AI 对手，都只需要一个子类覆写钩子方法。[^4]
 
+## 延伸阅读
+
+- [从零实现计数器](counter.md)：最小的状态管理与渲染
+- [从零实现猜数字游戏](number-guessing-game.md)：迭代式的项目练手
+
 [^1]: [ES6 Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
 
 [^2]: [Canvas 2D API](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D)

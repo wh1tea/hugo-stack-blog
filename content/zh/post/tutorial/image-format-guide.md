@@ -49,6 +49,11 @@ categories:
 
 真正实操时，先看原图有没有透明通道——没有的话 PNG 基本可以排除；再看目标平台是否还在维护老版本客户端，没有就在 WebP 和 JPEG 之间按画质需求选。实在拿不准，两种各导一份比体积，几百 KB 的差别肉眼就能看出来。
 
+## 延伸阅读
+
+- [SVG 入门：格式选型、AI 生成与 VSCode 预览](../web/svg-guide.md)：矢量格式的取舍
+- [网页端开源图片编辑器：像素裁剪与翻转](../devtool/web-image-editors-crop-flip.md)：裁切与转格式的工具
+
 [^1]: [WebP 官方文档](https://developers.google.com/speed/webp)
 
 [^2]: [MDN：图像文件类型与格式指南](https://developer.mozilla.org/zh-CN/docs/Web/Media/Formats/Image_types)

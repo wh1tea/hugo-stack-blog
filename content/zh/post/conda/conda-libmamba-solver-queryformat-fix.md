@@ -180,6 +180,11 @@ mamba clean --all
 
 权限改过之后，`base` 环境里那些 ACL 是残留的：重新装 `conda-libmamba-solver` 时不需要再动一次权限，但以后再遇到同类权限问题，先查 `icacls` 输出，别急着再提权。
 
+## 延伸阅读
+
+- [pwsh 里 conda activate 后 conda 命令集体报错：排查与修复全记录](conda-pwsh-activate-fix.md)：同一套 conda 插件的另一处报错
+- [PowerShell 7 入门与配置](../windows/pwsh/pwsh-intro/index.md)：pwsh 7 的版本行为
+
 [^1]: [Stackoverflow: Solve conda-libmamba-solver error after updating conda](https://stackoverflow.com/questions/77617946/solve-conda-libmamba-solver-libarchive-so-19-error-after-updating-conda-to-23)
 
 [^2]: [Github-`libarchive`: "library not loaded" or "cannot open shared object file"](https://github.com/conda/conda-libmamba-solver/issues/283)

@@ -63,4 +63,9 @@ latexmk -xelatex document.tex
 
 前一个可以无视（或在导言区关掉 fontspec 警告），后一个是编译顺序或 `\cite` 缺失，按 xelatex → bibtex → xelatex → xelatex 走一遍即可。
 
+## 延伸阅读
+
+- [Pandoc 入门：一个命令搞定文档转换](../tutorial/pandoc.md)：LaTeX 之外的文档转换路线
+- [Markdown 语法参考：Typora 使用指南](../tutorial/markdown-for-typora.md)：更轻的写作格式
+
 [^1]: [fontspec issue #346：Script option 从 v2.6j 起报出过多警告](https://github.com/latex3/fontspec/issues/346)

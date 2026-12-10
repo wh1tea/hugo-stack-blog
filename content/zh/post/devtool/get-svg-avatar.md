@@ -86,6 +86,11 @@ svgo --multipass avatar.svg -o avatar.min.svg
 
 先把 `rings` 加 `Duotone` 挂上去，再按站点配色微调那两个十六进制值；以后想换风格，换掉 URL 里的样式名重新下一张即可。
 
+## 延伸阅读
+
+- [SVG 入门：格式选型、AI 生成与 VSCode 预览](../web/svg-guide.md)：SVG 的选型与体积优化
+- [网页端开源图片编辑器：像素裁剪与翻转](web-image-editors-crop-flip.md)：需要位图时怎么裁
+
 [^1]: [DiceBear HTTP API](https://www.dicebear.com/integrations/http-api/)
 [^2]: [Rings presets](https://www.dicebear.com/styles/rings/presets/)
 [^3]: [Profile Icon Generator](https://github.com/HenryLok0/profile-icon-generator)

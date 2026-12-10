@@ -117,3 +117,8 @@ git reflog | grep <旧commit的hash前7位>    # 无输出即清理干净
 选哪条命令只看一个问题：这次提交推送了没有。没推送，`reset` 随便用，改坏了还有 `reflog` 兜底；推送了，就只能在「保留历史（`revert`）」和「改写历史（`reset` + `--force-with-lease`）」之间取舍，后者必须先和协作者打招呼，或者先建一条备份分支 `git branch backup`。
 
 `git gc --prune=now` 那一步是另一回事：它清理的不是远程历史，而是本地 reflog 里残留的悬空对象，只在确认不再需要回滚时才执行。
+
+## 延伸阅读
+
+- [Git 常用命令速查表](git-cheat-sheet/index.md)：reset 与 revert 的速查
+- [Git 取消追踪与仓库解绑](git-untrack-and-unlink.md)：取消追踪是另一件事

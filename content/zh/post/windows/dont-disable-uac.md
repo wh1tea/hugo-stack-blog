@@ -63,6 +63,11 @@ Windows 11 实测：`EnableLUA = 1`、`ConsentPromptBehaviorAdmin = 5`（默认�
 
 `EnableLUA = 0` 解决的是弹窗烦，换来的是没有确认点加部分应用坏掉。要减少打扰就调 `ConsentPromptBehaviorAdmin`，要单程序提权就用快捷方式属性，别动 UAC 本体。
 
+## 延伸阅读
+
+- [Sysmon 安装与配置全流程](sysmon-install-config/index.md)：借管理员权限记录系统事件
+- [Windows 开发环境](dev-env-map.md)：哪些操作会撞上权限
+
 [^1]: [Windows 怎么解决关闭 UAC 后标准用户无法打开计算器和照片的问题](https://www.php.cn/faq/2982361.html)
 
 [^2]: [系统日志出现 luafv 服务启动失败：此驱动程序被阻止加载](https://cloud.tencent.cn/developer/article/2446313)

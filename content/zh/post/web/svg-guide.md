@@ -116,6 +116,11 @@ Better SVG 集成了 SVGO 一键优化，但它对含 `<style>` 和媒体查询�
 
 AI 生成矢量图这条路上，三条路径的分工也不难记：文本直接生成适合 Logo 和图标，图片矢量化适合把已有草稿转成可编辑代码，自然语言生成架构图适合技术文档。配上 VSCode 的实时预览，从描述到成品比手写路径短得多——代价是生成的代码通常冗余，需要再过一遍优化，而优化这一步恰恰是 `test-bug.svg` 那类问题的来源。
 
+## 延伸阅读
+
+- [图片格式选择指南：WebP、PNG 与 JPEG](../tutorial/image-format-guide.md)：格式选型
+- [获取 SVG 头像](../devtool/get-svg-avatar.md)：一条 URL 出 SVG
+
 [^1]: [SVG 指南 - MDN](https://developer.mozilla.org/zh-CN/docs/Web/SVG)
 [^2]: [Introducing Recraft V4 Pro Text To Vector - WaveSpeedAI](https://wavespeed.ai/blog/posts/introducing-recraft-ai-recraft-v4-pro-text-to-vector-on-wavespeedai/#1)
 [^3]: [Introducing Arrow 1.1 - QuiverAI](https://quiver.ai/blog/introducing-arrow-1-1)

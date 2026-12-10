@@ -42,3 +42,8 @@ categories:
 ## 结语
 
 直接下 `app-arm64-v8a-release.apk`，99% 的情况是对的；装不上再换 armeabi-v7a 或通用包。想确认自己设备的 ABI，可用 `adb shell getprop ro.product.cpu.abi` 查。
+
+## 延伸阅读
+
+- [在编程之前](before-programming.md)：开发环境该怎么分层
+- [Windows 开发环境](../windows/dev-env-map.md)：Windows 上的环境地图

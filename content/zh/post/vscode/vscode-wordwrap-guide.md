@@ -66,6 +66,11 @@ categories:
 
 反过来，选错的代价也很具体：代码用 `"on"`，缩进和对齐会随窗口大小漂移，`git diff` 看着一片乱；Markdown 用 `"wordWrapColumn"`，窗口一窄照样不折行。按文件类型分开配置，是同时避开这两种失败方式的做法。
 
+## 延伸阅读
+
+- [VS Code 美化](vscode-beautification.md)：外观设置的其他项
+- [VS Code Profiles：当前配置全览](vscode-profiles.md)：不同场景用不同配置
+
 [^1]: [VS Code 官方设置文档](https://code.visualstudio.com/docs/configure/settings)
 
 [^2]: Stack Overflow: [How can I switch word wrap on and off in Visual Studio Code?](https://stackoverflow.com/questions/30037875/how-can-i-switch-word-wrap-on-and-off-in-visual-studio-code)

@@ -114,6 +114,11 @@ TIMEOUT_SIGNAL
 
 想自己设计人格提示词，模板骨架可以记成四项：身份锚点、行为修饰符、关系框架、防御边界。真正决定成败的是最后一项——没有边界的角色设定，约束力只停留在语气层面。[^9]
 
+## 延伸阅读
+
+- [程序员 AI 使用指南：效率、技巧与 Token 节约之道](ai-usage-guide-for-programmers.md)：Prompt 分层与 Token 成本的实操视角
+- [DeepSeek Harness 入门：安装、配置与核心能力](../dsh/dsh-installation.md)：指令文件在 Agent 里怎么被读取
+
 [^1]: Azure OpenAI 系统消息设计：系统消息的角色与边界定义
 
 [^2]: System Prompt Wrapper：系统提示词包装器的技术架构

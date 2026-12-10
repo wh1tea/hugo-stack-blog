@@ -94,6 +94,11 @@ Google 的服务在部分网络环境下不稳定，需要自托管或换来源�
 
 授权是另一个容易忽略的点：Google Fonts 上多数是 OFL 或 Apache 许可，可以商用，但个别字体有附加条款，批量用在商业项目前值得翻一遍字体详情页里的 License 一节。
 
+## 延伸阅读
+
+- [编程字体怎么选：从等宽到 Maple Mono](../devtool/programming-font-choosing.md)：怎么挑一套编程字体
+- [Iosevka Nerd Font 安装与配置](../devtool/iosevka-font-guide.md)：自己装字体时的族名坑
+
 [^1]: [Google Fonts 官网](https://fonts.google.com/)
 
 [^2]: [Fontsource 文档](https://fontsource.org/)

@@ -81,3 +81,9 @@ $path -split ';' | Where-Object { $_ -and -not (Test-Path -LiteralPath $_.TrimEn
 ## 结语
 
 判断环境有没有装重，先看 `where.exe` 返回几个来源。运行时只留一个管理者，PATH 只放分发目录，剩下的交给各自的 shim。
+
+## 延伸阅读
+
+- [在编程之前](../tutorial/before-programming.md)：从零开始的环境清单
+- [PowerShell 7 入门与配置](pwsh/pwsh-intro/index.md)：命令行的选择
+- [Git for Windows 配置指南](../git/git-for-windows.md)：装 Git 时的三个选项

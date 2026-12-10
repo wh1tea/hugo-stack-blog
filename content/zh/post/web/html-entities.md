@@ -86,6 +86,11 @@ HTML 实体有两种形式，可根据场景选用。
 
 版权、商标、货币、数学符号这类冷门字符，先查命名实体表；查不到再退到数字实体，别硬记码点。[^2]
 
+## 延伸阅读
+
+- [HTML 速查表](html-cheat-sheet.md)：HTML 元素速查
+- [SVG 入门：格式选型、AI 生成与 VSCode 预览](svg-guide.md)：SVG 里的转义与文本
+
 [^1]: [HTML Standard: Named Character References](https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references)
 
 [^2]: [实体 - MDN Web 文档术语表](https://developer.mozilla.org/zh-CN/docs/Glossary/Entity)

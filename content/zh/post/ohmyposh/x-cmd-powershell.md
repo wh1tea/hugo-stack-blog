@@ -328,6 +328,11 @@ $PSNativeCommandArgumentPassing  # Legacy ✓
 2. profile 加一行 `oh-my-posh init pwsh --config dracula | Invoke-Expression`
 3. 换主题就改主题名，`Get-PoshThemes` 先预览[^5]
 
+## 延伸阅读
+
+- [终端提示符配置：让 Oh My Posh 显示 Conda 环境与主题推荐](terminal-theme-conda-prompt.md)：主题与 conda 提示符
+- [Oh My Posh 不显示 Conda 环境名：Python 段排查全流程](oh-my-posh-python-segment.md)：段不显示时的排查顺序
+
 ## 附件
 
 修改之前使用 x-cmd 的 ps1

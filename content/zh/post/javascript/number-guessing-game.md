@@ -204,4 +204,9 @@ guessInput.addEventListener("keydown", (event) => {
 
 这套顺序对更大的项目同样成立——先让一条主流程跑起来，再横向加功能，最后打磨细节。想继续练手，可以改成 1~1000 的难度选择、加计分板，或把状态存进 `localStorage` 做跨刷新记录。
 
+## 延伸阅读
+
+- [从零实现计数器](counter.md)：另一种单文件练手项目
+- [从零搭建 Ball Battle — 一个像素风小球对战游戏的诞生](ball-battle.md)：把同一套结构放大成游戏
+
 [^1]: [WAI-ARIA Roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles)

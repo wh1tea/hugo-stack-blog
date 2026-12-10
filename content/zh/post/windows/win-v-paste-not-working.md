@@ -154,6 +154,11 @@ sfc /scannow
 
 面板类故障先分清「动作没发出」还是「发出后被拦」：键盘钩子统计显示 `injected=0`，且同组件的 emoji 注入正常，就基本锁定组件状态；重注册对应包比逐项改设置有效。
 
+## 延伸阅读
+
+- [Win 键失灵：先确认是不是被锁了](win-key-locked.md)：同为输入失灵的问题
+- [Windows 11 高效操作与快捷键指南](win11-efficient-operations-guide.md)：剪贴板相关的其他快捷键
+
 [^1]: [Microsoft Q&A report on Win+V paste failure](https://learn.microsoft.com/zh-hk/answers/questions/3943900/win10-win-v?orderby=oldest&page=1)
 
 ## 附件 fix-clipboard-paste.ps1

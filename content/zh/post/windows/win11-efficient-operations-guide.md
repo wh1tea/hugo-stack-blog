@@ -254,6 +254,11 @@ Windows 11 增强了贴靠布局（Snap Layouts），键盘操作比鼠标悬停
 - **系统差异**：部分功能（如语音输入）可能因 Windows 11 版本或地区设置有所不同。
 - **学习曲线**：初次使用虚拟桌面或分屏功能可能需要适应，建议从简单开始逐步拓展。
 
+## 延伸阅读
+
+- [Win+R 运行窗口：命令速查与使用技巧](how-to-use-run.md)：运行窗口的命令清单
+- [Windows 11 本地软件速查表](win11-software-cheatsheet.md)：快捷键指向的那些软件
+
 [^1]: [Windows 11 辅助功能键盘快捷方式](https://support.microsoft.com/zh-cn/accessibility/windows/windows-keyboard-shortcuts-for-accessibility)
 
 [^2]: [Windows 11 虚拟桌面使用技巧](https://support.microsoft.com/zh-cn/windows/experience/configure-multiple-desktops-in-windows)

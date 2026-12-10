@@ -192,6 +192,12 @@ Oh My Bash 这边更简单，主题只是 `.bashrc` 里的一行 `OSH_THEME`，�
 
 排查顺序固定：`oh-my-posh debug` 看 segment 输出，再看 `$PROFILE` 里的加载顺序，最后才怀疑主题文件本身。主题挑实用的就行，段数越多启动越慢。
 
+## 延伸阅读
+
+- [Oh My Posh 不显示 Conda 环境名：Python 段排查全流程](oh-my-posh-python-segment.md)：Python 段不显示的排查
+- [从 x-cmd 迁移到原生 Oh My Posh：主题锁死问题排查](x-cmd-powershell.md)：换掉中间层工具
+- [PowerShell 7 入门与配置](../windows/pwsh/pwsh-intro/index.md)：PowerShell 7 的配置文件位置
+
 [^1]: [Oh My Posh 官方文档](https://ohmyposh.dev/docs)
 
 [^2]: [Conda 官方文档 — 提示符配置](https://docs.conda.io/en/latest/)

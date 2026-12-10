@@ -141,6 +141,11 @@ Number("12px");       // NaN
 养成两个反射：写判断先想「这个值可能是 `null`、数组还是 `NaN`」，写运算先看「有没有字符串混进来」。
 `typeof` 只管原始类型，数组和数字边界必须另配 `Array.isArray` 与 `Number.isFinite`。
 
+## 延伸阅读
+
+- [函数、this 与参数](js-function-and-this.md)：函数与 this 的绑定
+- [JavaScript 严格模式与作用域链：从一道题彻底吃透](use-strict.md)：严格模式拦下的类型错误
+
 [^1]: [MDN primitive](https://developer.mozilla.org/zh-CN/docs/Glossary/Primitive) 原始值与包装对象的区别
 
 [^2]: [MDN typeof](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/typeof) 返回值表与暂时性死区行为

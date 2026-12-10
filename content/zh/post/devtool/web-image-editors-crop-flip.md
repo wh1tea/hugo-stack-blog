@@ -77,6 +77,11 @@ categories:
 
 所以选型不必逐个试用，先按「要不要像素级裁剪」筛一遍，再按批量和集成方式二选一即可。真正需要图层、蒙版这类能力的场景，网页端目前补不上，得回到 GIMP 或 Krita。
 
+## 延伸阅读
+
+- [图片格式选择指南：WebP、PNG 与 JPEG](../tutorial/image-format-guide.md)：导出时该存成什么格式
+- [SVG 入门：格式选型、AI 生成与 VSCode 预览](../web/svg-guide.md)：矢量与位图的分工
+
 [^1]: [webimg](https://webimg.app/) 与 [webimg GitHub 仓库](https://github.com/gytisrepecka/webimg)
 [^2]: [EXTPIXEL](https://extpixel.vercel.app/) 与 [EXTPIXEL GitHub 仓库](https://github.com/NubPlayz/EXTPIXEL)
 [^3]: [Pine Crop GitHub 仓库](https://github.com/wclaytor/pine-crop)

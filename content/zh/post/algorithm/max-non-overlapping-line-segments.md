@@ -163,4 +163,9 @@ var numberOfSets = function (n, k) {
 
 端点可重合的组合题，本质是「允许相邻线段共享端点」带来的重复计数修正：从 `C(n, 2k)` 推广到 `C(n + k - 1, 2k)`。若不想推公式，DP 的两种状态定义都够用——`[0/1]` 标记末段是否以当前点结尾，或用前缀和压缩枚举范围。
 
+## 延伸阅读
+
+- [动态规划求不重叠回文子串最大数目](max-non-overlapping-palindromes.md)：同型的状态设计与转移
+- [求出数组的 X 值](find-x-value-of-array.md)：数组遍历的写法对照
+
 [^1]: [LeetCode 1621. Number of Sets of K Non-Overlapping Line Segments](https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/)

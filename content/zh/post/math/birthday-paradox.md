@@ -85,4 +85,9 @@ for n in (10, 20, 22, 23, 30, 50, 70):
 
 23 是「至少一对相同」超过 50% 的最小人数。反直觉的根源是把问题误当成「指定两人相同」：前者随 $n$ 呈平方级增长的对数，后者恒为 $1/365$。记住补集算法——先算「全都不同」再取反，是这类「至少一个」问题的通用套路。
 
+## 延伸阅读
+
+- [高数竞赛题的双曲函数类比](calculus-hyperbolic-analogue.md)：竞赛题里的类比手法
+- [正方形内与抛物线相切的圆](circle-tangent-parabola.md)：几何题的解法拆解
+
 [^1]: [Birthday problem - Wikipedia](https://en.wikipedia.org/wiki/Birthday_problem)&[betterexplained](https://betterexplained.com/articles/understanding-the-birthday-paradox/)

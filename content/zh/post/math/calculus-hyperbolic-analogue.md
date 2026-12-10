@@ -76,3 +76,8 @@ $$x_n \le \left(\frac{2}{3}\right)^{n-1} x_1 = \left(\frac{2}{3}\right)^{n-1}$$
 ## 结语
 
 证明只依赖两件事：$\operatorname{ch}$ 的单调性，以及一组带余项的多项式界。常数 $1/5$ 与 $1/2 - 1/20$ 的作用只是让比值落在 $(0, 1)$ 内——任何满足这一点的余项估计都能得到同样的收敛结论。
+
+## 延伸阅读
+
+- [正方形内与抛物线相切的圆](circle-tangent-parabola.md)：另一道几何竞赛题
+- [复数与欧拉公式](complex-number-euler-formula.md)：复数的指数形式
