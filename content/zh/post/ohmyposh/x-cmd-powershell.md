@@ -13,9 +13,9 @@ categories:
   - windows
 ---
 
-本文完整记录一次终端主题工具链的“从入门到放弃”：在 PowerShell 中安装 x-cmd，通过 x-cmd 安装并管理 Oh My Posh，升级 Oh My Posh 后主题固定无法更改，一路排查到 x-cmd 源码，最终卸载 x-cmd、改用 winget 直装原生 Oh My Posh 的过程。[^1]
+在 PowerShell 里用 x-cmd 装 Oh My Posh，升级到 30.x 之后主题再也换不动。一路查到 x-cmd 源码，最后卸载它、改用 winget 直装原生 Oh My Posh。[^1]
 
-适合以下读者：被 x-cmd 或 Oh My Posh 主题问题困扰的人；想了解“中间层工具”如何因上游版本升级而静默失效的人；以及想直接使用原生 Oh My Posh 的人。读完你不仅能复现整个排查思路，还能照着最后一步完成迁移。
+故障形态值得单独记一次：中间层工具因为上游换了一版机制而静默失效，报错为零，只是行为不对。
 
 ## 为什么用 x-cmd
 
@@ -322,7 +322,7 @@ $PSNativeCommandArgumentPassing  # Legacy ✓
 
 绕开中间层后，winget 安装 + profile 一行 init 的方案更简单也更稳定：依赖单一、升级无忧、主题切换直白。这也是对“中间层工具”的一次真实教训——包一层管理器的便利，需要用跟随上游变更的维护成本来换。
 
-**行动建议**：[^4]
+想直接跳到结果的话，只需三步[^4]：
 
 1. 只想要提示符主题：直接用 `winget install JanDeDobbeleer.OhMyPosh`，不要引入 x-cmd
 2. profile 加一行 `oh-my-posh init pwsh --config dracula | Invoke-Expression`

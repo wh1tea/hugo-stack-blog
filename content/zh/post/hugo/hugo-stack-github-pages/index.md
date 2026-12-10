@@ -14,7 +14,7 @@ image: cover.svg
 
 这篇博客就是最终成果。记录一下我是如何用 Hugo + Stack 主题 + GitHub Pages，从零搭出一个中英双语的静态博客。[^1]
 
-## 简介
+## 技术选型
 
 | 组件         | 选择理由                                                                   |
 | ------------ | -------------------------------------------------------------------------- |
@@ -250,22 +250,32 @@ rm -rf public resources && hugo --gc --minify
 
 ## 常见问题
 
-**Q：样式全乱 / 资源 404？** 大概率是 `baseurl` 没改，或没按 Pages 的子路径部署。
+### 样式全乱、资源 404
 
-**Q：如何更新主题？** 模板自带每日自动更新（update-theme.yml），也可手动：
+大概率是 `baseurl` 没改，或者没按 Pages 的子路径部署。项目页的路径带仓库名前缀，`baseurl` 少了这一段，CSS 和图片的请求都会落到根目录上去。
+
+### 主题怎么更新
+
+模板自带每日自动更新（`update-theme.yml`），也可手动：
 
 ```bash
 hugo mod get -u github.com/CaiJimmy/hugo-theme-stack/v4
 hugo mod tidy
 ```
 
-**Q：中文阅读时长不准？** 检查 `hasCJKLanguage = true` 是否设置。
+### 中文阅读时长不准
 
-**Q：本地报 Dart Sass 相关错误？** 主题 SCSS 需要 Dart Sass（不是 libsass），确认已安装并加入 PATH。
+检查 `hasCJKLanguage = true` 是否设置。关掉它，Hugo 会按英文的「词数除以速度」算，中文没有空格切词，算出来只有几秒。
+
+### 本地报 Dart Sass 错误
+
+主题 SCSS 需要 Dart Sass（不是 libsass），确认已安装并加入 PATH。迁移过程和坑记在 [Hugo 换用 Dart Sass](../hugo-dart-sass-migration.md)。
 
 ## 结语
 
-整个流程最重的部分其实是写文章，工具链本身半小时就能跑通。静态博客 + Markdown + Git 的工作流，专注内容、零维护成本，适合长期使用。接下来打算吧其他平台分散的博客也沉淀到这里，欢迎交换友链。
+整个流程最重的部分其实是写文章，工具链本身半小时就能跑通。真正的维护成本不在构建，而在两处配置：一处是 `baseurl`，改错就是全站样式失效；一处是主题版本，跟着 Stack 的大版本走，否则模板改动会悄悄错位。
+
+静态博客 + Markdown + Git 这套组合的好处是全部可回滚——出问题 `git checkout` 回上一个 commit，重新构建即可。
 
 [^1]: [HUGO](https://gohugo.io/)
 

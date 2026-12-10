@@ -13,7 +13,7 @@ categories:
   - hugo
 ---
 
-> 面向小白：拆解 `<username>.github.io` 这个纯静态博客的完整实现。读完你会明白从写一篇文章到读者看到它，每一步发生了什么。[^1]
+> 拆解 `<username>.github.io` 这个纯静态博客的完整实现：从写一篇文章到读者看到它，中间每一步做了什么。[^1]
 
 ## 这是什么
 
@@ -174,14 +174,13 @@ on:
 - 需要实时交互、用户系统、复杂评论
 - 文章非常多（上千篇）时，前端全量加载 JSON 会变慢
 
-## 总结
+## 结语
 
-- 静态博客 = Markdown 写作 + 构建脚本 + 前端渲染，三层各司其职
-- GitHub Pages 免费托管，`.nojekyll` 是让 `_data/` 可访问的关键
-- 零框架意味着零依赖、加载快、完全可控，代价是功能要自己写
-- 想搭一个：创建 `<username>.github.io` 仓库，写第一篇 `.md`，push 即可[^5]
+三层分工是这个架构的全部：Markdown 负责内容，构建脚本把 `.md` 编译成 JSON，前端在浏览器里取 JSON 再渲染。任何一层换掉都不影响另外两层——这也是为什么可以不用框架：不用框架省下的是依赖和加载时间，代价是搜索、标签、分页这些功能得自己写一遍。
 
-具体搭建步骤见 [GitHub Pages 博客搭建教程](setting-up-github-io-blog.md)。
+`.nojekyll` 看起来是个无关紧要的空文件，实际很关键：没有它，Pages 会用 Jekyll 的规则过滤以 `_` 开头的目录，`_data/` 直接 404。
+
+想自己搭一个：建 `<username>.github.io` 仓库，写第一篇 `.md`，push。[^5] 具体步骤见 [GitHub Pages 博客搭建教程](setting-up-github-io-blog.md)。
 
 [^1]: [项目源码](https://github.com/wh1tea/wh1tea.github.io) 本博客仓库
 

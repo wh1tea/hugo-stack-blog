@@ -30,7 +30,7 @@ categories:
 
 C 语言把下标与指针运算绑死：`a[i]` 完全等价于 `*(a + i)`[^1]。这种对应关系要求下标从 0 起，否则表达式不再成立。C 的成功让 0 基索引成为事实标准，C++、Java、JavaScript、Python 相继沿用。
 
-在 C 之前，**Fortran、Algol、COBOL** 默认从 1 开始，Pascal 甚至允许自定义索引范围。0 基不是「自古以来」，而是 C 生态的胜利。
+在 C 之前，Fortran、Algol、COBOL 默认从 1 开始，Pascal 甚至允许自定义索引范围。0 基不是「自古以来」，而是 C 生态的胜利。
 
 ## Dijkstra 的数学论证
 
@@ -43,22 +43,22 @@ Edsger W. Dijkstra 在 1982 年的短文《Why numbering should start at zero》
 | c)   | `2 ≤ i ≤ 12` |
 | d)   | `1 < i < 13` |
 
-他论证 **a) 最优**，理由有两点：
+他论证 a) 最优，理由有两点：
 
-1. **差值为长度**：上界减下界（13 − 2 = 11）恰好是元素个数。
-2. **空集表示自然**：上下界相等时（`2 ≤ i < 2`）自然表示空序列。
+1. 差值为长度：上界减下界（13 − 2 = 11）恰好是元素个数。
+2. 空集表示自然：上下界相等时（`2 ≤ i < 2`）自然表示空序列。
 
-用这个**左闭右开区间**表示长度为 N 的数组索引：从 1 开始会得到 `1 ≤ i < N+1`，从 0 开始则是 `0 ≤ i < N`，后者干净得多。Dijkstra 的结论是：元素的序号等于它前面元素的个数。
+用这个左闭右开区间表示长度为 N 的数组索引：从 1 开始会得到 `1 ≤ i < N+1`，从 0 开始则是 `0 ≤ i < N`，后者干净得多。Dijkstra 的结论是：元素的序号等于它前面元素的个数。
 
 ## 争议与补充
 
 Dijkstra 的论证并非无懈可击。Ned Batchelder[^3]和 Hacker News[^4]转载该文时，评论区有人指出：
 
-- 「`0 ≤ i < N` 更漂亮」是一个**审美判断**，无法说服已经习惯从 1 开始的人。
-- 半开区间方便求长度和相邻拼接，但**求最大元素**反而不如闭区间直观。
-- 人类语言天然用「第一个」「第二个」，0 基与直觉存在**阻抗失配**，这也是 C 指针差一错误的经济代价来源。
+- 「`0 ≤ i < N` 更漂亮」是一个审美判断，无法说服已经习惯从 1 开始的人。
+- 半开区间方便求长度和相邻拼接，但求最大元素反而不如闭区间直观。
+- 人类语言天然用「第一个」「第二个」，0 基与直觉存在阻抗失配，这也是 C 指针差一错误的经济代价来源。
 
-换句话说，0 基是**工程效率与数学优雅的合流**，而不是纯粹的「正确」。
+换句话说，0 基是工程效率与数学优雅的合流，而不是纯粹的「正确」。
 
 ## 结语
 
@@ -67,4 +67,4 @@ Dijkstra 的论证并非无懈可击。Ned Batchelder[^3]和 Hacker News[^4]转�
 [^1]: [Zero-based numbering — Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering)
 [^2]: [EWD831: Why numbering should start at zero — Dijkstra](https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html)
 [^3]: [Why numbering should start at zero — Ned Batchelder](https://nedbatchelder.com/blog/200909/why_numbering_should_start_at_zero)
-[^4]:[Hacker News 讨论：Why numbering should start at zero](https://news.ycombinator.com/item?id=36742920)
+[^4]: [Hacker News 讨论：Why numbering should start at zero](https://news.ycombinator.com/item?id=36742920)

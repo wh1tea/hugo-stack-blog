@@ -14,7 +14,7 @@ categories:
 
 在 Windows 上用 PowerShell 7（pwsh）管理 conda 环境时，执行 `conda activate py_env` 后出现两个诡异现象：提示符没有出现 `(py_env)`，紧接着执行任何 conda 子命令（`conda env list`、`conda install` 等）都报 `invalid choice: ''`。[^1]
 
-表面看像是「激活失败」，但排查后发现激活其实生效了，真正的坑在 conda 的 PowerShell 激活脚本和 pwsh 7 的原生参数传递方式上。本文完整记录这次 bug 从出现、排查、验证到修复的全流程，读完你不仅能修好同类问题，还能掌握一套可复用的调试方法。[^2]
+表面看像是「激活失败」，但排查后发现激活其实生效了，真正的坑在 conda 的 PowerShell 激活脚本和 pwsh 7 的原生参数传递方式上：激活脚本把两个环境变量写成空字符串，模块把它们原样透传给 `conda.exe`，而 pwsh 7.3 之后默认的 `Standard` 传递方式会把空串如实送进原生进程，解析器于是报 `invalid choice: ''`。[^2]
 
 ## 问题现象
 
@@ -152,9 +152,9 @@ conda env list    # 恢复正常 ✓
 
 这次问题不是单点故障，而是三个因素叠加：
 
-1. **conda 24.11.3 的 PowerShell 激活脚本**把 `_CE_M` / `_CE_CONDA` 写成空字符串（而不是保持 `$null`）
-2. **Conda.psm1 模块**无条件透传这两个变量给 conda.exe
-3. **pwsh 7.3+ 默认的 `Standard` 参数传递**如实把空字符串传给原生命令，conda 解析器因此报 `invalid choice: ''`
+1. conda 24.11.3 的 PowerShell 激活脚本把 `_CE_M` / `_CE_CONDA` 写成空字符串，而不是保持 `$null`。
+2. `Conda.psm1` 模块无条件把这两个变量透传给 `conda.exe`。
+3. pwsh 7.3+ 默认的 `Standard` 参数传递如实把空字符串送进原生命令，conda 解析器因此报 `invalid choice: ''`。
 
 另外还有两个次要因素，共同造成了「激活失败」的观感：
 
@@ -209,17 +209,19 @@ python -c "import sys; print(sys.prefix)"
 
 `conda env list` 不再报错，python 正确指向 `py_env`，问题解决。
 
-## 经验总结
+## 排查方法
 
-回头看，这次排查最值钱的不是那个 `Legacy` 配置，而是方法本身：
+回头看，最值钱的不是那个 `Legacy` 配置，而是方法本身。
 
-- **把「现象」翻译成「可复现的最小问题」**：从「激活失败」到「activate 后 conda 子命令收到空字符串参数」，问题边界一下子清晰了
-- **先好后坏的时序是金线索**：activate 前后对比，变量差异直接指向 `_CE_M` / `_CE_CONDA`
-- **报错信息里藏着答案**：`invalid choice: ''` 里的 `''` 就是空字符串，顺着「谁传了空串」问下去就找到了 `Invoke-Conda`
-- **假设必须双向验证**：手动复位变量和切换 Legacy 模式两条路都通，根因才算实锤
-- **分清「观感」和「功能」**：提示符不显示 ≠ 激活失败，先确认 python 真的切换了
+第一步把现象翻译成可复现的最小问题：从「激活失败」收敛到「activate 后 conda 子命令收到空字符串参数」，问题边界立刻清晰，剩下的只是找谁传了空串。
 
-下次遇到「某个命令在旧环境正常、新环境报错」的问题，优先检查版本差异——这次就是 pwsh 7.3 的参数传递行为变更，坑了所有升级上来的 5.1 老用户。
+第二步抓时序：activate 前后对比变量，差异直接指向 `_CE_M` / `_CE_CONDA`。报错信息本身也是答案——`invalid choice: ''` 里那个 `''` 就是空字符串，顺着「谁传的」问下去就能落到 `Invoke-Conda`。
+
+第三，假设要双向验证。手动复位变量和切换 `Legacy` 模式两条路都能修好，根因才算实锤；只有一条能修，说明找到的是中途某一环，不是源头。
+
+最后分清「观感」和「功能」：提示符不显示不等于激活失败，先确认 python 真的切换了，再决定要不要修提示符。
+
+下次遇到「某个命令在旧环境正常、新环境报错」，优先查版本差异——这次就是 pwsh 7.3 的参数传递行为变更，坑了所有从 5.1 升上来的用户。
 
 [^1]: [Conda 环境激活机制说明](https://docs.conda.io/projects/conda/en/latest/dev-guide/deep-dives/activation.html)
 

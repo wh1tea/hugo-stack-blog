@@ -2,7 +2,7 @@
 title: reorder_fm.py：批量重排 Markdown Front Matter
 slug: reorder-fm
 date: 2026-08-22T07:40:19+08:00
-description: 博客文章开头的 front matter 键顺序有规范？手动整理太累？用 reorder_fm.py 一条命令批量重排，本文把原理和用法讲到小白也能懂。
+description: 用 reorder_fm.py 一条命令批量重排 Markdown 的 front matter 键顺序：切边界、按序重建字典、幂等写回三个步骤的完整实现与实测。
 tags:
   - hugo
   - front-matter
@@ -13,7 +13,7 @@ categories:
 
 写 Markdown 博客时，每篇文章开头都有一块用 `---` 包裹的元数据，叫 **front matter**（标题、日期、标签、分类都在里面）。这个博客的写作规范对 front matter 的键顺序有明确要求：`title` → `slug` → `date` → `description` → `tags` → `categories` → `image`（如果有）。
 
-手动写新文章时顺序还算容易控制，但要批量整理几十篇旧文章，一篇篇打开调整顺序就很痛苦。本文介绍博客仓库 `scripts/` 下的小工具 `reorder_fm.py`：一条命令递归重排整个目录的 front matter，并尽量讲清楚它背后的原理，零基础也能看懂。[^1]
+手动写新文章时顺序还算容易控制，批量整理几十篇旧文章就麻烦了。博客仓库 `scripts/` 下的 `reorder_fm.py` 用一条命令递归重排整个目录的 front matter。[^1]
 
 ## Front Matter 是什么
 
@@ -35,13 +35,13 @@ The main text begins here.
 
 ## 为什么要固定键顺序
 
-键顺序不影响渲染结果——Hugo 不关心 `title` 写在 `date` 前面还是后面。统一顺序纯粹是**给人看的规范**：
+键顺序不影响渲染结果——Hugo 不关心 `title` 写在 `date` 前面还是后面。统一顺序纯粹是给人看的规范：
 
-- **可读性**：打开任何一篇文章，第一眼就知道「标题、slug、日期、描述、标签、分类」在哪
-- **一致性**：用 Front Matter CMS 新建的文章就是这个顺序，手写文章对齐后全站统一
-- **易对比**：`git diff` 时，同一位置的键互相比较，改动一目了然
+- 可读性：打开任何一篇文章，第一眼就知道「标题、slug、日期、描述、标签、分类」在哪
+- 一致性：用 Front Matter CMS 新建的文章就是这个顺序，手写文章对齐后全站统一
+- 易对比：`git diff` 时，同一位置的键互相比较，改动一目了然
 
-所以规范定下来之后，剩下的问题就是：**怎么把不符合顺序的文件批量改对？**
+规范定下来之后，剩下的问题是怎么把不符合顺序的文件批量改对。
 
 ## 环境准备
 
@@ -92,7 +92,7 @@ python reorder_fm.py document.md --order title date tags
 
 ## 脚本原理
 
-`reorder_fm.py` 的核心逻辑只有三步：**切出 front matter → 按顺序重建字典 → 写回文件**。
+`reorder_fm.py` 的核心逻辑只有三步：切出 front matter、按顺序重建字典、写回文件。
 
 ### 找到 front matter 的边界
 
@@ -107,7 +107,7 @@ end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
 fm = "\n".join(lines[1:end])            # 两个 --- 之间的部分
 ```
 
-这就是为什么**没有 front matter 的文件会被自动跳过**，混在目录里的普通笔记不会被误改。
+这就是没有 front matter 的文件会被自动跳过的原因——混在目录里的普通笔记不会被误改。
 
 ### 按顺序重建字典
 
@@ -150,7 +150,7 @@ else:
     print(f"无变化: {filepath}")
 ```
 
-只读不写的幂等设计意味着：**重复运行是安全的**，顺序已经正确的文件不会被反复改动。
+只读不写的幂等设计意味着重复运行是安全的，顺序已经正确的文件不会被反复改动。
 
 ## 实测效果
 
@@ -188,11 +188,11 @@ categories:
 
 ## 常见问题
 
-**报 `ModuleNotFoundError: No module named 'ruamel'`**
+### 报 `ModuleNotFoundError: No module named 'ruamel'`
 
 没有安装依赖，先执行 `pip install ruamel.yaml`。
 
-**Windows 的 Python 打不开 `/mnt/...` 路径**
+### Windows 的 Python 打不开 `/mnt/...` 路径
 
 Windows 原生 Python 不认 WSL 的 `/mnt/` 路径，要把参数写成 Windows 格式：
 
@@ -202,11 +202,11 @@ python D:\Projects\hugo-stack-blog\scripts\reorder_fm.py D:\docs
 
 或者干脆用 WSL 里的 `python3` 配合 `/mnt/d/...` 路径。
 
-**目录里混着非博客文件会被改吗**
+### 目录里混着非博客文件会被改吗
 
 不会。脚本只处理以 `---` 开头、且包含完整 front matter 的 `.md` 文件，其余原样跳过。
 
-**想保留引号或自定义缩进**
+### 想保留引号或自定义缩进
 
 脚本输出统一用无引号形式，缩进固定为 2 空格、序列缩进 4 空格。有特殊需求可以改脚本里 `out.indent(...)` 和 dump 部分的参数。
 

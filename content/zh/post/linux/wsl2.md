@@ -10,9 +10,9 @@ categories:
   - linux
 ---
 
-WSL（Windows Subsystem for Linux）是微软为 Windows 10/11 提供的 Linux 兼容层，无需虚拟机或双系统即可原生运行 Linux 命令与应用。WSL2 作为第二代版本，在性能、兼容性和资源占用之间取得了更好的平衡。
+WSL（Windows Subsystem for Linux）是微软为 Windows 10/11 提供的 Linux 兼容层，不用开虚拟机、不用双系统就能运行 Linux 命令。WSL2 把内核换成真 Linux，在性能、兼容性和资源占用之间取了更好的平衡。[^1]
 
-本文面向有编程基础的开发者，介绍 WSL2 的安装、初始化配置、资源限制与常见问题排查。读完你就能在 Windows 上顺畅搭建 Linux 开发环境。[^1]
+WSL1 和 WSL2 的差别不只是版本号——一个是系统调用翻译，一个是轻量虚拟机，选错会在文件 I/O 和网络行为上直接踩坑。下面从选型讲起，再到安装、初始化、资源限制与常见问题的排查。
 
 ## WSL1 与 WSL2 怎么选
 
@@ -174,12 +174,11 @@ networkingMode=mirrored
 
 ## 结语
 
-WSL2 让 Windows 开发者无需虚拟机或双系统即可使用完整 Linux 环境。核心建议：
+WSL2 的价值在于把「我需要一个 Linux」从一件重活变成一条命令。真正影响日常体验的只有三处：安装用 `wsl --install` 而不是手动开功能（少了它就得自己踩组件版本）；终端用 Windows Terminal 而不是 conhost（复制粘贴、分屏、字体渲染都是后者的短板）；资源用 `.wslconfig` 明确限制（默认会吃掉一半内存，`vmmem` 涨到几个 G 是常见现象）。
 
-- 用 `wsl --install` 一键安装
-- 安装 Windows Terminal 提升体验
-- 用 `.wslconfig` 限制资源占用
-- 国内用户更换软件源[^5]
+国内网络环境下还多一步：换软件源，否则 `apt` 会卡在几十 KB/s。[^5]
+
+跨文件系统的性能是最后一个容易忽略的点——把项目放在 `/home` 下，别放在 `/mnt/c`，后者走 9P 协议，小文件读写会慢一个量级。
 
 [^1]: [Microsoft Learn - 设置 WSL 开发环境](https://learn.microsoft.com/zh-cn/windows/wsl/setup/environment)
 

@@ -15,7 +15,7 @@ categories:
 
 `conda activate py_env` 之后，提示符纹丝不动：没有 `(py_env)`，没有 Python 图标。环境确实激活了（`python` 能解析到环境路径），但 Oh My Posh 就是不给面子。[^1]
 
-本文面向 Windows + PowerShell 用户，完整走一遍从 `oh-my-posh debug` 定位、读源码找根因、自定义主题修复到三场景实测的过程。读完你能独立排查任何「段不显示」的问题。
+问题出在主题给 Python 段写的 `display_mode` 和 `fetch_virtual_env` 两个属性上，`CONDA_DEFAULT_ENV` 从头到尾没被读过。下面是定位过程、源码结论和修复后的三种场景实测。
 
 ## 现象：激活 Conda 环境后提示符无反应
 
@@ -143,15 +143,15 @@ oh-my-posh init pwsh --config "$HOME\.config\oh-my-posh\themes\dracula.omp.json"
 
 ## 排查中的坑
 
-- **WSL interop 下 conda hook 加载失败**：从 WSL 启动 `pwsh.exe` 时，profile 里的 `conda init` 钩子报「表达式不是有效命令」，测试环境不可信。干净的验证方式是手动设环境变量，别依赖真实激活
-- **WindowsApps 目录在 WSL 里不可枚举**：拿不到主题文件路径，但 `oh-my-posh debug` 的输出里会打印解析出的主题路径，正则提出来即可
-- **pwsh 执行策略挡住 WSL 路径脚本**：`\\wsl.localhost\...` 下的 `.ps1` 被判定未签名，加 `-ExecutionPolicy Bypass` 并把脚本拷到 `%TEMP%` 再跑
+- WSL interop 下 conda hook 加载失败：从 WSL 启动 `pwsh.exe` 时，profile 里的 `conda init` 钩子报「表达式不是有效命令」，测试环境不可信。干净的验证方式是手动设环境变量，别依赖真实激活
+- WindowsApps 目录在 WSL 里不可枚举：拿不到主题文件路径，但 `oh-my-posh debug` 的输出里会打印解析出的主题路径，正则提出来即可
+- pwsh 执行策略挡住 WSL 路径脚本：`\\wsl.localhost\...` 下的 `.ps1` 被判定未签名，加 `-ExecutionPolicy Bypass` 并把脚本拷到 `%TEMP%` 再跑
 
 ## 结语
 
 根因一句话：jandedobbeleer 内置 Python 段的 `display_mode: "files"` + `fetch_virtual_env: false`，让段只认目录里的文件 / venv 文件夹，Conda 的 `CONDA_DEFAULT_ENV` 完全被无视；pure 和 dracula 则根本没有 Python 段。
 
-行动建议：段不显示先用 `oh-my-posh debug` 看启用状态；查段配置时认准 v30 的 `options` 键和 `fetch_virtual_env` 属性名；主题修改一律走用户目录副本 + 全路径 `--config`，别动 WindowsApps 内置文件。
+落到操作上是三步：段不显示先用 `oh-my-posh debug` 看启用状态；查段配置时认准 v30 的 `options` 键和 `fetch_virtual_env` 属性名；主题修改一律走用户目录副本 + 全路径 `--config`，别动 WindowsApps 内置文件。
 
 相关的提示符配置见 [终端提示符配置：让 Oh My Posh 显示 Conda 环境](terminal-theme-conda-prompt.md)（旧版方案，属性名已过时）；conda 激活后子命令报错的修复见 [conda activate 后报 invalid choice](../conda/conda-pwsh-activate-fix.md)。
 
