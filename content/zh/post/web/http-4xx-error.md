@@ -21,8 +21,6 @@ categories:
 - **405 Method Not Allowed**：方法不支持
 - **429 Too Many Requests**：请求太频繁[^1]
 
----
-
 ## 403 Forbidden——禁止访问
 
 ### 含义
@@ -60,8 +58,6 @@ ModSecurity 等 WAF（Web 应用防火墙）规则将请求误判为攻击。
 2. 检查 Web 服务器配置文件（`.htaccess`、`nginx.conf`）中的访问控制规则
 3. 查看服务器错误日志（Apache 的 `error_log` 或 Nginx 的 `error.log`），过滤客户端 IP 获取具体拒绝原因
 4. 检查防火墙和安全模块（如 ModSecurity）日志，确认是否为误拦截[^3]
-
----
 
 ## 404 Not Found——资源未找到
 
@@ -101,8 +97,6 @@ Nginx 的 `root` 指令指向了错误的目录，或 `location` 块配置有误
 3. 查看服务器访问日志和错误日志，确认请求是否到达及具体错误原因
 4. 检查 DNS 解析是否正确（`nslookup` 或 `dig` 命令）
 
----
-
 ## 405 Method Not Allowed——方法不允许
 
 ### 含义
@@ -133,8 +127,6 @@ Nginx 或 Apache 代理未正确转发请求方法。
    - Spring：检查 `@RequestMapping` 及其变体注解
    - Express.js：验证路由是否绑定了正确的方法中间件
    - 确保服务器配置了 `OPTIONS` 方法的正确处理（尤其涉及 CORS 时）
-
----
 
 ## 429 Too Many Requests——请求过多
 
@@ -168,8 +160,6 @@ Nginx 或 Apache 代理未正确转发请求方法。
    - 尊重响应头中的 `Retry-After` 字段
 4. **设置合规的 User-Agent**：提供有意义的、可识别的 `User-Agent`
 5. **控制并发数**：将并发请求控制在较低数量（如 3 个以内），尽量串行发送
-
----
 
 ## 总结
 

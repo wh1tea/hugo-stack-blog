@@ -20,8 +20,6 @@ Error while loading conda entry point: conda-libmamba-solver (module 'libmambapy
 
 更糟糕的是，所有 conda 命令——包括`conda info`、 `conda config`、`conda install`——都会先输出这行错误，导致很多操作无法正常进行。本文记录这个问题的根本原因和三种递进式修复方法。
 
----
-
 ## 问题原因
 
 Conda 从 22.11 版本开始引入 **libmamba** 作为可选的依赖求解器后端。相比传统 solver，libmamba 使用 C++ 实现的核心解析引擎，速度提升数倍到数十倍。[^1]
@@ -34,8 +32,6 @@ Conda 从 22.11 版本开始引入 **libmamba** 作为可选的依赖求解器�
 当 `conda-libmamba-solver` 和 `libmambapy` 版本不匹配时——比如 conda 升级后旧的 solver 引用了新版 libmambapy 中已移除的 `QueryFormat` 属性——就会触发这个错误。
 
 最棘手的地方在于：Conda **启动时就会加载所有注册的插件**，所以即使你想运行 `conda config --set solver classic` 切换回经典求解器，也会先被这个错误拦截。
-
----
 
 ## 修复方案
 
@@ -67,15 +63,15 @@ Remove-Item -Recurse -Force conda_libmamba_solver
 
 # 对其他三个目录重复相同操作
 takeown /F conda_libmamba_solver-24.1.0.dist-info /R /D Y
-icacls conda_libmamba_solver-24.1.0.dist-info /grant "$env:USERNAME:F" /T /Q
+icacls conda_libmamba_solver-24.1.0.dist-info /grant "$env:USERNAME`:F" /T /Q
 Remove-Item -Recurse -Force conda_libmamba_solver-24.1.0.dist-info
 
 takeown /F libmambapy /R /D Y
-icacls libmambapy /grant "$env:USERNAME:F" /T /Q
+icacls libmambapy /grant "$env:USERNAME`:F" /T /Q
 Remove-Item -Recurse -Force libmambapy
 
 takeown /F libmambapy-2.0.5.dist-info /R /D Y
-icacls libmambapy-2.0.5.dist-info /grant "$env:USERNAME:F" /T /Q
+icacls libmambapy-2.0.5.dist-info /grant "$env:USERNAME`:F" /T /Q
 Remove-Item -Recurse -Force libmambapy-2.0.5.dist-info
 ```
 
@@ -93,8 +89,6 @@ solver: classic
 
 如果文件不存在，直接新建一个写入以上内容即可。
 
----
-
 ## 验证修复
 
 打开新的 PowerShell 窗口，运行：
@@ -106,8 +100,6 @@ conda info
 - 不再出现 `Error while loading conda entry point` 字样
 - 正常显示 conda 版本和环境信息
 - `conda install` / `conda create` 等命令也能正常使用[^3]
-
----
 
 ## 事后思考
 
@@ -122,8 +114,6 @@ conda info
 
 这是一个专为 **Windows 系统** 设计的 PowerShell 强制删除脚本，核心目的是**强行抹除 Anaconda 中与 `libmamba` 相关的残留文件**。通常只有在标准 `conda remove` 命令因“权限不足”、“文件占用”或“卸载程序损坏”而失败时，才会使用这种“底层暴力”手段。
 
----
-
 ### 定位目录
 
 ```powershell
@@ -132,8 +122,6 @@ cd D:\ProgramData\anaconda3\Lib\site-packages\
 
 - **作用**：切换到 Python 第三方库（Site Packages）的物理存放路径。
 - **注意**：Anaconda 安装在此路径下。如果你的 Anaconda 装在别的盘（如 `C:\Users\xxx\anaconda3`），此处需对应修改。
-
----
 
 ### 核心三连击（以 `conda_libmamba_solver` 为例）
 
@@ -146,7 +134,7 @@ cd D:\ProgramData\anaconda3\Lib\site-packages\
   - `/D Y`：如果系统弹出“是否确认”的对话框（针对无法解析的 ACL），默认自动选择 **“是(Y)”**，保证脚本无人值守运行。
 - **底层逻辑**：在 Windows 中，即使是管理员，默认也无法删除由 `SYSTEM` 或 `TrustedInstaller` 创建的文件。`takeown` 先把“主人”换成当前管理员账户，为后续授权铺路。
 
-#### ② `icacls conda_libmamba_solver /grant "$env:USERNAME`:F" /T /Q`
+#### ② ``icacls conda_libmamba_solver /grant "$env:USERNAME`:F" /T /Q``
 
 - **作用**：**显式授予当前用户“完全控制”权限**。
 - **参数拆解**：
@@ -163,8 +151,6 @@ cd D:\ProgramData\anaconda3\Lib\site-packages\
   - `-Recurse`：删除文件夹内所有子内容。
   - `-Force`：强制删除只读、隐藏或系统属性的文件，跳过确认提示。
 
----
-
 ### 重复操作四个目录
 
 脚本后续对以下四个目录做了完全相同的处理：
@@ -178,16 +164,12 @@ cd D:\ProgramData\anaconda3\Lib\site-packages\
 
 **为什么要删这四个**：标准的 `conda remove libmamba` 有时只会卸载元数据（dist-info）而留下源码包，或者反之。这四者缺一不可，必须全部物理清除，才能让 Anaconda 彻底“忘记”曾经装过 `libmamba` 求解器。
 
----
-
 ### 脚本的潜在风险与注意事项（必看）
 
 - **不可逆操作**：`Remove-Item -Force` 不会进入回收站，删除即**永久丢失**。若删错路径（比如敲错文件夹名），整个 Python 环境可能直接瘫痪。
 - **破坏依赖完整性**：如果当前 Conda 环境默认使用 `libmamba` 作为求解器（`conda config --set solver libmamba`），删掉后执行 `conda install` 会直接报错，必须切回经典求解器：`conda config --set solver classic`。
 - **残留 `.pyc` 缓存**：强制删除后，`__pycache__` 缓存目录可能散落在 site-packages 根目录下，虽然不影响运行，但若想完全清理，可手动搜索删除。
-- **命令行引号陷阱**：脚本中 `/grant "$env:USERNAME`:F"` 的写法是 PowerShell 特有的变量展开（冒号紧跟在引号内）。若将此命令直接粘贴到 CMD（命令提示符）中会报错，必须保持在 **PowerShell（管理员）** 下运行。
-
----
+- **命令行引号陷阱**：脚本中 ``/grant "$env:USERNAME`:F"`` 的写法是 PowerShell 特有的变量展开（反引号转义冒号，避免 PowerShell 把 `$env:USERNAME` 之后的 `:F` 当成变量名的一部分而解析失败）。若将此命令直接粘贴到 CMD（命令提示符）中会报错，必须保持在 **PowerShell（管理员）** 下运行。
 
 ### 更优雅的安全替代方案（优先尝试）
 
@@ -203,8 +185,6 @@ mamba clean --all
 ```
 
 如果上述命令失效，再回头执行你提供的 PowerShell 脚本。
-
----
 
 ### 总结
 

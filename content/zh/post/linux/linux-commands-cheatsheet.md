@@ -23,8 +23,6 @@ categories:
 > - 最终实际执行的命令变成：`echo "Today is Wed Apr 01 12:30:00 CST 2026"`
 >   所以你会看到输出：`Today is Wed Apr 01 12:30:00 CST 2026`
 
----
-
 ## 目录操作
 
 | 命令      | 缩写来源                            | 说明                       | 示例                                   |
@@ -36,8 +34,6 @@ categories:
 | `rmdir`   | **R**e**m**ove **Dir**ectory        | 删除空目录                 | `rmdir empty_dir`                      |
 | `tree`    | —                                   | 以树形结构显示目录         | `tree -L 2`（只显示两层）              |
 | `dirname` | **Dir**ectory **Name**              | 取路径中的目录部分         | `dirname a/b/c` → `a/b`                |
-
----
 
 ## 文件操作
 
@@ -65,8 +61,6 @@ categories:
 | `realpath` | **Real** **Path**    | 解析为绝对路径                            | `realpath ./file`                   |
 | `readlink` | **Read** **Link**    | 显示符号链接的目标                        | `readlink -f symlink`               |
 
----
-
 ## 文本搜索与处理
 
 | 命令     | 缩写来源                                        | 说明                                    | 示例                               |
@@ -84,8 +78,6 @@ categories:
 | `xargs`  | —                                               | 将标准输入转为命令行参数                | `find . -name "*.log" \| xargs rm` |
 | `sponge` | —                                               | 吸收标准输入再写出（解决管道覆盖问题）  | `sort file \| sponge file`         |
 
----
-
 ## 查找
 
 | 命令      | 说明                             | 示例                            |
@@ -95,8 +87,6 @@ categories:
 | `which`   | 查找命令的可执行文件路径         | `which python3`                 |
 | `whereis` | 查找命令的二进制、源码、手册页   | `whereis ls`                    |
 | `type`    | 判断命令是内建、别名还是外部程序 | `type cd` → `shell builtin`     |
-
----
 
 ## 权限与用户
 
@@ -119,8 +109,6 @@ categories:
 | `usermod`  | **User** **Mod**ify       | 修改用户属性                 | `usermod -aG sudo user` |
 | `userdel`  | **User** **Del**ete       | 删除用户                     | `userdel -r user`       |
 | `groupadd` | **Group** **Add**         | 创建新组                     | `groupadd mygroup`      |
-
----
 
 ## 进程管理
 
@@ -146,8 +134,6 @@ categories:
 | `systemctl`  | **System** **C**on**t**ro**l**  | 管理 systemd 服务          | `systemctl start nginx`    |
 | `journalctl` | **Journal** **C**on**t**ro**l** | 查看 systemd 日志          | `journalctl -u nginx -f`   |
 
----
-
 ## 磁盘与存储
 
 | 命令        | 缩写来源                         | 说明                             | 示例                                 |
@@ -169,8 +155,6 @@ categories:
 | `tmpwatch`  | **T**e**mp** **Watch**           | 删除长时间未访问的临时文件       | `tmpwatch 10 /tmp`                   |
 | `fallocate` | **F**all**ocate**                | 快速预分配文件空间               | `fallocate -l 1G bigfile`            |
 
----
-
 ## 归档与压缩
 
 | 命令      | 缩写来源                          | 说明                          | 示例                           |
@@ -189,8 +173,6 @@ categories:
 | `unzstd`  | **Un**- **zstd**                  | 解压 .zst 文件                | `unzstd file.txt.zst`          |
 | `7z`      | **7**-**Z**ip                     | 7-Zip 压缩/解压               | `7z a archive.7z dir/`         |
 | `ar`      | **Ar**chive                       | 创建/管理静态库 .a 文件       | `ar rcs libfoo.a a.o b.o`      |
-
----
 
 ## 网络
 
@@ -223,8 +205,6 @@ categories:
 | `telnet`        | **Tel**ecommunication **Net**work               | 远程登录（明文，不安全）         | `telnet host 80`                    |
 | `hostnamectl`   | **Host**name **C**on**t**ro**l**                | 查看/修改主机名                  | `hostnamectl set-hostname myserver` |
 
----
-
 ## 系统信息
 
 | 命令          | 缩写来源                              | 说明                           | 示例                                |
@@ -250,8 +230,6 @@ categories:
 | `hwclock`     | **H**ard**w**are **Clock**            | 查看/设置硬件时钟（BIOS 时间） | `hwclock --show`                    |
 | `nproc`       | **N**umber of **Proc**essors          | 显示 CPU 核心数                | `nproc`                             |
 | `arch`        | **Arch**itecture                      | 显示系统架构                   | `arch` → `x86_64`                   |
-
----
 
 ## 包管理
 
@@ -281,8 +259,6 @@ categories:
 | `pacman` | **Pac**kage **Man**ager        | Arch 包管理工具 | `pacman -S nginx`      |
 | `yay`    | **Y**et **A**nother **Y**ogurt | AUR 包管理助手  | `yay -S google-chrome` |
 
----
-
 ## 文件传输 & 远程复制
 
 | 命令     | 缩写来源                                   | 说明                              | 示例                                    |
@@ -296,8 +272,6 @@ categories:
 | `curl`   | **C**lient **URL**                         | 支持众多协议的传输工具            | `curl -O https://example.com/file.zip`  |
 | `wget`   | **W**orld **W**ide **Web** **Get**         | 递归下载、断点续传                | `wget -c https://example.com/large.iso` |
 
----
-
 ## 链接与设备
 
 | 命令       | 缩写来源                      | 说明                   | 示例                               |
@@ -306,8 +280,6 @@ categories:
 | `readlink` | **Read** **Link**             | 读取符号链接的目标路径 | `readlink -f /usr/bin/python3`     |
 | `mknod`    | **M**a**k**e **Nod**e         | 创建设备文件           | `mknod /dev/mydev c 240 0`         |
 | `udevadm`  | **U**ser **Dev**ice **Adm**in | 管理 udev 设备规则     | `udevadm info -a -n /dev/sda`      |
-
----
 
 ## Shell 内建 & 编程相关
 
@@ -339,11 +311,7 @@ categories:
 | `case`         | —                       | 模式匹配分支语句               | `case $x in a) ...;; esac`         |
 | `select`       | —                       | 生成菜单供用户选择             | `select opt in a b c; do ... done` |
 
----
-
 ## 输入输出重定向 & 管道
-
----
 
 | 符号/命令  | 说明                                           | 示例                         |
 | ---------- | ---------------------------------------------- | ---------------------------- |
@@ -363,8 +331,6 @@ categories:
 | `$((...))` | **算术扩展**                                   | `echo $((5 + 3))`            |
 | `<(...)`   | **进程替换**：将命令输出作为文件传入           | `diff <(ls dir1) <(ls dir2)` |
 
----
-
 ## 信号
 
 | 信号      | 数值 | 说明                 | 用途                   |
@@ -379,8 +345,6 @@ categories:
 | `SIGTSTP` | 20   | 终端暂停（Ctrl + Z） | 将前台进程放到后台暂停 |
 | `SIGUSR1` | 10   | 用户自定义信号 1     | 应用自定义用途         |
 | `SIGUSR2` | 12   | 用户自定义信号 2     | 应用自定义用途         |
-
----
 
 ## 实用技巧速查
 
@@ -435,5 +399,3 @@ categories:
 | `$TERM`       | 终端类型                      |
 | `$PS1`        | 命令行提示符格式              |
 | `$?`          | 上一条命令的退出码            |
-
----

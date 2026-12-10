@@ -69,15 +69,15 @@ categories:
       "use strict";
 
       // 第 0 层：全局作用域
-      let globalVar = "🌍 全局变量 (第0层)";
+      let globalVar = "全局变量 (第0层)";
 
       // 第 1 层：外部函数 outer
       function outerFunction() {
-        let outerVar = "📦 外层函数变量 (第1层)";
+        let outerVar = "外层函数变量 (第1层)";
 
         // 第 2 层：内部函数 inner
         function innerFunction() {
-          let innerVar = "🧩 内层函数变量 (第2层)";
+          let innerVar = "内层函数变量 (第2层)";
 
           console.log("===== 查找 innerVar =====");
           // 第2层找到，停止

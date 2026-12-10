@@ -18,8 +18,6 @@ categories:
 最终项目代码在：[ball-battle](https://github.com/wh1tea/ball-battle)。
 Git 仓库里每一步都有对应的 commit，可以随时 `git checkout` 查看某阶段的状态。
 
----
-
 ## 在画布上画出一个像素小球
 
 ### 创建画布
@@ -110,8 +108,6 @@ ctx.fillText("位置 (150, 150)", 10, 20);
 
 `fillText` 是 Canvas 绘制文本的方法，常用于调试信息的显示。
 
----
-
 ## 第二阶段：让小球动起来并实现边界反弹
 
 ### 动画循环
@@ -164,8 +160,6 @@ function update() {
 ```
 
 碰撞检测的本质就这三步：移动 → 检查是否越界 → 反弹 + 修正位置。今后所有物理系统都基于这个模式扩展。
-
----
 
 ## 第三阶段：两个球碰撞 + 血量系统
 
@@ -234,8 +228,6 @@ function drawHpBar(ball) {
 
 点击画布重置血量，让玩家可以反复测试碰撞效果。
 
----
-
 ## 第四阶段：面向对象重构 + 音效
 
 ### Ball 类
@@ -301,8 +293,6 @@ export function playHitSound() {
 
 用 `prevAlive` 数组追踪每球上一帧的存活状态，只在状态从「生」变「死」时播放一次死亡音效，避免重复触发。
 
----
-
 ## 第五阶段：特殊能力 + 回血道具
 
 ### 吸血鬼球
@@ -356,8 +346,6 @@ var avgRadius = (a.radius + b.radius) / 2;
 a.takeDamage(baseDamage * (b.radius / avgRadius));
 b.takeDamage(baseDamage * (a.radius / avgRadius));
 ```
-
----
 
 ## 第六阶段：粒子特效 + 帧率无关计时
 
@@ -418,8 +406,6 @@ function gameLoop(timestamp) {
 
 这样不管帧率是 30fps 还是 144fps，小球的移动速度都是一致的。
 
----
-
 ## 第七阶段：ES Module 重构 + 配置驱动
 
 ### 模块化
@@ -469,8 +455,6 @@ function createBall(key) {
 
 加新球只需要往 `BALL_INIT` 加一行，不再需要到处复制粘贴构造函数调用。
 
----
-
 ## 第八阶段：4 球大战 — 毒刺与蛛网
 
 从 2 球扩展到 4 球，引入两个带全新机制的小球。
@@ -514,8 +498,6 @@ function draw() {
   drawParticles();  // 顶层：粒子
 }
 ```
-
----
 
 ## 第九阶段：钩子机制 — 最终架构
 
@@ -563,8 +545,6 @@ if (ball.isImmuneTo('sting')) continue;
 ```
 
 加新球不再需要改碰撞和更新逻辑，只新建文件、填配置即可。
-
----
 
 ## 总结
 

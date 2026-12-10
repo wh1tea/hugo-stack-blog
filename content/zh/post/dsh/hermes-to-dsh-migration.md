@@ -15,8 +15,6 @@ categories:
 
 > dsh（DeepSeek Harness）没有「从 Hermes 导入」按钮，也没有记忆服务，但它的技能发现机制是现成的：把 Hermes 的分类嵌套压平一层放进 `~/.dsh/skills/`，144 个技能立刻生效、无需重启；记忆则靠 `~/.dsh/AGENTS.md` 这条全局指令挂上指针。下面记录整个过程和踩过的坑。[^1]
 
----
-
 ## Hermes 里有什么
 
 要搬的两类资产都是 markdown：
@@ -27,8 +25,6 @@ categories:
 | 技能 | `~/.hermes/skills/`   | 每个技能一目录：`SKILL.md` + 可选 `references/`、`scripts/` | 压平后放技能根目录    |
 
 Windows 原生版路径同理，在 `%USERPROFILE%\.hermes`。本次实测的库是 145 个 `SKILL.md`（含 1 个归档在 `.archive/` 下的），活跃技能 144 个。
-
----
 
 ## 导出
 
@@ -41,8 +37,6 @@ cp -r ~/.hermes/skills ~/hermes-migrate/skills
 ```
 
 如果 dsh 装在 Windows、而 Hermes 在 WSL，绕开 `wsl` 命令的引号地狱，直接用 UNC 路径：`\\wsl.localhost\<发行版>\home\<用户>\.hermes\`。
-
----
 
 ## 核心坑：dsh 的技能发现只扫一层
 
@@ -70,8 +64,6 @@ find "$SRC" -mindepth 2 -maxdepth 4 -name SKILL.md -not -path '*/.*' |
 
 目录名建议与 `SKILL.md` front matter 的 `name` 保持一致（本次实测 144 个里有 3 个不一致，例如目录 `creative-ideation`、`name: ideation`）。发现机制虽然主要看 front matter，但两者对齐能避免日后的困惑。
 
----
-
 ## 放进 dsh：`~/.dsh/skills/`
 
 dsh 按优先级扫描技能根，数字越小越优先：
@@ -91,8 +83,6 @@ cp -r ~/hermes-migrate-flat/* ~/.dsh/skills/
 ```
 
 不需要重启 dsh：技能目录被实时监听，增删改会在下一个模型步骤反映到技能目录里。
-
----
 
 ## 记忆：没有服务，就挂全局指令
 
@@ -116,8 +106,6 @@ dsh 没有 Hermes 那种持久记忆服务，所以「迁移记忆」只能做�
 
 于是记忆的可用性从「每次人工提醒」变成「每个会话自动被告知去哪读」。三层分工是：`AGENTS.md` 负责注入指针，技能根负责提供技能，`MEMORY.md` 负责存内容。
 
----
-
 ## 验证
 
 **技能数对得上**（Windows PowerShell）：
@@ -132,16 +120,12 @@ dsh 没有 Hermes 那种持久记忆服务，所以「迁移记忆」只能做�
 
 **front matter 的坑**：dsh 要求 `name`（小写 kebab-case）与 `description` 齐全，缺失或格式非法就**静默丢弃**该技能——目录里不出现，而且不给任何提示。所以导入后建议逐个核一遍，别只看总数。
 
----
-
 ## 踩过的坑
 
 - **`~/.hermes/skills/.cache/` 里有大量无关的 `SKILL.md`**：裸跑 `find ~/.hermes/skills -name SKILL.md` 会把 `uv` 缓存里的嵌套副本一起捞出来。必须限定只走真实分类树（`-not -path '*/.*'`）。
 - **`maxdepth` 的语义**：`find` 的 `-maxdepth` 从基目录算起。三层目录结构（`分类/子类/技能/SKILL.md`）需要 `-maxdepth 4`，写 3 会静默漏掉最深的那一层。
 - **`.archive/` 不是活跃技能**：Hermes 会把归档技能留在技能根下，按目录名排除。
 - **`AGENTS.md` 的刷新是触碰驱动的**：dsh 不 watch 它，改动后靠新会话或一次文件操作生效；技能目录则是真 watcher，即时生效。
-
----
 
 ## 和 Hermes 机制怎么对应
 
@@ -156,8 +140,6 @@ dsh 没有 Hermes 那种持久记忆服务，所以「迁移记忆」只能做�
 | MCP      | 原生支持                          | 经 `dsh-mcp-client` 接入第三方记忆 MCP    |
 
 需要真正可检索的记忆，再按官方文档[^3]接 MCP 记忆服务（Reference Memory、Memorix、Engram 三选一）。本次没做——文件参考库加全局指令已经够用，md 资产本身也永远可以再搬。[^4]
-
----
 
 ## 结语
 

@@ -15,8 +15,6 @@ categories:
 
 > 如果你厌倦了网页版 ChatGPT 的频繁中断、复制粘贴的痛苦，想要一个**真正在终端里帮你干活**的 AI 助手——Hermes Agent 可能是你一直在找的东西。[^1]
 
----
-
 ## Hermes Agent 是什么？
 
 Hermes Agent 由 [Nous Research](https://nousresearch.com/) 开源，属于 **AI 编程/任务执行智能体（Agent）** 这个品类，与 Anthropic 的 Claude Code、OpenAI 的 Codex CLI 同类。但它有一个关键区别：[^2]
@@ -44,8 +42,6 @@ Hermes Agent 由 [Nous Research](https://nousresearch.com/) 开源，属于 **AI
 - 运维：服务器管理、日志分析、监控告警
 - 研究者：论文检索、数据整理、实验管理
 - 任何需要终端 + AI 的场景
-
----
 
 ## 安装 Hermes Agent
 
@@ -87,8 +83,6 @@ Hermes 的所有数据和配置都在 `~/.hermes/` 目录下：
 - **配置文件不要用 Notepad 编辑**——Windows 默认保存 UTF-8 BOM，会导致 `hermes` 报错 "No models provided"。解决：用 `hermes config edit` 打开，或者用 VS Code 保存为 UTF-8 Without BOM。
 - **Alt+Enter 在 Windows Terminal 中不会换行**——Windows Terminal 把 Alt+Enter 截胡成全屏切换了。用 **Ctrl+Enter** 代替。
 - **网关在 WSL2 下可能因终端关闭而退出**——需要在 `/etc/wsl.conf` 中开启 `systemd=true`。[^5]
-
----
 
 ## 配置 LLM 提供商
 
@@ -133,8 +127,6 @@ hermes auth list deepseek    # 查看 DeepSeek 的所有 Key
 hermes auth remove deepseek 0 # 移除第 0 个 Key
 # 当某个 Key 触发限流时，自动切换到下一个可用 Key
 ```
-
----
 
 ## 初次使用：从 Hello World 到实际干活
 
@@ -190,8 +182,6 @@ hermes -w     # worktree 模式，自动创建隔离分支
 ```
 
 当你需要 Hermes 在代码仓库里干活，又不想跟自己的修改冲突时，`-w` 模式会自动创建一个 git worktree 隔离工作区。
-
----
 
 ## 深入核心功能
 
@@ -300,8 +290,6 @@ Telegram、Discord、Slack、WhatsApp、Signal、Email、SMS、Matrix、钉钉�
 - 在 Discord 上 @Hermes 让它审查代码
 - 通过邮件发送任务给它
 
----
-
 ## 模型推荐：2026 年 7 月市场概览
 
 选择什么模型驱动 Hermes，直接影响使用体验。以下是我实际使用后的推荐：
@@ -404,8 +392,6 @@ delegation:
 | 中文写作         | DeepSeek V3 / Qwen Max        | DeepSeek/阿里 | 低    |
 | 数据隐私优先     | 本地 Qwen 2.5 32B             | Local         | 免费  |
 
----
-
 ## 进阶技巧
 
 ### 配置 Credential Pool（多 Key 自动轮转）
@@ -459,8 +445,6 @@ hermes -r 20260714_083021_xxx  # 恢复指定会话
 
 Hermes 会通过 `delegate_task` 或者直接启动 Claude Code 进程来完成。
 
----
-
 ## 常见问题
 
 ### Q：Hermes 与其他 Agent 有什么区别？
@@ -495,8 +479,6 @@ hermes update   # 自动检测并更新
 hermes skills browse           # 在终端浏览技能目录
 # 或者访问：https://hermes-agent.nousresearch.com/docs/reference/skills-catalog
 ```
-
----
 
 ## 总结
 

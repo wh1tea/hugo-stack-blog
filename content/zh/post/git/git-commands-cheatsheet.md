@@ -13,8 +13,6 @@ categories:
 > 本文面向已会基本操作的开发者：按场景分类速查 Git 常用命令，每条附作用与示例。
 > 安装配置、SSH 认证、历史改写等完整流程见文末「扩展阅读」链接。
 
----
-
 ## 仓库生命周期
 
 | 命令         | 缩写来源       | 说明                   | 示例                                         |
@@ -26,8 +24,6 @@ categories:
 | `git rm`     | **R**e**m**ove | 删除文件并从版本库移除 | `git rm --cached .env`（仅取消跟踪）         |
 | `git mv`     | **M**o**v**e   | 移动或重命名文件       | `git mv old.txt new.txt`                     |
 
----
-
 ## 暂存与提交
 
 | 命令                 | 说明                         | 示例                                                    |
@@ -38,8 +34,6 @@ categories:
 | `git stash`          | 暂存未提交的改动，清空工作区 | `git stash`、`git stash pop` 恢复                       |
 | `git stash list`     | 查看暂存队列                 | `git stash list`                                        |
 | `git restore`        | 撤销工作区或暂存区的改动     | `git restore file.txt`、`git restore --staged file.txt` |
-
----
 
 ## 分支与合并
 
@@ -53,8 +47,6 @@ categories:
 | `git cherry-pick` | 把其他分支的提交挑到当前分支 | `git cherry-pick abc1234`                      |
 | `git tag`         | 打标签（版本号）             | `git tag v1.0.0`、`git tag -a v1.0.0 -m "msg"` |
 
----
-
 ## 查看历史
 
 | 命令        | 缩写来源       | 说明                         | 示例                              |
@@ -64,8 +56,6 @@ categories:
 | `git diff`  | **Diff**erence | 查看工作区与暂存区差异       | `git diff`、`git diff --staged`   |
 | `git blame` | —              | 逐行追溯文件每行的最后修改者 | `git blame file.txt`              |
 | `git grep`  | —              | 在版本库中搜索内容           | `git grep "TODO"`                 |
-
----
 
 ## 撤销与恢复
 
@@ -78,8 +68,6 @@ categories:
 
 `reset` 与 `revert` 的选择：未推送用 `reset`，已推送优先 `revert`；改写历史需 `git push --force-with-lease`。详细场景见 [Git 撤销与修改提交历史](git-undo-and-rewrite.md)。
 
----
-
 ## 远程协作
 
 | 命令                          | 说明                   | 示例                                |
@@ -88,8 +76,6 @@ categories:
 | `git pull`                    | 拉取并合并远程分支     | `git pull --rebase`（变基方式拉取） |
 | `git push`                    | 推送本地提交到远程     | `git push -u origin main`           |
 | `git push --force-with-lease` | 强制推送（带安全检查） | `git push --force-with-lease`       |
-
----
 
 ## 配置与技巧
 

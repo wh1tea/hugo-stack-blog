@@ -22,8 +22,6 @@ categories:
 
 读完本文后，你将能根据自己的终端环境完成配置，并理解故障排查的基本思路。
 
----
-
 ## Oh My Posh：让 Dracula 主题显示 Conda 环境
 
 Oh My Posh 的 Dracula 主题默认不显示 Conda 环境名。核心解决思路是修改主题配置文件，为 `python` segment 添加正确的属性。
@@ -105,8 +103,6 @@ Oh My Posh 的 Dracula 主题默认不显示 Conda 环境名。核心解决思�
 
 **解决方法**：调整 PowerShell 配置文件的加载顺序。确保 `conda init` 的初始化代码在 `oh-my-posh init` **之前**执行，这样 Oh My Posh 后定义的 `prompt` 函数会覆盖 Conda 的提示符，避免重复显示。在 `$PROFILE` 文件中调整这两行代码的顺序即可。
 
----
-
 ## Oh My Bash：主题推荐与切换
 
 Oh My Bash 内置了超过 100 款主题，从极简到华丽，选择丰富。[^3]
@@ -143,8 +139,6 @@ Oh My Bash 内置了超过 100 款主题，从极简到华丽，选择丰富。[
 - **官方 Wiki**：Oh My Bash 官方 Wiki 上有所有主题的截图和详细说明，是挑选主题的最佳去处。
 - **社区分享**：GitHub 等社区有许多开发者分享的自用或修改主题。
 - **主题切换器**：可使用社区开发的 `oh-my-bash-theme-switcher` 工具，在终端里模糊搜索并快速切换主题。
-
----
 
 ## 恢复默认提示符
 
@@ -191,8 +185,6 @@ uninstall_oh_my_bash
 ```
 
 该命令会自动清理并恢复原始 `.bashrc` 文件。
-
----
 
 ## 结语
 

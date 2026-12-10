@@ -15,16 +15,12 @@ categories:
 
 使用 Express 开发 Web 应用时，手动配置目录结构、路由和中间件总是重复且耗时。`express-generator` 是 Express 官方脚手架，配合 `npx` 可在不全局安装的情况下快速生成标准化项目模板。本文面向 Node.js 开发者，介绍 `npx express-generator` 的含义、用法，以及如何与 VSCode、Docker 和 Git 集成，提升开发效率。[^1]
 
----
-
 ## 什么是 npx express-generator
 
 - **`npx`**：Node.js 内置工具（随 npm 安装），用于执行 npm 包中的可执行文件，无需全局安装。它会临时下载并运行指定包，适合一次性或低频使用的工具。
 - **`express-generator`**：Express 官方脚手架，自动生成 Express 应用的基础目录、配置文件和示例代码。[^2]
 
 组合命令 `npx express-generator` 即：通过 npx 运行 express-generator，在当前目录生成一个全新的 Express 项目骨架。
-
----
 
 ## 生成的项目结构
 
@@ -51,8 +47,6 @@ my-app/
 
 - **默认特性**：包含基础中间件（日志、解析、静态服务）、路由示例、错误处理。
 - 开发者可直接在此基础上添加业务代码，无需从零配置。
-
----
 
 ## 基本用法
 
@@ -84,8 +78,6 @@ npm start
 
 应用默认监听 `http://localhost:3000`，访问即可看到欢迎页。
 
----
-
 ## 常用选项定制
 
 `express-generator` 支持多种命令行选项，可定制模板引擎、CSS 预处理器等：
@@ -107,13 +99,11 @@ npx express-generator --view=ejs --css=scss --git my-app
 
 这条命令生成一个使用 EJS 模板、SCSS 样式，并自带 `.gitignore` 的项目，目录名为 `my-app`。
 
----
-
 ## 与 VSCode 集成
 
 ### 终端生成项目
 
-在 VSCode 内置终端（Ctrl+`）中直接运行上述命令，生成后通过`File > Open Folder` 打开项目。
+在 VSCode 内置终端（Ctrl + 反引号）中直接运行上述命令，生成后通过 `File > Open Folder` 打开项目。
 
 ### 配置调试环境
 
@@ -140,8 +130,6 @@ npx express-generator --view=ejs --css=scss --git my-app
 
 - ESLint / Prettier：统一代码风格
 - Thunder Client / REST Client：测试 API 接口
-
----
 
 ## 与 Docker 结合
 
@@ -199,8 +187,6 @@ docker run -p 3000:3000 my-express-app
 
 在 VSCode 中按 `F1` 选择 `Reopen in Container`，即可在容器内开发，端口 3000 自动映射。
 
----
-
 ## 与 Git 集成
 
 初始化仓库并提交：
@@ -227,16 +213,12 @@ git remote add origin <remote-url>
 git push -u origin main
 ```
 
----
-
 ## 注意事项
 
 - **Node 版本**：建议使用 Node.js 16+，可用 `nvm` 管理。
 - **全局安装替代**：若频繁使用，可 `npm install -g express-generator`，之后直接用 `express my-app`。
 - **npx 缓存问题**：若命令失败，尝试 `npx clear-npx-cache` 或升级 npm。
 - **启动脚本**：`npm start` 默认执行 `node ./bin/www`，也可直接 `node bin/www` 启动。
-
----
 
 ## 总结
 

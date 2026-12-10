@@ -15,8 +15,6 @@ categories:
 
 Node.js 已成为服务端 JavaScript 的事实标准，而 npm 和 pnpm 则是其生态中最主流的包管理工具。本文面向有 JavaScript 基础的开发者，介绍三者核心概念与基本操作，对比 npm 与 pnpm 的优劣，并给出选型建议。读完你将能独立安装 Node.js、使用 npm/pnpm 管理依赖，并理解它们在 Docker 环境中的应用。[^1]
 
----
-
 ## Node.js 简介与安装
 
 Node.js 是基于 Chrome V8 引擎的 JavaScript 运行时，提供异步、非阻塞 I/O 模型，适合高并发 Web 服务、命令行工具和实时应用。
@@ -58,8 +56,6 @@ node -v
 npm -v
 ```
 
----
-
 ## npm 包管理工具
 
 npm（Node Package Manager）是 Node.js 默认的包管理器，连接全球最大包仓库 npmjs.com[^3]。随 Node.js 自动安装，可独立更新：
@@ -86,8 +82,6 @@ npm install -g npm@latest
 ```bash
 npm config set registry https://registry.npmmirror.com
 ```
-
----
 
 ## pnpm 高效包管理器
 
@@ -132,8 +126,6 @@ pnpm config set registry https://registry.npmmirror.com
 pnpm config set store-dir /path/to/store   # 默认 ~/.pnpm-store
 ```
 
----
-
 ## npm vs pnpm 对比
 
 | 特性         | npm                            | pnpm                               |
@@ -148,8 +140,6 @@ pnpm config set store-dir /path/to/store   # 默认 ~/.pnpm-store
 
 - 小型项目、快速原型：npm 足矣。
 - 大型项目、monorepo、磁盘受限环境：pnpm 更优。
-
----
 
 ## 与 Docker 结合
 
@@ -166,8 +156,6 @@ CMD ["pnpm", "start"]
 
 若使用 npm，则替换为 `RUN npm install` 即可。
 
----
-
 ## 注意事项
 
 - **Node.js 版本**：使用 `nvm` 管理多个版本，确保与依赖兼容。
@@ -176,8 +164,6 @@ CMD ["pnpm", "start"]
   - pnpm：`pnpm store prune`
 - **安全审计**：定期执行 `npm audit` 或 `pnpm audit` 修复漏洞。
 - **镜像源**：国内用户务必配置国内镜像，否则下载极慢。
-
----
 
 ## 总结
 

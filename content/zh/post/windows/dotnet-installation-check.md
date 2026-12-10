@@ -97,7 +97,7 @@ dotnet-core-uninstall remove --sdk 6.0.428
 dotnet-core-uninstall remove --runtime 6.0.36
 ```
 
-> ⚠️ **特别注意**：若在 Windows 上使用 IIS 托管网站，卸载 .NET 6 的托管捆绑包可能误删共享组件，导致 IIS 网站 500 错误。建议先停止 IIS 或迁移所有站点至新版。
+> **特别注意**：若在 Windows 上使用 IIS 托管网站，卸载 .NET 6 的托管捆绑包可能误删共享组件，导致 IIS 网站 500 错误。建议先停止 IIS 或迁移所有站点至新版。
 
 ## 多版本共存与默认版本管理
 

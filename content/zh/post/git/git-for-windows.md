@@ -14,8 +14,6 @@ categories:
 
 Git for Windows 安装时提供了多项配置选项，理解它们的区别有助于搭建更高效、更稳定的开发环境。本文从实际场景出发，逐一讲解各选项的含义与推荐配置。[^1]
 
----
-
 ## SSH 客户端选择
 
 安装 Git for Windows 时，可以选择 **Bundled OpenSSH** 或 **External OpenSSH** 作为 SSH 客户端。两者在功能、配置和使用场景上有显著区别。[^2]
@@ -80,8 +78,6 @@ net start ssh-agent
 
 追求简单选 Bundled，需要灵活性和系统集成选 External。
 
----
-
 ## HTTPS 传输后端
 
 Git for Windows 提供两个 HTTPS 传输后端：**OpenSSL Library** 和 **Windows Secure Channel（Schannel）**。
@@ -127,8 +123,6 @@ git config --global http.sslBackend schannel
 ```
 
 > **建议**：绝大多数用户（连接 GitHub、GitLab 等公共托管服务）选择 Schannel 即可，配置简单、证书自动更新。企业环境使用自签名证书时，OpenSSL 更灵活。
-
----
 
 ## 行尾处理（Line Endings）
 
@@ -205,8 +199,6 @@ git commit -m "Normalize line endings"
 - **二进制文件务必标记为 `binary`**：避免 Git 误进行行尾转换
 - **编辑器配置配合**：VS Code 中设置 `"files.eol": "\n"`
 
----
-
 ## 额外功能配置
 
 ### 文件系统缓存
@@ -251,8 +243,6 @@ git config --global index.skipHash true
 # 大小写不敏感文件系统（Windows/macOS）
 git config --global core.ignoreCase true
 ```
-
----
 
 ## Git 初始化与基本配置
 
@@ -350,8 +340,6 @@ git push -u origin main
 ```
 
 首次推送可能需要登录 GitHub 或配置访问令牌 / SSH 密钥。
-
----
 
 ## 总结
 

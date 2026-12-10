@@ -15,8 +15,6 @@ categories:
 
 > dsh（DeepSeek Harness）是 DeepSeek 官方开源的 Agent 工具，架构上「一切皆插件」。安装只需一条 `npx` 命令，无需全局安装；过程中的 `node-domexception` 弃用警告可以放心忽略。[^1]
 
----
-
 ## 安装
 
 前置：Node.js 18+（推荐 LTS），官网下载或用包管理器安装。
@@ -33,8 +31,6 @@ npx @deepseek-ai/dsh web --no-open
 
 > 注意：dsh 目前是 developer preview，迭代很快、可能有破坏性更新，别把它当稳定依赖。
 
----
-
 ## 首次使用
 
 启动后在 Web UI 里完成两件事即可用：
@@ -43,8 +39,6 @@ npx @deepseek-ai/dsh web --no-open
 2. **选择工作目录**：通过 Choose workspace 选中要操作的目录，不选则无法新建会话。
 
 端口 3080 被占用会导致启动失败，先停掉占用进程。其他启动参数见 `npx @deepseek-ai/dsh web --help`。
-
----
 
 ## node-domexception 弃用警告
 
