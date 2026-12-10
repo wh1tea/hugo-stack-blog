@@ -15,7 +15,7 @@ categories:
 
 ## DiceBear：一条 URL 拿到 SVG
 
-DiceBear 的 HTTP API 不需要认证，把下面的地址当头像地址用即可[^1]：
+DiceBear 的 HTTP API 不需要认证，直接把这条地址填进头像 URL 即可[^1]：
 
 ```text
 https://api.dicebear.com/10.x/<styleName>/svg?seed=<your-id>

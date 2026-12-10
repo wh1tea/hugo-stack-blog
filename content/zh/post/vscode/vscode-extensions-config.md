@@ -13,7 +13,7 @@ categories:
   - devtool
 ---
 
-> VS Code 的插件生态是其最大优势，但安装过多后容易积累冗余和冲突。本文整理了当前环境下的 82 个插件，按功能分组说明，并给出精简建议。
+> 插件是 VS Code 最大的优势，也是它最容易变重的地方。这份清单是当前环境里的 82 个插件，按语言和用途分组，每个分类后附一句该不该保留的判断，末尾给出可清理的候选。
 
 ## Python 开发
 
@@ -51,7 +51,7 @@ categories:
 | `oracle.oracle-java`                   | Oracle Java 平台支持                                      |
 
 > Java/Spring 领域覆盖非常全，Maven/Gradle 双支持、Spring Boot 全套工具链齐备。  
-> **建议**：`pleiades.java-extension-pack-jdk` 与 `vscjava.vscode-java-pack` + `vmware.vscode-boot-dev-pack` 功能高度重叠——如果 JDK 环境已稳定配置（`JAVA_HOME` 已设置），可移除 `pleiades`。`oracle.oracle-java` 与 `redhat.java` 重叠，二者选一即可，建议保留 `redhat.java`（更活跃）。[^1]
+> `pleiades.java-extension-pack-jdk` 与 `vscjava.vscode-java-pack` + `vmware.vscode-boot-dev-pack` 功能高度重叠——如果 JDK 环境已稳定配置（`JAVA_HOME` 已设置），可移除 `pleiades`。`oracle.oracle-java` 与 `redhat.java` 重叠，二者选一即可，建议保留 `redhat.java`（更活跃）。[^1]
 
 ## C / C++ 开发
 
@@ -63,7 +63,7 @@ categories:
 | `ms-vscode.cpp-devtools`            | C/C++ 开发者工具增强                               |
 | `ms-vscode.cmake-tools`             | CMake 构建工具支持（含语法高亮）                   |
 
-> cpptools + CMake 标准组合。[^2]
+> cpptools + CMake 标准组合。
 
 ## Dart / Flutter
 
@@ -78,13 +78,13 @@ categories:
 
 | 插件 ID                         | 用途                                                   |
 | ------------------------------- | ------------------------------------------------------ |
-| `vue.volar`                     | Vue 3 官方语言工具（语法高亮、补全、格式化、类型检查） |
+| `vue.volar`                     | Vue 3 官方语言工具（语法高亮、补全、格式化、类型检查）[^2] |
 | `formulahendry.auto-close-tag`  | HTML/JSX 自动闭合标签                                  |
 | `formulahendry.auto-rename-tag` | 同步修改配对标签名                                     |
 | `formulahendry.code-runner`     | 一键运行代码片段                                       |
 | `ritwickdey.liveserver`         | 本地 HTTP 服务器 + 自动刷新                            |
 
-> **变更**：已用 `vue.volar` 替换 `octref.vetur`（Vue 2 已过时），移除了重复的 `ms-vscode.live-server` 和冗余的 `techer.open-in-browser`。当前组合精简有效。
+> 已用 `vue.volar` 替换 `octref.vetur`（Vue 2 已过时），移除了重复的 `ms-vscode.live-server` 和冗余的 `techer.open-in-browser`。当前组合精简有效。
 
 ## Git / 版本控制
 
@@ -93,7 +93,7 @@ categories:
 | `eamodio.gitlens`    | Git 历史追踪、代码作者标注、文件对比、Branch 管理 |
 | `mhutchie.git-graph` | Git 提交图可视化                                  |
 
-> **精简**：移除了 `donjayamanne.githistory` 和 `mk12.better-git-line-blame`，这两者功能已被 GitLens 完全覆盖。现保留 GitLens + Git Graph 组合，前者处理日常操作，后者提供直观拓扑图。[^3]
+> 移除了 `donjayamanne.githistory` 和 `mk12.better-git-line-blame`，这两者功能已被 GitLens 完全覆盖。现保留 GitLens + Git Graph 组合，前者处理日常操作，后者提供直观拓扑图。[^3]
 
 ## 代码质量 / 格式化
 
@@ -104,10 +104,10 @@ categories:
 | `sonarsource.sonarlint-vscode`          | SonarLint 代码质量分析                       |
 | `davidanson.vscode-markdownlint`        | Markdown 语法及风格检查                      |
 | `inferrinizzard.prettier-sql-vscode`    | SQL 专用 Prettier 格式化                     |
-| `editorconfig.editorconfig`             | EditorConfig 支持（跨编辑器统一编码风格）    |
+| `editorconfig.editorconfig`             | EditorConfig 支持（跨编辑器统一编码风格）[^4] |
 | `streetsidesoftware.code-spell-checker` | 拼写检查器                                   |
 
-> **移除冗余**：已删除 `rvest.vs-code-prettier-eslint`（功能已内置于官方 Prettier 插件）、`lacroixdavid1.vscode-format-context-menu`（可用 `Shift+Alt+F` 或 `editor.formatOnSave` 替代）。SQL 格式化仅保留一个实现，无冲突。
+> 已删除 `rvest.vs-code-prettier-eslint`（功能已内置于官方 Prettier 插件）、`lacroixdavid1.vscode-format-context-menu`（可用 `Shift+Alt+F` 或 `editor.formatOnSave` 替代）。SQL 格式化仅保留一个实现，无冲突。
 
 ## 数据库 / SQL
 
@@ -131,7 +131,7 @@ categories:
 | `ms-kubernetes-tools.vscode-kubernetes-tools` | Kubernetes 集群管理                    |
 | `exiasr.hadolint`                             | Dockerfile 静态分析                    |
 
-> **注意**：`ms-azuretools.vscode-containers` 与 `ms-vscode-remote.remote-containers` 功能完全重叠，前者是旧标识符，现已弃用，**所以只保留了后者**。
+> `ms-azuretools.vscode-containers` 与 `ms-vscode-remote.remote-containers` 功能完全重叠，前者是旧标识符，现已弃用，所以只保留了后者。
 
 ## Markdown / 文档
 
@@ -158,7 +158,7 @@ categories:
 | `mikestead.dotenv`            | `.env` 文件语法高亮                        |
 | `zhucy.project-tree`          | 项目文件树图示生成器                       |
 
-> **建议**：`hoovercj.vscode-power-mode` 属娱乐向，长期使用易疲劳，建议按需启用。`zhucy.project-tree` 为一次性工具（生成目录结构图），非常用插件，可酌情移除。
+> `hoovercj.vscode-power-mode` 属娱乐向，长期使用易疲劳，建议按需启用。`zhucy.project-tree` 为一次性工具（生成目录结构图），非常用插件，可酌情移除。
 
 ## 生产力 / 效率工具
 
@@ -173,7 +173,7 @@ categories:
 | `tushortz.pygame-snippets`               | Pygame 代码片段              |
 | `leetcode.vscode-leetcode`               | LeetCode 刷题插件            |
 
-> **移除冗余**：已移除 `wayou.vscode-todo-highlight`（被 Todo Tree 覆盖）和 `shardulm94.trailing-spaces`（可通过 `"files.trimTrailingWhitespace": true` 原生实现）。`tushortz.pygame-snippets` 仅在 Pygame 项目中有用，非通用场景可移除。
+> 已移除 `wayou.vscode-todo-highlight`（被 Todo Tree 覆盖）和 `shardulm94.trailing-spaces`（可通过 `"files.trimTrailingWhitespace": true` 原生实现）。`tushortz.pygame-snippets` 仅在 Pygame 项目中有用，非通用场景可移除。
 
 ## Vim 使用者专属
 
@@ -181,7 +181,7 @@ categories:
 | --------------- | -------------------------------------------- |
 | `vscodevim.vim` | Vim 按键绑定模拟（操作符待决模式、宏录制等） |
 
-> **提示**：若启用，建议在 `settings.json` 中设置 `"vim.useCtrlKeys": false`，仅保留 Vim 导航模式，避免与 VS Code 原生快捷键冲突。
+> 若启用，建议在 `settings.json` 中设置 `"vim.useCtrlKeys": false`，仅保留 Vim 导航模式，避免与 VS Code 原生快捷键冲突。
 
 ## 其他工具
 
@@ -237,11 +237,11 @@ categories:
 
 按上述建议清理后，预计可减少 **8–12 个插件**，总数降至 **71–75 个**，进一步降低启动开销和内存占用。
 
-## 总结
+## 结语
 
-82 个插件覆盖了 Python、Java/Spring、C/C++、Dart/Flutter、前端、数据库、容器、文档、Git 等主流开发场景，工具链完整且无明显冲突。通过移除重复、被取代以及非常用插件，可有效减轻插件管理负担。
+这份清单值得看的不是 82 这个数字，而是每个分类后面那句批注——真正需要判断的只有三类：功能被覆盖的（GitLens 替掉 githistory、Todo Tree 替掉 todo-highlight）、新旧标识符并存的（`ms-azuretools.vscode-containers` 是弃用名）、以及一次性的（`zhucy.project-tree` 这种生成目录图的工具）。
 
-建议利用 VS Code 的 Profiles 功能[^4] 按项目类型创建不同插件集合（如“Python 开发”、“Java 后端”、“通用写作”），按需切换，避免所有插件在所有场景下同时激活。[^5]
+清理完还有一个问题：这些插件是按语言铺开的，同时开 Python 和 Java 项目时它们会全部激活。VS Code 的 Profiles 功能[^5] 正是为此存在——按项目类型建几套插件集合，切换 profile 时只加载对应的那一套。
 
 [^1]: [VS Code Extension Marketplace](https://marketplace.visualstudio.com/vscode)
 
@@ -249,6 +249,6 @@ categories:
 
 [^3]: [GitLens 文档](https://gitlens.amod.io/)
 
-[^4]: [VS Code Profiles 官方文档](https://code.visualstudio.com/docs/editor/profiles)
+[^4]: [EditorConfig 官网](https://editorconfig.org/)
 
-[^5]: [EditorConfig 官网](https://editorconfig.org/)
+[^5]: [VS Code Profiles 官方文档](https://code.visualstudio.com/docs/editor/profiles)

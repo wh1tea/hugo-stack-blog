@@ -14,7 +14,7 @@ categories:
 
 静态博客的内容管理一直是痛点：文章是纯 Markdown，front matter 只能手写，标签和分类没有可视化管理，新建文章还要记模板。Front Matter CMS 是一个 VS Code 插件，把这一切变成可视化的仪表盘。[^1]
 
-本文以本博客（Hugo + Stack v4）为例，从安装、配置到日常使用完整走一遍，并记录配置过程中踩过的四个坑。读完你就能在 VS Code 里用仪表盘管理自己的博客。[^2]
+以本博客（Hugo + Stack v4）为例走一遍安装、配置和日常使用，并把配置时踩到的四个坑单独列在后面。[^2]
 
 ## 简介
 
@@ -29,7 +29,7 @@ Front Matter CMS（插件 ID `eliostruyf.vscode-front-matter`）是一个面向�
 
 ## 安装与仪表盘
 
-在扩展市场搜索 `Front Matter` 安装即可，作者是 Esteban Sastre。[^4]
+在扩展市场搜索 `Front Matter` 安装即可，作者是 Elio Struyf。[^4]
 
 安装后侧边栏出现 Front Matter 图标，点击打开仪表盘（也可用命令「打开仪表盘」）。内容区左侧是配置过的文件夹树，右侧是文章列表，顶部有搜索框和排序下拉。点开一篇文章，会进入表单视图，front matter 的每个字段对应一个输入控件，正文是 Markdown 编辑区。
 
@@ -94,7 +94,7 @@ Front Matter CMS（插件 ID `eliostruyf.vscode-front-matter`）是一个面向�
 ]
 ```
 
-**fields 数组的顺序就是新建文章 front matter 的键顺序**——插件按数组顺序逐个写入字段，输出时不做任何重排。想控制键顺序，直接把字段按目标顺序排列即可（本文的顺序是 title → slug → date → description → categories → tags → image → draft）。编辑已有文章时则保持文件原有顺序，不会被 fields 重排。
+**fields 数组的顺序就是新建文章 front matter 的键顺序**——插件按数组顺序逐个写入字段，输出时不做任何重排。想控制键顺序，直接把字段按目标顺序排列即可（本博客的顺序是 title → slug → date → description → categories → tags → image → draft）。编辑已有文章时则保持文件原有顺序，不会被 fields 重排。
 
 其他要点：
 
@@ -115,7 +115,9 @@ Front Matter CMS（插件 ID `eliostruyf.vscode-front-matter`）是一个面向�
 "frontMatter.content.defaultSorting": "PublishedDesc"
 ```
 
-`defaultSorting` 填内置枚举值（`LastModifiedAsc` / `LastModifiedDesc`、`FileNameAsc` / `FileNameDesc`、`PublishedAsc` / `PublishedDesc`）即可，也可以填自定义排序的 `id`。如果确实需要自定义排序（比如想要中文标签），`name` 是 front matter 字段名，`type` 决定按字符串还是日期比较（详见踩坑记录「文件名排序的字段名」）。
+`defaultSorting` 填内置枚举值（`LastModifiedAsc` / `LastModifiedDesc`、`FileNameAsc` / `FileNameDesc`、`PublishedAsc` / `PublishedDesc`）即可，也可以填自定义排序的 `id`。
+
+如果确实需要自定义排序（比如想要中文标签），`name` 是 front matter 字段名，`type` 决定按字符串还是日期比较，详见踩坑记录「文件名排序的字段名」。
 
 ### 日期格式 dateFormat
 
@@ -143,7 +145,9 @@ Front Matter CMS（插件 ID `eliostruyf.vscode-front-matter`）是一个面向�
 
 ### 相对路径报「文件夹不存在」
 
-`pageFolders` 的 `path` 写成 `content/zh/post` 这种相对路径后，仪表盘报错「Folder does not exist. Please remove it from the settings.」。翻插件源码发现，路径解析只做两件事：把 `[[workspace]]` 替换成工作区根目录、处理 `../` 上跳；裸相对路径不会拼接工作区，直接拿去 `existsSync` 检查，Windows 上必然失败。修法是恢复 `[[workspace]]/` 前缀。
+`pageFolders` 的 `path` 写成 `content/zh/post` 这种相对路径后，仪表盘报错「Folder does not exist. Please remove it from the settings.」。翻插件源码发现，路径解析只做两件事：把 `[[workspace]]` 替换成工作区根目录、处理 `../` 上跳；裸相对路径不会拼接工作区，直接拿去 `existsSync` 检查，Windows 上必然失败。
+
+所以修法是恢复 `[[workspace]]/` 前缀。
 
 ### 插件内存回写覆盖外部修改
 
@@ -159,9 +163,9 @@ Front Matter CMS（插件 ID `eliostruyf.vscode-front-matter`）是一个面向�
 
 ## 结语
 
-Front Matter CMS 把静态博客的内容管理体验提升了一个档次：可视化仪表盘、字段模板、排序筛选，全部不脱离 VS Code 和 Markdown。配置上有几个坑（`[[workspace]]` 前缀、内存回写、`fmFileName`、`fmContentType`），本博客的完整配置就在 `frontmatter.json`，可以直接抄。
+上面四个坑有个共同点：都不报错。`[[workspace]]` 前缀写错只会让路径解析成别的目录，内存回写让你以为文件没保存，`fmFileName` 换成别的字段名后排序静默失效，`fmContentType` 则干净地多写一个字段出来——每一个都要等到某次操作结果不对才被发现。
 
-如果你的博客也是 Hugo + Stack 主题，这套配置开箱即用；其他 SSG 只需调整 `framework.id` 和 `pageFolders`。想进一步了解字段类型和高级功能，看官方文档。
+这套配置对 Hugo + Stack 主题开箱即用；换其他 SSG 只需改 `framework.id` 和 `pageFolders`。本博客的完整配置就在根目录 `frontmatter.json`，可以直接抄。
 
 [^1]: [Front Matter CMS 官方文档](https://frontmatter.codes/docs) —— 设置项与字段类型的权威参考
 
