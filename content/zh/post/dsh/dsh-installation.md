@@ -2,7 +2,7 @@
 title: DeepSeek Harness 入门：安装、配置与核心能力
 slug: dsh-installation
 date: 2026-09-07T21:30:00+08:00
-description: DeepSeek Harness（dsh）是 DeepSeek 官方开源的本地编码 Agent。本文讲清它是什么、桌面版与 npx 两种安装方式、配模型与选工作目录，以及技能、计划模式、全局指令这三个最实用的能力。
+description: DeepSeek Harness（dsh）是 DeepSeek 官方开源的本地编码 Agent。从定位、桌面版与 npx 两种安装方式，到配模型、选工作目录，以及技能、计划模式、全局指令这三个最实用的能力。
 tags:
   - deepseek
   - dsh
@@ -13,7 +13,7 @@ categories:
   - ai
 ---
 
-> dsh（DeepSeek Harness）是 DeepSeek 官方开源的编码 Agent，跑在你自己的机器上，用界面操作。给它一个工作目录，它就能读写文件、执行命令、搜索网页，还能调用你放在磁盘上的技能。本文回答三个问题：它是什么，怎么装，装好之后怎么用。
+> dsh（DeepSeek Harness）是 DeepSeek 官方开源的编码 Agent，跑在你自己的机器上，用界面操作。给它一个工作目录，它就能读写文件、执行命令、搜索网页，还能调用你放在磁盘上的技能。它和网页版 AI 的差别不在模型，而在于它真的能动手改你的文件。
 
 ## dsh 是什么
 
@@ -74,9 +74,9 @@ npx @deepseek-ai/dsh web
 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
 ```
 
-- **是什么**：`node-domexception` 是老包，曾在旧版 Node.js 中模拟浏览器原生错误类型 `DOMException`。
-- **为何弃用**：Node.js v17 起原生内置 `DOMException`，不再需要第三方模拟，npm 将其标记为 deprecated。
-- **为何还出现**：dsh 的某个间接依赖仍引用该包，但运行时 Node 会使用内置实现，此包不会被执行或加载。[^1]
+- 是什么：`node-domexception` 是老包，曾在旧版 Node.js 中模拟浏览器原生错误类型 `DOMException`。
+- 为何弃用：Node.js v17 起原生内置 `DOMException`，不再需要第三方模拟，npm 将其标记为 deprecated。
+- 为何还出现：dsh 的某个间接依赖仍引用该包，但运行时 Node 会使用内置实现，此包不会被执行或加载。[^1]
 
 结论：不影响任何功能，直接忽略。等依赖链更新后，警告会自然消失。
 
@@ -84,8 +84,8 @@ npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMExcep
 
 启动后在界面里完成两件事就能开工：
 
-1. **配置模型**：在 Settings → Models 中填入 DeepSeek API Key，添加后立即可用，无需重启。
-2. **选择工作目录**：通过 Choose workspace 选中要操作的目录。
+1. 配置模型：在 Settings → Models 中填入 DeepSeek API Key，添加后立即可用，无需重启。
+2. 选择工作目录：通过 Choose workspace 选中要操作的目录。
 
 第二步常被漏掉：不选工作目录就没法新建会话，dsh 以它为根，只能读写其中内容。
 
@@ -105,18 +105,18 @@ dsh 把能力做成一组**工具（tool）**交给模型调用。日常最常�
 
 还有一类不是「工具」但同样重要的能力：
 
-- **技能（skill）**：磁盘上的 markdown 说明书。放好后 dsh 就能在需要时加载，相当于给它一本可随时翻的手册。
-- **全局指令**：`~/.dsh/AGENTS.md`，每个会话自动注入，用来固定长期偏好。
-- **计划模式（plan mode）**：先出方案不动手，你确认后再执行。
+- 技能（skill）：磁盘上的 markdown 说明书。放好后 dsh 就能在需要时加载，相当于给它一本可随时翻的手册。
+- 全局指令：`~/.dsh/AGENTS.md`，每个会话自动注入，用来固定长期偏好。
+- 计划模式（plan mode）：先出方案不动手，你确认后再执行。
 
 ## 典型使用流程
 
 一个会话基本是这个节奏：
 
-1. **选工作目录**（Choose workspace），确定它的活动范围。
-2. **用自然语言提需求**，比如「看一下登录接口为什么返回 500」。
-3. **观察它调用工具**。它会自己读文件、搜代码、跑命令，每一步在界面上可见。
-4. **处理权限确认**。默认权限模式是 `workspace-write`：工作区内的修改可以直接做，越界或有风险的操作会弹出确认，由你批准。
+1. 选工作目录（Choose workspace），确定它的活动范围。
+2. 用自然语言提需求，比如「看一下登录接口为什么返回 500」。
+3. 观察它调用工具。它会自己读文件、搜代码、跑命令，每一步在界面上可见。
+4. 处理权限确认。默认权限模式是 `workspace-write`：工作区内的修改可以直接做，越界或有风险的操作会弹出确认，由你批准。
 
 所以它不是「问一句答一句」，而是「给目标，看它自己动手」。你的精力主要花在两处：把需求说清楚，以及在关键节点确认权限。
 
@@ -164,10 +164,10 @@ dsh 按优先级在几个位置找技能，个人技能建议放用户级目录 
 
 ## 几个现实提醒
 
-- **它是 developer preview**。迭代快，可能有破坏性更新，别把它当稳定依赖固定在生产流程里。
-- **权限边界要自己把关**。`workspace-write` 允许它在工作区内自由改文件，重要改动建议在版本控制下进行，出问题能回退。
-- **配置集中在 `~/.dsh/`**。profile（`profiles/`）、会话记录（`sessions/`）、技能（`skills/`）、全局指令都在这一个目录里，备份或迁移只需要处理它。
-- **不必一上来把插件和 overlay 全看完**。用熟了再深入。
+- 它是 developer preview。迭代快，可能有破坏性更新，别把它当稳定依赖固定在生产流程里。
+- 权限边界要自己把关。`workspace-write` 允许它在工作区内自由改文件，重要改动建议在版本控制下进行，出问题能回退。
+- 配置集中在 `~/.dsh/`。profile（`profiles/`）、会话记录（`sessions/`）、技能（`skills/`）、全局指令都在这一个目录里，备份或迁移只需要处理它。
+- 不必一上来把插件和 overlay 全看完。用熟了再深入。
 
 ## 结语
 

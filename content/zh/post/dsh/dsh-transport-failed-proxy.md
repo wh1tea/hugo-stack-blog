@@ -13,7 +13,7 @@ categories:
   - ai
 ---
 
-> dsh 每隔几秒弹一次「模型重试 / 重试延迟：8587 毫秒 / 失败原因：DeepSeek Messages transport failed」。官方状态页正常、ping 通、API Key 和余额都没问题。真正的原因是 **Node 的原生 fetch 不读 Windows 的系统代理设置**，dsh 一直在直连一个当时不可达的接口；那个接口为什么不可达，是后来才查出来的路径 MTU 黑洞。下面记录定位过程、三行修复，以及为什么以前不用设也能用。
+> dsh 每隔几秒弹一次「模型重试 / 重试延迟：8587 毫秒 / 失败原因：DeepSeek Messages transport failed」。官方状态页正常、ping 通、API Key 和余额都没问题。真正的原因是 Node 的原生 fetch 不读 Windows 的系统代理设置，dsh 一直在直连一个当时不可达的接口；那个接口为什么不可达，是后来才查出来的路径 MTU 黑洞。修复只有三行环境变量，但要先分清「路线选错」和「路本身坏了」这两件事。
 
 ## 报错本身没给出原因
 
@@ -66,8 +66,8 @@ npx @deepseek-ai/dsh web
 
 两点注意：
 
-- **两个变量都要设。** 只设 `HTTPS_PROXY` 时，走 `http://` 的请求不会经过代理。
-- **`NODE_USE_ENV_PROXY` 不能省。** 没有它 Node 依然会忽略这两个变量，这正是「明明设了代理还是不行」的常见原因。它等价于命令行参数 `node --use-env-proxy`。
+- 两个变量都要设。只设 `HTTPS_PROXY` 时，走 `http://` 的请求不会经过代理。
+- `NODE_USE_ENV_PROXY` 不能省。没有它 Node 依然会忽略这两个变量，这正是「明明设了代理还是不行」的常见原因。它等价于命令行参数 `node --use-env-proxy`。
 
 想确认这个开关真的生效，可以故意把代理指向一个空端口：
 
@@ -81,14 +81,14 @@ node -e 'fetch("https://api.deepseek.com",{method:"HEAD",signal:AbortSignal.time
 
 同一台机器、同一条命令，以前不需要设这些变量。当时留了两种解释，现在能定论：**直连确实不通，但原因不是运营商路由波动，而是路径 MTU 黑洞**。
 
-**① TUN 模式（排除）。** TUN 会建虚拟网卡、接管**所有**流量，Node 不读环境变量也会被代理；切回「系统代理」模式后 Node 才被漏掉。本次排查里虚拟网卡不存在：
+① TUN 模式（排除）。TUN 会建虚拟网卡、接管**所有**流量，Node 不读环境变量也会被代理；切回「系统代理」模式后 Node 才被漏掉。本次排查里虚拟网卡不存在：
 
 ```powershell
 Get-NetAdapter | Where-Object { $_.InterfaceDescription -match 'TUN|Wintun|Mihomo|Clash' }
 # 有虚拟网卡 = TUN 模式；只剩 Disconnected 的第三方 TAP = 没开
 ```
 
-**② 直连不可达（成立，原因已查明）。** 当时 `curl --noproxy '*'` 返回 `000`，判断成「直连是否可达取决于运营商路由与目标 IP，会变」。实际原因是那条线路的**路径 MTU 黑洞**：服务器一发大包（TLS 证书）就被丢，握手永远完不成，HTTPS 自然连不上——`ping` 只有几十字节，照样 0 丢包。
+② 直连不可达（成立，原因已查明）。当时 `curl --noproxy '*'` 返回 `000`，判断成「直连是否可达取决于运营商路由与目标 IP，会变」。实际原因是那条线路的**路径 MTU 黑洞**：服务器一发大包（TLS 证书）就被丢，握手永远完不成，HTTPS 自然连不上——`ping` 只有几十字节，照样 0 丢包。
 
 ```powershell
 curl.exe -4 -s -o NUL --max-time 10 --noproxy '*' -w '%{http_code}' https://api.deepseek.com
@@ -107,8 +107,10 @@ curl.exe -4 -s -o NUL --max-time 10 --noproxy '*' -w '%{http_code}' https://api.
 
 连发几次。这条提示词的输出只有两三个 token，失败时几乎立刻落到重试逻辑上，成功时秒回。观察点只有一个：**「重试延迟」提示是否还出现**。
 
-## 小结
+## 结语
 
-`DeepSeek Messages transport failed` 只是兜底文案，真正要查的是这台机器到 `api.deepseek.com` 的实际 HTTP 链路。`ping` 通、状态页正常、系统代理开着，这三件事都不足以说明 Node 程序能连上，因为它压根不读系统代理。给 Node 显式设置 `HTTP_PROXY` / `HTTPS_PROXY` 并打开 `NODE_USE_ENV_PROXY`，问题即解；但先分清是「路线选错」还是「路本身坏了」——本例里两条同时成立，后者是后来才查出的 MTU 黑洞。
+`DeepSeek Messages transport failed` 只是兜底文案，真正要查的是这台机器到 `api.deepseek.com` 的实际 HTTP 链路。`ping` 通、状态页正常、系统代理开着，这三件事都不足以说明 Node 程序能连上，因为它压根不读系统代理。
+
+给 Node 显式设置 `HTTP_PROXY` / `HTTPS_PROXY` 并打开 `NODE_USE_ENV_PROXY`，问题即解。但先分清是「路线选错」还是「路本身坏了」——本例里两条同时成立，后者是后来才查出的 MTU 黑洞，这一层不修，改完代理也只是换一条同样断掉的路。
 
 [^1]: [Node.js CLI 文档：--use-env-proxy](https://nodejs.org/api/cli.html)

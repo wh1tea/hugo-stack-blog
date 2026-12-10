@@ -13,7 +13,7 @@ categories:
   - ai
 ---
 
-> dsh（DeepSeek Harness）没有「从 Hermes 导入」按钮，也没有记忆服务，但它的技能发现机制是现成的：把 Hermes 的分类嵌套压平一层放进 `~/.dsh/skills/`，144 个技能立刻生效、无需重启；记忆则靠 `~/.dsh/AGENTS.md` 这条全局指令挂上指针。下面记录整个过程和踩过的坑。[^1]
+> dsh（DeepSeek Harness）没有「从 Hermes 导入」按钮，也没有记忆服务，但它的技能发现机制是现成的：把 Hermes 的分类嵌套压平一层放进 `~/.dsh/skills/`，144 个技能立刻生效、无需重启；记忆则靠 `~/.dsh/AGENTS.md` 这条全局指令挂上指针。整个过程没有专门的迁移工具，全靠理解两边的目录约定。[^1]
 
 ## Hermes 里有什么
 
@@ -45,7 +45,7 @@ dsh 的技能发现（`dsh-skill-filesystem`）只认两种形态：
 - 目录包：`<根>/<name>/SKILL.md`
 - 单文件：`<根>/<name>.md`
 
-**嵌套的 `**/SKILL.md`一律不认。** 而 Hermes 是分类嵌套的：技能躺在`<分类>/<技能名>/SKILL.md` 里。原样拷进去，dsh 一个都发现不了。
+嵌套的 `**/SKILL.md` 这种写法 dsh 一律不认。而 Hermes 是分类嵌套的：技能躺在 `<分类>/<技能名>/SKILL.md` 里。原样拷进去，dsh 一个都发现不了。
 
 所以第一步是压平分类层，把每个技能目录提升到根下直接一层：
 
@@ -108,24 +108,24 @@ dsh 没有 Hermes 那种持久记忆服务，所以「迁移记忆」只能做�
 
 ## 验证
 
-**技能数对得上**（Windows PowerShell）：
+技能数对得上（Windows PowerShell）：
 
 ```powershell
 (Get-ChildItem "$env:USERPROFILE\.dsh\skills" -Directory).Count
 ```
 
-**目录已生效**：新会话的技能目录里应出现导入的技能，无需重启。本次实测技能目录从 1 个变为 145 个（144 个迁入 + 本机原有的 1 个）。
+目录已生效：新会话的技能目录里应出现导入的技能，无需重启。本次实测技能目录从 1 个变为 145 个（144 个迁入 + 本机原有的 1 个）。
 
-**记忆已注入**：`~/.dsh/AGENTS.md` 的内容会出现在会话上下文中。
+记忆已注入：`~/.dsh/AGENTS.md` 的内容会出现在会话上下文中。
 
-**front matter 的坑**：dsh 要求 `name`（小写 kebab-case）与 `description` 齐全，缺失或格式非法就**静默丢弃**该技能——目录里不出现，而且不给任何提示。所以导入后建议逐个核一遍，别只看总数。
+front matter 的坑：dsh 要求 `name`（小写 kebab-case）与 `description` 齐全，缺失或格式非法就**静默丢弃**该技能——目录里不出现，而且不给任何提示。所以导入后建议逐个核一遍，别只看总数。
 
 ## 踩过的坑
 
-- **`~/.hermes/skills/.cache/` 里有大量无关的 `SKILL.md`**：裸跑 `find ~/.hermes/skills -name SKILL.md` 会把 `uv` 缓存里的嵌套副本一起捞出来。必须限定只走真实分类树（`-not -path '*/.*'`）。
-- **`maxdepth` 的语义**：`find` 的 `-maxdepth` 从基目录算起。三层目录结构（`分类/子类/技能/SKILL.md`）需要 `-maxdepth 4`，写 3 会静默漏掉最深的那一层。
-- **`.archive/` 不是活跃技能**：Hermes 会把归档技能留在技能根下，按目录名排除。
-- **`AGENTS.md` 的刷新是触碰驱动的**：dsh 不 watch 它，改动后靠新会话或一次文件操作生效；技能目录则是真 watcher，即时生效。
+- `~/.hermes/skills/.cache/` 里有大量无关的 `SKILL.md`：裸跑 `find ~/.hermes/skills -name SKILL.md` 会把 `uv` 缓存里的嵌套副本一起捞出来。必须限定只走真实分类树（`-not -path '*/.*'`）。
+- `maxdepth` 的语义：`find` 的 `-maxdepth` 从基目录算起。三层目录结构（`分类/子类/技能/SKILL.md`）需要 `-maxdepth 4`，写 3 会静默漏掉最深的那一层。
+- `.archive/` 不是活跃技能：Hermes 会把归档技能留在技能根下，按目录名排除。
+- `AGENTS.md` 的刷新是触碰驱动的：dsh 不 watch 它，改动后靠新会话或一次文件操作生效；技能目录则是真 watcher，即时生效。
 
 ## 和 Hermes 机制怎么对应
 

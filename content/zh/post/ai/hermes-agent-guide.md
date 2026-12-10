@@ -12,7 +12,7 @@ categories:
   - ai
 ---
 
-> 本文写于 2026 年 7 月，记录当时 Hermes Agent 的安装、配置与用法。Hermes Agent 已停止活跃维护，作者的工作流已迁至 DeepSeek Harness（见 [把 Hermes 的记忆与技能迁入 DeepSeek Harness](../dsh/hermes-to-dsh-migration.md)），新项目请直接用 DSH。下面的命令与配置作为历史记录保留，仍有参考价值：模型无关、技能系统、多平台网关这些设计思路，DSH 与其他 Agent 都在沿用。
+> 本文写于 2026 年 7 月，记录当时 Hermes Agent 的安装、配置与用法。Hermes Agent 已停止活跃维护，作者的工作流已迁至 DeepSeek Harness（见 [把 Hermes 的记忆与技能迁入 DeepSeek Harness](../dsh/hermes-to-dsh-migration.md)），新项目请直接用 DSH。文中的命令与配置作为历史记录保留，仍有参考价值：模型无关、技能系统、多平台网关这些设计思路，DSH 与其他 Agent 都在沿用。
 >
 > 文中版本号、模型清单与价格描述均为当时的快照，后续可能已变化。
 
@@ -37,7 +37,7 @@ Hermes Agent 由 [Nous Research](https://nousresearch.com/) 开源，属于 **AI
 | MCP 协议   | 支持 Model Context Protocol，连接外部工具            |
 | 配置文件   | 多 Profile 隔离，工作环境互不干扰                    |
 
-**适用人群：**
+适合用它的有三类人：
 
 - 开发者：代码审查、重构、调试、自动化部署
 - 运维：服务器管理、日志分析、监控告警
@@ -240,7 +240,7 @@ hermes -w     # worktree 模式，自动创建隔离分支
 
 技能是 Hermes 最独特的设计。它不是一个僵硬的插件，而是一份**动态加载的说明书**——告诉 Hermes 遇到某类任务时该怎么做。
 
-**内置技能分类：**
+内置技能按用途分成几类：
 
 | 类别     | 示例技能                              |
 | -------- | ------------------------------------- |
@@ -252,7 +252,7 @@ hermes -w     # worktree 模式，自动创建隔离分支
 | 研究     | 论文搜索、RSS 监控、文献管理          |
 | 社交媒体 | Twitter/X 发布、GIF 搜索              |
 
-**安装技能：**
+安装和浏览都在 `hermes skills` 子命令下：
 
 ```bash
 hermes skills browse            # 浏览所有可用技能
@@ -261,16 +261,14 @@ hermes skills install test-driven-development  # 安装 TDD 技能
 hermes skills list              # 查看已安装的技能
 ```
 
-**会话中动态加载：**
+装好之后在会话里按需加载：
 
 ```bash
 /skill systematic-debugging    # 加载调试技能
 /reload-skills                 # 重新扫描已安装的技能
 ```
 
-**自定义技能：**
-
-当你完成一个复杂任务（比如配置了一套 CI/CD 流水线），可以一键保存为技能，以后遇到类似场景直接复用：
+自定义技能走的是另一条路——当你完成一个复杂任务（比如配置了一套 CI/CD 流水线），可以一键保存为技能，以后遇到类似场景直接复用：
 
 ```bash
 # Hermes 会自动询问你：是否将此保存为技能？
@@ -331,9 +329,7 @@ hermes gateway install  # 安装为后台服务
 hermes gateway status   # 查看运行状态
 ```
 
-**支持的平台：**
-
-Telegram、Discord、Slack、WhatsApp、Signal、Email、SMS、Matrix、钉钉、飞书、企业微信、Home Assistant 等 15+ 平台。
+支持的平台覆盖了主流 IM 与自建服务：Telegram、Discord、Slack、WhatsApp、Signal、Email、SMS、Matrix、钉钉、飞书、企业微信、Home Assistant 等 15+ 平台。
 
 配置完成后，你可以：
 
@@ -352,9 +348,7 @@ Telegram、Discord、Slack、WhatsApp、Signal、Email、SMS、Matrix、钉钉�
 
 Claude Sonnet 4 是目前在**代码生成、工具调用、指令遵循**三个维度上都表现最好的模型之一。用它驱动 Hermes 进行开发任务体验最佳。
 
-**适合：** 日常编码、代码审查、复杂 debug、架构设计
-**价格：** 中等偏贵
-**推荐度：** ★★★★★
+适合日常编码、代码审查、复杂 debug 和架构设计；价格中等偏贵，推荐度 ★★★★★。
 
 ### 性价比之选：DeepSeek V4 / V3
 
@@ -363,9 +357,7 @@ Claude Sonnet 4 是目前在**代码生成、工具调用、指令遵循**三个
 
 DeepSeek 的模型在国内可直接访问，性能接近第一梯队，但价格低得多。V3 在日常任务中完全够用，V4 在编程推理上更进一步。
 
-**适合：** 日常开发、中文场景、预算有限
-**价格：** 便宜
-**推荐度：** ★★★★★
+适合日常开发、中文场景和预算有限的场合；价格便宜，推荐度 ★★★★★。
 
 ### 最强推理：Claude Opus 4 / o4
 
@@ -374,9 +366,7 @@ DeepSeek 的模型在国内可直接访问，性能接近第一梯队，但价�
 
 当问题特别复杂（数学证明、复杂架构决策、长链条推理）时，用这些"重"模型。不过成本较高，适合偶尔切换使用。
 
-**适合：** 复杂推理、关键决策、数学/算法问题
-**价格：** 贵
-**推荐度：** ★★★★
+适合复杂推理、关键决策和数学/算法问题；价格贵，推荐度 ★★★★。
 
 ### 轻量快速：Gemini 2.5 Flash / GPT-4o Mini
 
@@ -385,9 +375,7 @@ DeepSeek 的模型在国内可直接访问，性能接近第一梯队，但价�
 
 当需要快速迭代、大量简单查询时，切换到轻量模型可以大幅降低成本并加速响应。
 
-**适合：** 简单问答、批量处理、原型探索
-**价格：** 极低
-**推荐度：** ★★★★
+适合简单问答、批量处理和原型探索；价格极低，推荐度 ★★★★。
 
 ### 国产模型推荐
 
@@ -405,9 +393,9 @@ DeepSeek 的模型在国内可直接访问，性能接近第一梯队，但价�
 
 如果数据隐私要求极高，或者想零成本使用，可以跑本地模型。推荐：
 
-- **Qwen 2.5 32B**（量化版）：本地能跑的最强中文模型
-- **DeepSeek 的蒸馏版**：7B 到 33B 不等
-- **Llama 3.1 8B/70B**：社区生态最完善
+- Qwen 2.5 32B（量化版）：本地能跑的最强中文模型
+- DeepSeek 的蒸馏版：7B 到 33B 不等
+- Llama 3.1 8B/70B：社区生态最完善
 
 注意：本地模型的能力上限取决于你的硬件。32B 以上的模型需要至少 24GB 显存。
 
@@ -597,10 +585,10 @@ tail -f /tmp/hermes_update.log
 
 ### Q：Hermes 与其他 Agent 有什么区别？
 
-**Claude Code**：只支持 Anthropic 模型，专注代码开发。
-**Codex CLI**：OpenAI 出品，绑定 OpenAI 模型。
-**OpenCode**：开源但功能相对基础。
-**Hermes**：**不限模型**，**支持多平台**，**有技能系统和持久记忆**，是目前生态最丰富的开源 Agent。
+- Claude Code：只支持 Anthropic 模型，专注代码开发。
+- Codex CLI：OpenAI 出品，绑定 OpenAI 模型。
+- OpenCode：开源但功能相对基础。
+- Hermes：不限模型、支持多平台、有技能系统和持久记忆，是目前生态最丰富的开源 Agent。
 
 ### Q：Hermes 可以安全地运行危险命令吗？
 
