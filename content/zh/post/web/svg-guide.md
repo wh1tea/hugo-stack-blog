@@ -2,7 +2,7 @@
 title: SVG 入门：格式选型、AI 生成与 VSCode 预览
 slug: svg-guide
 date: 2026-08-20
-description: 梳理 SVG 的核心优势与格式选型，介绍 AI 生成矢量图的三条路径和 VSCode 实时预览配置，并记录 Better SVG 的 SVGO 优化陷阱。
+description: SVG 与位图的选型依据、AI 生成矢量图的三条路径、VSCode 实时预览配置，以及 Better SVG 的 SVGO 优化导致暗色模式失效的实测记录。
 tags:
   - svg
   - frontend
@@ -12,18 +12,13 @@ categories:
   - web
 ---
 
-SVG 用数学路径描述图形，而不是存储像素阵列。这个区别决定了它在缩放、体积和可编辑性上的优势，也决定了它的适用边界。本文梳理 SVG 的核心特性与格式选型，介绍 AI 生成矢量图的三条路径，以及 VSCode 中实时预览的配置方法，并补充一个 Better SVG 优化导致主题色失效的实际问题。
+SVG 存的是数学路径，不是像素阵列。这个区别决定了它在缩放、体积和可编辑性上的优势，也划定了它的适用边界——复杂色彩过渡和照片类图像硬转成矢量，文件反而会膨胀。
 
 ## 核心特点与适用边界
 
 SVG 是 W3C 标准的 XML 标记语言[^1]，本质是存储“绘制方法”而非“像素阵列”，因此放大多少倍都不会出现锯齿。它相对于位图，类似 HTML 相对于纯文本。
 
-SVG 的四个主要优势：
-
-- **无损缩放**：单一文件可适配从图标到广告牌的各种尺寸。
-- **体积轻量**：只存储数学描述，简单图形通常远小于同效果的位图。
-- **文本可编辑、可检索**：作为 XML，文字内容可以修改，也能被搜索引擎索引。
-- **可被 CSS 与 JS 控制**：SVG 元素内嵌于 DOM，可以做样式和交互动画，位图则做不到。
+它相对位图有四项实打实的好处：单一文件能适配从图标到广告牌的所有尺寸，不会出现锯齿；只存数学描述，简单图形的体积通常远小于等效位图；作为 XML，里面的文字能改也能被搜索引擎索引；元素内嵌在 DOM 里，因此能被 CSS 和 JS 直接控制，位图做不到这一点。
 
 它的局限同样明确：色彩过渡复杂、细节丰富的摄影图像不适合 SVG，强行转换会让文件膨胀。SVG 最擅长的领域是 Logo、图标、矢量插画和技术图表。
 
@@ -109,15 +104,17 @@ Better SVG 集成了 SVGO 一键优化，但它对含 `<style>` 和媒体查询�
 </svg>
 ```
 
-问题在于：SVGO 把基础规则 `circle { fill: #121212; }` 提取成了 `circle` 元素的内联 `style="fill:#121212"`。内联样式优先级高于 `<style>` 中的普通选择器规则，因此 `@media (prefers-color-scheme: dark)` 里的 `circle { fill:#e0e0e0; }` 无法覆盖它，暗色模式实际仍然显示 `#121212`，主题自适应失效。
+问题出在 SVGO 把基础规则 `circle { fill: #121212; }` 提成了 `circle` 元素的内联 `style="fill:#121212"`。
 
-结论：**含 `<style>`、媒体查询或主题色切换的 SVG，不要使用 Better SVG 的 SVGO 优化功能。** 日常预览建议直接使用 SVG Preview 等只做预览、不改写代码的插件；如果必须优化，先备份，并检查 `fill` 是否被内联到元素 `style` 中。
+内联样式优先级高于 `<style>` 里的普通选择器，于是 `@media (prefers-color-scheme: dark)` 中的 `circle { fill:#e0e0e0; }` 覆盖不了它——暗色模式下圆圈仍然是 `#121212`，主题自适应静默失效，还不会报任何错。
 
-工具选择上，预览优先用 SVG Preview；Better SVG 功能虽全，但对含主题媒体查询的 SVG 要避开其 SVGO 优化，否则容易出现 `test-bug.svg` 这类暗色模式失效问题。
+所以含 `<style>`、媒体查询或主题色切换的 SVG，不要用 Better SVG 的 SVGO 优化。日常预览用 SVG Preview 这类只读不改写的插件；确实需要优化就先备份，优化后检查 `fill` 有没有被内联进元素的 `style` 属性。
 
 ## 结语
 
-几何图形、图标、Logo 用 SVG，照片用 JPEG 或 WebP。AI 生成矢量图已经能覆盖文本生成、图片矢量化和技术图表三类场景，配合 VSCode 的实时预览，从描述到成品的路径比手写路径短得多。
+选格式的规则很朴素：几何图形、图标、Logo 用 SVG，照片用 JPEG，两者都要、又在意体积就用 WebP。
+
+AI 生成矢量图这条路上，三条路径的分工也不难记：文本直接生成适合 Logo 和图标，图片矢量化适合把已有草稿转成可编辑代码，自然语言生成架构图适合技术文档。配上 VSCode 的实时预览，从描述到成品比手写路径短得多——代价是生成的代码通常冗余，需要再过一遍优化，而优化这一步恰恰是 `test-bug.svg` 那类问题的来源。
 
 [^1]: [SVG 指南 - MDN](https://developer.mozilla.org/zh-CN/docs/Web/SVG)
 [^2]: [Introducing Recraft V4 Pro Text To Vector - WaveSpeedAI](https://wavespeed.ai/blog/posts/introducing-recraft-ai-recraft-v4-pro-text-to-vector-on-wavespeedai/#1)

@@ -2,7 +2,7 @@
 title: Google Fonts 引用方式与开源字体资源详解
 slug: how-to-use-googel-frots-in-css-dev
 date: 2026-07-24
-description: 详细讲解网页中引用 Google Fonts 的代码含义、开源字体查找方法及更换样式的完整步骤，适合前端开发者参考。
+description: 拆解 Google Fonts 引用代码里每个参数的作用，整理可替代它的开源字体来源，以及安全更换字体的步骤与授权注意点。
 tags:
   - google-fonts
   - font
@@ -12,11 +12,11 @@ categories:
   - web
 ---
 
-在网页开发中，通过 Google Fonts 可以免费使用成百上千种开源字体，让页面文字更具设计感。本文从实际代码出发，逐一拆解引用方式的每一部分含义，并介绍多种开源字体查找途径，最后给出更换字体的具体操作步骤。[^1]
+Google Fonts 提供的开源字体可以免费用在网页上，但那段 `<link>` 标签经常是从官网整段复制过来的，很少有人知道每个参数在做什么。这件事可以按「代码含义 → 字体从哪找 → 怎么换掉」三步拆开。
 
 ## 代码逐行解析
 
-你提供的那几行 HTML 代码是标准的 Google Fonts 引用方式，包含预连接和样式请求两部分。[^2]
+标准的 Google Fonts 引用由两部分组成：预连接和样式请求。
 
 ### 预连接指令
 
@@ -56,48 +56,50 @@ URL 参数的含义如下：
 
 ### Google Fonts 官网
 
-最直接、最全面的资源库是 Google Fonts[^3]，目前收录近 2000 款开源字体。
+最直接、最全面的资源库是 Google Fonts[^1]，目前收录近 2000 款开源字体。
 
 主要功能：
 
-- **浏览与筛选**：按语言（如中文、拉丁文）、字体分类（衬线、无衬线、手写等）、字重、宽度等条件筛选。
-- **实时预览**：点击任意字体，可输入自定义文本预览效果。
-- **生成嵌入代码**：选定字体后，点击 “Get font” -> “Get embed code”，网站会自动生成 `<link>` 标签或 `@import` 语句，直接复制即可使用。
+- 浏览与筛选：按语言（如中文、拉丁文）、字体分类（衬线、无衬线、手写等）、字重、宽度等条件筛选。
+- 实时预览：点击任意字体，可输入自定义文本预览效果。
+- 生成嵌入代码：选定字体后，点击 “Get font” -> “Get embed code”，网站会自动生成 `<link>` 标签或 `@import` 语句，直接复制即可使用。
 
 ### 其他开源字体资源
 
-若因网络限制或项目需求需寻找替代方案，以下资源同样值得关注：
+Google 的服务在部分网络环境下不稳定，需要自托管或换来源时，常用的替代有这几个：
 
 | 资源名称                 | 特点                                                                           | 适用场景                                                     |
 | :----------------------- | :----------------------------------------------------------------------------- | :----------------------------------------------------------- |
-| **Fontsource**           | 将 Google Fonts 打包为 NPM 包，可自行托管，不依赖 Google CDN，更注重隐私和性能 | 对性能、隐私要求高，或需要离线使用的项目                     |
-| **文风字体 (Windfonts)** | 国内首个开源免费中文 Web 字体服务平台                                          | 主要面向中文用户，需要快速稳定加载中文网页字体的项目         |
-| **Font Squirrel**        | 精选高质量免费商用字体，并提供 `@font-face` 工具包生成器                       | 寻找有保障的免费商用字体，或需要将字体文件下载到本地自托管时 |
-| **Adobe Fonts**          | 与 Adobe 软件深度集成，字体库庞大                                              | 已是 Adobe 用户，希望在设计和开发中无缝使用同款字体          |
+| **Fontsource**[^2]       | 将 Google Fonts 打包为 NPM 包，可自行托管，不依赖 Google CDN，更注重隐私和性能 | 对性能、隐私要求高，或需要离线使用的项目                     |
+| **文风字体 (Windfonts)**[^3] | 国内首个开源免费中文 Web 字体服务平台                                      | 主要面向中文用户，需要快速稳定加载中文网页字体的项目         |
+| **Font Squirrel**[^4]    | 精选高质量免费商用字体，并提供 `@font-face` 工具包生成器                       | 寻找有保障的免费商用字体，或需要将字体文件下载到本地自托管时 |
+| **Adobe Fonts**[^5]      | 与 Adobe 软件深度集成，字体库庞大                                              | 已是 Adobe 用户，希望在设计和开发中无缝使用同款字体          |
 | **GitHub**               | 许多开源字体的源文件或项目主页托管于此                                         | 寻找特定开源字体的最新版本、源代码或进行贡献                 |
 
 ## 更换字体的步骤
 
 若想将当前页面使用的字体更换为其他款式，按以下流程操作：
 
-1. **访问 Google Fonts 官网**：打开 [https://fonts.google.com/](https://fonts.google.com/)。
-2. **挑选新字体**：浏览或搜索喜欢的字体，例如 “Roboto” 或 “Open Sans”。
-3. **获取嵌入代码**：点击选中的字体卡片，在右侧面板选择所需的字重和样式（如常规 400、粗体 700 等），然后复制 “Embed code” 中生成的 `<link>` 标签代码。
-4. **替换 HTML 中的引用**：用新复制的 `<link>` 标签完全替换旧代码。
-5. **更新 CSS**：在样式表中，将 `font-family` 属性的值改为新字体名称，例如 `font-family: 'Roboto', sans-serif;`。
+1. 访问 Google Fonts 官网：打开 [https://fonts.google.com/](https://fonts.google.com/)。
+2. 挑选新字体：浏览或搜索喜欢的字体，例如 “Roboto” 或 “Open Sans”。
+3. 获取嵌入代码：点击选中的字体卡片，在右侧面板选择所需的字重和样式（如常规 400、粗体 700 等），然后复制 “Embed code” 中生成的 `<link>` 标签代码。
+4. 替换 HTML 中的引用：用新复制的 `<link>` 标签完全替换旧代码。
+5. 更新 CSS：在样式表中，将 `font-family` 属性的值改为新字体名称，例如 `font-family: 'Roboto', sans-serif;`。
 
-完成以上步骤后，刷新页面即可看到新字体的效果。[^4]
+刷新页面就能看到新字体的效果。真正需要留意的是第四步和第五步要同时改：只换 `<link>` 不改 `font-family`，浏览器根本不会用到新下载的字体文件，白白多一次请求。
 
-## 总结
+## 结语
 
-Google Fonts 的引用代码由预连接和样式请求两部分组成，前者优化加载速度，后者定义所需字体的具体样式。除了官方仓库，还有 Fontsource、文风字体等开源方案可供选择。更换字体只需三步：挑选、复制代码、更新 CSS。虽然 Google Fonts 上大多数字体开源免费，但个别字体可能有特殊许可要求，大规模商用前建议仔细阅读授权条款。[^5]
+那几行引用代码里，两行 `preconnect` 只是在提前建连接，真正决定字重和斜体组合的是 `css2?family=...` 里的参数——`wght` 少了哪个，CSS 里写了也渲染不出来。
 
-[^1]: [Font Squirrel](https://www.fontsquirrel.com/)
+授权是另一个容易忽略的点：Google Fonts 上多数是 OFL 或 Apache 许可，可以商用，但个别字体有附加条款，批量用在商业项目前值得翻一遍字体详情页里的 License 一节。
 
-[^2]: [Adobe Fonts](https://fonts.adobe.com/)
+[^1]: [Google Fonts 官网](https://fonts.google.com/)
 
-[^3]: [Google Fonts 官网](https://fonts.google.com/)
+[^2]: [Fontsource 文档](https://fontsource.org/)
 
-[^4]: [文风字体 (Windfonts)](https://www.windfonts.com/)
+[^3]: [文风字体 (Windfonts)](https://www.windfonts.com/)
 
-[^5]: [Fontsource 文档](https://fontsource.org/)
+[^4]: [Font Squirrel](https://www.fontsquirrel.com/)
+
+[^5]: [Adobe Fonts](https://fonts.adobe.com/)

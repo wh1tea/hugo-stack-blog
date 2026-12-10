@@ -128,7 +128,7 @@ Vue、React 等现代项目主要通过两种方式默认启用严格模式：
 
 严格模式的核心价值在于：**把 JavaScript 的设计缺陷暴露为明确的错误，而非静默失效**。理解作用域链的逐层查找机制，才能真正理解 `"use strict"` 为什么能捕获「未声明变量赋值」这类常见错误。[^3]
 
-建议在所有非模块化脚本顶部加上 `"use strict"` —— 一行代码，换来整个脚本的运行时安全保障。
+所以判断标准很简单：代码走 `<script type="module">` 或打包器，严格模式自动生效；直接在 HTML 里写 `<script>`，补一行 `"use strict"` 才和模块行为对齐。
 
 [^1]: [MDN：严格模式](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Strict_mode)
 
