@@ -347,7 +347,7 @@ AI Code Review 的最佳时机是 **PR 提交前**，而不是提交后。让 AI
 
 [^2]: [DeepSeek 官方文档](https://platform.deepseek.com/docs)
 
-[^3]: [Hermes Agent 安装与使用指南](./hermes-agent-guide.md)（本站另一篇文章）
+[^3]: [Hermes Agent 工作流记录](./hermes-agent-guide.md)（本站另一篇文章）
 
 [^4]: [Anthropic 官方 Prompt 工程指南](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering)
 

@@ -1,8 +1,8 @@
 ---
-title: Hermes Agent 完全指南：安装、配置与模型推荐
+title: Hermes Agent 工作流记录：一个已被 DSH 取代的 Agent 框架
 slug: hermes-agent-guide
 date: 2026-07-14
-description: Hermes Agent 是 Nous Research 开源的多平台 AI 智能体框架，支持 20+ LLM 提供商和 Telegram/Discord 等即时通讯平台。本文从零开始讲解安装、配置、核心功能，并推荐市面上值得使用的模型。
+description: Hermes Agent 是 Nous Research 开源的多模型 Agent 框架，支持 20+ LLM 提供商与多平台网关。本文记录 2026 年 7 月时的安装、配置、核心功能与模型选择，作为历史资料保留：该工具已停止活跃维护，作者的工作流已迁到 DeepSeek Harness。
 tags:
   - hermes-agent
   - llm
@@ -13,15 +13,17 @@ categories:
   - ai
 ---
 
-> 如果你厌倦了网页版 ChatGPT 的频繁中断、复制粘贴的痛苦，想要一个**真正在终端里帮你干活**的 AI 助手——Hermes Agent 可能是你一直在找的东西。[^1]
+> 本文写于 2026 年 7 月，记录当时 Hermes Agent 的安装、配置与用法。Hermes Agent 已停止活跃维护，作者的工作流已迁至 DeepSeek Harness（见 [把 Hermes 的记忆与技能迁入 DeepSeek Harness](../dsh/hermes-to-dsh-migration.md)），新项目请直接用 DSH。下面的命令与配置作为历史记录保留，仍有参考价值：模型无关、技能系统、多平台网关这些设计思路，DSH 与其他 Agent 都在沿用。
+>
+> 文中版本号、模型清单与价格描述均为当时的快照，后续可能已变化。
 
 ## Hermes Agent 是什么？
 
-Hermes Agent 由 [Nous Research](https://nousresearch.com/) 开源，属于 **AI 编程/任务执行智能体（Agent）** 这个品类，与 Anthropic 的 Claude Code、OpenAI 的 Codex CLI 同类。但它有一个关键区别：[^2]
+Hermes Agent 由 [Nous Research](https://nousresearch.com/) 开源，属于 **AI 编程/任务执行智能体（Agent）** 这个品类，与 Anthropic 的 Claude Code、OpenAI 的 Codex CLI 同类。但它有一个关键区别：[^1]
 
-**Hermes 不绑定任何特定模型。**[^3]
+**Hermes 不绑定任何特定模型。**[^2]
 
-你可以用 Anthropic、OpenAI、DeepSeek、本地模型、甚至是国内的大模型（阿里 Qwen、智谱 GLM、Kimi、MiniMax）来驱动它。同一套工具、同一套配置，换模型就像换衣服一样简单。[^4]
+你可以用 Anthropic、OpenAI、DeepSeek、本地模型、甚至是国内的大模型（阿里 Qwen、智谱 GLM、Kimi、MiniMax）来驱动它。同一套工具、同一套配置，换模型就像换衣服一样简单。[^3]
 
 核心特性：
 
@@ -82,7 +84,20 @@ Hermes 的所有数据和配置都在 `~/.hermes/` 目录下：
 
 - **配置文件不要用 Notepad 编辑**——Windows 默认保存 UTF-8 BOM，会导致 `hermes` 报错 "No models provided"。解决：用 `hermes config edit` 打开，或者用 VS Code 保存为 UTF-8 Without BOM。
 - **Alt+Enter 在 Windows Terminal 中不会换行**——Windows Terminal 把 Alt+Enter 截胡成全屏切换了。用 **Ctrl+Enter** 代替。
-- **网关在 WSL2 下可能因终端关闭而退出**——需要在 `/etc/wsl.conf` 中开启 `systemd=true`。[^5]
+- **网关在 WSL2 下可能因终端关闭而退出**——需要在 `/etc/wsl.conf` 中开启 `systemd=true`。[^4]
+
+### WSL2 上的完整安装流程
+
+WSL2（Ubuntu）里走一遍完整流程：
+
+```bash
+sudo apt update
+sudo apt install git -y
+curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
+source ~/.bashrc
+```
+
+安装器通过 `uv` 准备 Python 3.11，不依赖系统的 `python` 命令。装完用 `hermes doctor` 检查环境，多数 optional 依赖（telegram-bot、Playwright Chromium）可以稍后再补。
 
 ## 配置 LLM 提供商
 
@@ -119,7 +134,7 @@ model:
 
 ### API Key Pool（多 Key 轮转）
 
-一个账号不够用？Hermes 支持为同一提供商配置多个 API Key，按负载自动轮转：[^6]
+一个账号不够用？Hermes 支持为同一提供商配置多个 API Key，按负载自动轮转：{FN6}
 
 ```bash
 hermes auth add              # 交互式添加凭据
@@ -127,6 +142,43 @@ hermes auth list deepseek    # 查看 DeepSeek 的所有 Key
 hermes auth remove deepseek 0 # 移除第 0 个 Key
 # 当某个 Key 触发限流时，自动切换到下一个可用 Key
 ```
+
+### Provider 与模型的常见故障
+
+首次配置最容易卡在供应商这一层。选 **OpenRouter** 成本最低：一个 Key 能切换大量模型，之后换模型只改模型名。直接接 DeepSeek 时 Base URL 保持默认 `https://api.deepseek.com/v1` 即可。
+
+Key 写进 `~/.hermes/.env`，或通过 `hermes config set OPENROUTER_API_KEY ...` 写入，然后用 `hermes auth list` 确认凭证已被读到。
+
+两类典型报错：
+
+**余额不足**——DeepSeek 账号没有余额：
+
+```text
+HTTP 402: Insufficient Balance
+Provider: deepseek Model: deepseek-reasoner
+```
+
+充值，或立刻切回 OpenRouter。
+
+**免费端点持续 500**——默认或 fallback 模型可能落到 `openrouter/owl-alpha`、`nvidia/nemotron-3-super-120b-a12b:free` 这类免费模型，它们会间歇性返回：
+
+```text
+HTTP 500: Internal Server Error
+```
+
+免费端点不稳定时不要反复重试，直接换成稳定模型：
+
+```bash
+hermes config set model anthropic/claude-3.5-sonnet
+```
+
+改完新开会话（`hermes`）生效；要继续旧会话用 `hermes --resume <session-id>`。其余检查手段：`hermes doctor --fix`、`hermes config show`。Playwright 浏览器工具缺失时补装：
+
+```bash
+cd ~/.hermes/hermes-agent && npx playwright install --with-deps chromium
+```
+
+配置落在 `~/.hermes/.env` 与 `config.yaml`，随时可以用 `hermes model` 重配。
 
 ## 初次使用：从 Hello World 到实际干活
 
@@ -445,6 +497,103 @@ hermes -r 20260714_083021_xxx  # 恢复指定会话
 
 Hermes 会通过 `delegate_task` 或者直接启动 Claude Code 进程来完成。
 
+## 更新与网络排障
+
+`hermes update` 从 GitHub 拉取上游仓库，国内网络下这一步最容易失败。失败分两类，处理方式完全不同。
+
+### 报错：Network error
+
+典型输出：
+
+```text
+⚕ Updating Hermes Agent...
+→ Fetching updates...
+✗ Network error — cannot reach the remote repository.
+fatal: unable to access 'https://github.com/NousResearch/hermes-agent.git/':
+Failed to connect to github.com port 443 after 135040 ms
+```
+
+先分清是代理没生效，还是被配置强制直连。用 curl 分别验证：
+
+```bash
+curl -x http://127.0.0.1:7897 -I https://github.com    # 走代理
+curl --noproxy '*' -I https://github.com               # 直连
+```
+
+如果走代理是 200、直连超时，说明网络没问题，是 git 没用上代理。查 git 的代理配置：
+
+```bash
+git config --global --list --show-origin | grep -i proxy
+```
+
+这里容易踩的坑是**空值**。如果看到：
+
+```text
+file:/home/<user>/.gitconfig  http.https://github.com.proxy=
+```
+
+这不是"没设置代理"，而是**明确要求 github.com 直连**——空值在 git 里表示禁用代理。它通常来自早先为绕开 `GnuTLS handshake failed` 手动设的空值，之后即使 Clash 开了 TUN 模式也救不回来，因为 git 在配置层就已经决定不走代理。
+
+git 的代理优先级是三级覆盖，从高到低：
+
+| 优先级 | 配置项 | 影响范围 |
+| :-- | :-- | :-- |
+| 1 | `http.https://github.com.proxy` | 只对 github.com |
+| 2 | `http.proxy` | 所有 https 请求 |
+| 3 | 环境变量 `https_proxy` / `http_proxy` | 所有 http(s) 请求 |
+
+所以 URL 级的空值会压掉后面所有设置。把它改成实际代理即可：
+
+```bash
+git config --global http.https://github.com.proxy http://127.0.0.1:7897
+```
+
+要撤销就 `git config --global --unset http.https://github.com.proxy`。
+
+想确认请求到底走了哪条路，打开 git 的详细输出：
+
+```bash
+GIT_CURL_VERBOSE=1 git ls-remote origin HEAD
+```
+
+输出里 `Establish HTTP proxy tunnel to github.com:443` 表示走了代理；`Trying <IP>:443` 表示直连。这一对线索比报错文本可靠得多，其他 git 网络问题也能用同样方式判断。
+
+### 报错：fetch 极慢或卡死
+
+另一种表现是命令挂住，几十秒到几分钟没有任何输出，最后超时。先别急着重跑，判断它是在下载还是真的死了：
+
+```bash
+ps aux | grep -E "git fetch|index-pack"
+ls -la .git/objects/pack/ | grep tmp_pack
+```
+
+如果看到 `index-pack --pack_header=2,207824`，且 `.git/objects/pack/tmp_pack_*` 文件体积在持续增长，那就是真的在下载。上游历史被 force-push 重写过时会出现这种情况：本地和远端几乎没有共同提交，git 只能整包拉取，几十万对象、几百 MB，速度完全取决于代理带宽。
+
+这里有个容易误解的地方——**管道后的退出码不是 git 的**：
+
+```bash
+timeout 60 git fetch origin 2>&1 | tail -20
+echo "exit: $?"
+```
+
+`$?` 拿到的是 `tail` 的退出码，永远是 0。要拿 git 自己的，用 `${PIPESTATUS[0]}`：
+
+```bash
+timeout 60 git fetch origin 2>&1 | tail -20
+echo "git exit: ${PIPESTATUS[0]}"
+```
+
+反复中断还会留下残包，`git count-objects -v` 会报 `warning: garbage found`，几十个 `tmp_pack_*` 加起来能吃掉几 GB。正常跑完一次 `hermes update` 后 git 会自动清理，手动删并不必要。
+
+结论是别在前台等：把更新放到后台，写日志，然后干别的。
+
+```bash
+hermes update --yes > /tmp/hermes_update.log 2>&1 &
+tail -f /tmp/hermes_update.log
+```
+
+一次完整的慢速更新大致是 fetch（大头）+ reset 对齐 + `uv` 装依赖 + Web UI 构建，代理带宽 0.5–2 MB/s 时十几分钟属正常。完成后用 `hermes --version` 确认，输出里带 `Up to date` 和 upstream commit 号即成功。
+
 ## 常见问题
 
 ### Q：Hermes 与其他 Agent 有什么区别？
@@ -480,25 +629,16 @@ hermes skills browse           # 在终端浏览技能目录
 # 或者访问：https://hermes-agent.nousresearch.com/docs/reference/skills-catalog
 ```
 
-## 总结
+## 结语
 
-Hermes Agent 是目前生态最丰富、最灵活的开源 AI Agent 框架。它的核心竞争力在于：
+这篇文章的价值不在于教你现在去装 Hermes——它的安装脚本和模型清单都停在 2026 年 7 月。真正还成立的是它解决问题的思路：模型可替换、能力以技能形式沉淀、Agent 可以在终端和多平台之间流动。这些设计后来被 DSH 继承了下来，如果你要在这条路线上继续走，看 [把 Hermes 的记忆与技能迁入 DSH](../dsh/hermes-to-dsh-migration.md) 更合适。
 
-1. **模型无关**——不被任何一家绑定
-2. **技能系统**——越用越聪明，经验和知识可沉淀
-3. **多平台**——不止在终端，Telegram、Discord 都能用
-4. **开源透明**——代码在 GitHub，社区活跃
+想复现文中的排查过程（尤其是网络那部分），命令都按当时环境原样保留，路径和端口需要按自己的情况替换。
 
-如果你正在寻找一个真正能帮你干活的 AI 助手，Hermes Agent 值得一试。从今天开始，让你的终端拥有真正的智能。
+[^1]: [Hermes Agent GitHub 仓库](https://github.com/NousResearch/hermes-agent)
 
-[^1]: [官方文档](https://hermes-agent.nousresearch.com/docs/)
+[^2]: [提供商配置指南](https://hermes-agent.nousresearch.com/docs/integrations/providers)
 
-[^2]: [Hermes Agent GitHub 仓库](https://github.com/NousResearch/hermes-agent)
+[^3]: [DeepSeek 官网](https://deepseek.com/)
 
-[^3]: [技能目录](https://hermes-agent.nousresearch.com/docs/reference/skills-catalog)
-
-[^4]: [DeepSeek 官网](https://deepseek.com/)
-
-[^5]: [OpenRouter 模型列表](https://openrouter.ai/models)
-
-[^6]: [提供商配置指南](https://hermes-agent.nousresearch.com/docs/integrations/providers)
+[^4]: [官方文档](https://hermes-agent.nousresearch.com/docs/)

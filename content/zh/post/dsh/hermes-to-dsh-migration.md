@@ -151,7 +151,7 @@ dsh 的迁移路径可以概括成一句话：**结构对齐优先，机制按�
 
 dsh 仍是 developer preview，机制会变；但只要资产是纯 markdown，搬家永远只是复制粘贴的事。[^5]
 
-[^1]: [Hermes Agent 完全指南](../ai/hermes-agent-guide.md)
+[^1]: [Hermes Agent 工作流记录](../ai/hermes-agent-guide.md)
 
 [^2]: [MCP Reference Memory 服务器](https://github.com/modelcontextprotocol/servers/tree/main/src/memory)
 
@@ -159,4 +159,4 @@ dsh 仍是 developer preview，机制会变；但只要资产是纯 markdown，�
 
 [^4]: [deepseek-harness（GitHub）](https://github.com/deepseek-ai/deepseek-harness)
 
-[^5]: [dsh 安装与首次使用](dsh-installation.md)
+[^5]: [DeepSeek Harness 入门](dsh-installation.md)

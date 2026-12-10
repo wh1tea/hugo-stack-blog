@@ -73,7 +73,7 @@ Host github.com
 
 ## git 走没走代理
 
-`GIT_CURL_VERBOSE=1` 的输出里，`Establish HTTP proxy tunnel` 表示走了代理，`Trying <IP>:443` 表示直连；完整判读见 [git 走代理的排查](../git/hermes-update-proxy.md)。
+`GIT_CURL_VERBOSE=1` 的输出里，`Establish HTTP proxy tunnel` 表示走了代理，`Trying <IP>:443` 表示直连。判读方法和 git 代理的三级优先级——URL 级 `http.https://github.com.proxy` 覆盖全局 `http.proxy`，再覆盖环境变量——见 [Hermes Agent 工作流记录](../ai/hermes-agent-guide.md) 的「更新与网络排障」一节。注意空代理值等于**明确禁用代理**，这种情况 TUN 模式也救不回来。
 
 换客户端只改变出口线路，不改变上面四层的判读方法。挑工具时注意时效：Clash for Windows 的作者已于 2023 年底停止更新并删除仓库，网上以它为标题的安装教程基本都已过期。
 

@@ -86,7 +86,7 @@ git push
 
 ## 结语
 
-VS Code 面板适合直观管理小改动，命令行适合批量与复杂操作，两者互补。容器开发的关键是同时维护 `.gitignore` 与 `.dockerignore`，避免把依赖目录推进仓库；完整命令速查见 [Git 命令速查手册](git-commands-cheatsheet.md)。
+VS Code 面板适合直观管理小改动，命令行适合批量与复杂操作，两者互补。容器开发的关键是同时维护 `.gitignore` 与 `.dockerignore`，避免把依赖目录推进仓库；完整命令速查见 [Git 常用命令速查表](git-cheat-sheet/index.md)。
 
 [^1]: [VS Code 文档 — Source Control](https://code.visualstudio.com/docs/sourcecontrol/overview)
 

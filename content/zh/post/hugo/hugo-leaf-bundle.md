@@ -56,7 +56,7 @@ Hugo 设计 Leaf Bundle 的唯一硬核动机是**页面资源（Page Resources�
 
 Leaf Bundle 并非没有代价。文章数量巨大（例如几千篇）时，它在文件系统查找和命令行搜索上会比扁平结构麻烦：
 
-- **IDE / 文件管理器**：目录树里全是名为 `index.md` 的文件。想用 VSCode `Ctrl+P` 模糊搜索 `git-commands`，扁平结构直接输入文件名即可；Leaf Bundle 必须输入文件夹名（如 `git-commands-cheatsheet`）才能定位。
+- **IDE / 文件管理器**：目录树里全是名为 `index.md` 的文件。想用 VSCode `Ctrl+P` 按文件名找文章，扁平结构直接输入文件名（如 `linux-commands-cheatsheet`）即可；Leaf Bundle 必须输入文件夹名（如 `git-cheat-sheet`）才能定位。
 - **终端 `grep`**：扁平结构 `grep -r "keyword" *.md` 很直观；Leaf Bundle 得写 `find . -name "index.md" | xargs grep "keyword"`。
 - **构建性能**：对 Hugo 编译而言，两种结构的差异微乎其微，几万篇文章的扫描时间差距在毫秒级。「查询慢」主要针对内容创作者的日常编辑体验。
 

@@ -93,6 +93,8 @@ categories:
 | 删除未跟踪文件                       | `git clean`                                                  |
 | 暂存（stash）全部已暂存和未暂存更改  | `git stash`                                                  |
 
+`reset` 和 `revert` 都能撤销提交，选哪个取决于是否已经推送：没推送过用 `git reset` 直接挪指针；已经推送、别人可能已经拉到，用 `git revert` 生成一条反向提交，历史保持线性不动。要改写已推送的历史，只能 `git push --force-with-lease`——它会先检查远端有没有你未见过的提交，比 `--force` 安全。详细场景见 [Git 撤销与修改提交历史](git-undo-and-rewrite.md)。
+
 ## 编辑历史
 
 | 场景                                 | 命令                                                         | 备注                     |
@@ -112,6 +114,30 @@ categories:
 | 显示修改过某个文件的每次提交，包括重命名之前 | `git log --follow <file>`                                       |
 | 查找添加或删除某些文本的每次提交             | `git log -G banana`                                             |
 | 显示文件每一行最后是谁修改的                 | `git blame <file>`                                              |
+
+## 常用组合
+
+平时真正高频的就这几条：
+
+```bash
+git log --oneline --graph --all   # 分支图
+git log -p                        # 带 diff 的历史
+git diff HEAD                     # 未提交的全部改动
+git show HEAD                     # 最近一次提交
+```
+
+## 命令名的来历
+
+Git 的子命令大多取自英文单词的缩写或首字母组合，记住来历比硬背选项省力：
+
+| 命令         | 来源                             |
+| ------------ | -------------------------------- |
+| `git init`   | **Init**ialize（初始化）         |
+| `git rm`     | **R**e**m**ove（删除）           |
+| `git mv`     | **M**o**v**e（移动）             |
+| `git diff`   | **Diff**erence（差异）           |
+| `git reflog` | **Ref**erence **Log**（引用日志） |
+| `git config` | **Config**uration（配置）        |
 
 ## 合并分叉的分支
 
@@ -183,7 +209,7 @@ categories:
 
 **之后：**
 
-![复制单个提交之前](cherry-pick-after.svg)
+![复制单个提交之后](cherry-pick-after.svg)
 
 ## 恢复旧文件
 
@@ -233,5 +259,19 @@ GitHub 在 **2020 年 10 月 1 日**正式将新仓库的默认分支名从 `mas
 | `.git/config`  | 本地 Git 配置    |
 | `~/.gitconfig` | 全局 Git 配置    |
 | `.gitignore`   | 要忽略的文件列表 |
+
+## 扩展阅读
+
+表格覆盖的是命令本身，完整流程和更长的排错场景在下面这些文章里：
+
+- [Git 入门：从安装到第一次推送](git-quickstart.md)
+- [GitHub SSH 认证配置指南](git-github-ssh.md)
+- [Git 撤销与修改提交历史](git-undo-and-rewrite.md)
+- [Git 取消追踪与仓库解绑](git-untrack-and-unlink.md)
+- [本地仓库推送到已有远程仓库](git-push-existing-remote.md)
+
+## 结语
+
+速查表的价值在于查得快，不在于背得全。日常八成操作集中在 `status`、`add`、`commit`、`push`、`log`、`branch`、`switch` 这七条上，其余的用到再来翻表。
 
 [^1]: [Git cheat sheet](https://git-scm.com/cheat-sheet)
