@@ -7,7 +7,7 @@ tags:
   - registry
   - typora
   - markdown
-  - productivity-tools
+  - productivity
 categories:
   - windows
 ---

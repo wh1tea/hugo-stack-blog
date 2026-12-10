@@ -7,7 +7,7 @@ tags:
   - image
   - configuration
 categories:
-  - web
+  - tutorial
 ---
 
 头像、网页配图、Logo 该存成什么格式？本文对比 WebP[^1]、PNG、JPEG 三种主流格式的压缩率、透明支持与兼容性，读完能按场景直接选型。[^2]

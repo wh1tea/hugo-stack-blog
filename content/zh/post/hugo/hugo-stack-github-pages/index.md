@@ -6,7 +6,7 @@ description: 从模板到上线：双语博客的完整搭建记录，附项目�
 tags:
   - stack
   - github-pages
-  - blogging
+  - blog
 categories:
   - hugo
 image: cover.svg

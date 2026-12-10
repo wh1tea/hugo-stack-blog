@@ -8,7 +8,7 @@ tags:
   - hash-table
   - complexity
 categories:
-  - data-structures
+  - data-structure
 ---
 
 哈希表用「M 条数据塞进 N 个桶（M > N）」把查找压到 O(1)。冲突不可避免，所有设计都围绕怎么处理冲突、以及冲突多了怎么扩容。

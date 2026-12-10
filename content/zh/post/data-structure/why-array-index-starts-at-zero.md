@@ -7,7 +7,7 @@ tags:
   - c
   - best-practices
 categories:
-  - data-structures
+  - data-structure
 ---
 
 数组下标从 0 开始，源于内存偏移量的零开销寻址，被 C 语言固化，又因 Dijkstra 的区间论证获得了数学上的辩护。

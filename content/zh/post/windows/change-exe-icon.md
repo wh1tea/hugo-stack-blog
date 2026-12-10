@@ -8,7 +8,6 @@ tags:
   - icon
   - shortcut
   - pwsh
-  - git
 categories:
   - windows
 ---

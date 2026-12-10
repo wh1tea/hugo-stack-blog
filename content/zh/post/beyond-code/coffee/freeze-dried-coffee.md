@@ -8,7 +8,6 @@ tags:
   - freeze-dried-coffee
   - buying-guide
   - taste
-  - beyond-code
 categories:
   - coffee
 ---

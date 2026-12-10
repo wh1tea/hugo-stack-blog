@@ -7,7 +7,6 @@ tags:
   - hermes-agent
   - llm
   - cli
-  - tool
   - devops
 categories:
   - ai

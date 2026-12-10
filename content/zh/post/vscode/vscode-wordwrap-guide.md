@@ -7,7 +7,7 @@ tags:
   - vscode
   - word-wrap
   - configuration
-  - editor
+  - ide
 categories:
   - devtool
 ---
