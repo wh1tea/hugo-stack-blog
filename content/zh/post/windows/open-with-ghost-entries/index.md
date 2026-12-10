@@ -14,7 +14,7 @@ categories:
 
 装完 Motrix 发现，右键 `.torrent` 文件时的「打开方式」列表长歪了：两个一模一样的 `Motrix.exe`（通用图标）、一个早就卸载掉的「夸克网盘」，而点「夸克网盘」打开的却是 Motrix。
 
-这三个毛病看着像同一件事，其实是三份互不认账的注册表记录叠在一起。下面先把「打开方式」列表的拼装规则讲清楚，再逐条对照菜单里的条目找它的来路，最后是备份、清理和验证。
+这三个毛病看着像同一件事，其实是三份互不认账的注册表记录叠在一起。理解顺序是：「打开方式」列表怎么拼装、菜单里每个条目来自哪份记录、备份与清理怎么做、改完怎么验证。
 
 ## 现象
 
@@ -96,7 +96,7 @@ HKEY_CURRENT_USER\Software\Classes\Torrent\Shell\Open\command
 
 为什么名字会留在夸克那儿？我的推断是这样：`Torrent` 是个很通用的 ProgID 名字，夸克网盘早先占用了它并写下 `FriendlyAppName`；后来 Motrix 的安装程序接管 `.torrent` 关联时覆盖了图标和命令，偏偏没覆盖这个名字。前后顺序没法从注册表里考证，但「图标命令是新的、名字是旧的」这个组合本身就说明两份安装程序改的是同一条记录。
 
-值得一提的是，`.torrent` 在 `Classes` 下的默认值原本指向这个 `Torrent`，`OpenWithProgids` 里同时列着 `Torrent` 和 `torrent_auto_file`——三条记录全在菜单里露了脸。
+`.torrent` 在 `Classes` 下的默认值原本指向这个 `Torrent`，`OpenWithProgids` 里同时列着 `Torrent` 和 `torrent_auto_file`——三条记录全在菜单里露了脸。
 
 ### 顺带：双击其实也是坏的
 
@@ -171,11 +171,13 @@ reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.to
 reg add    "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.torrent\OpenWithList" /v MRUList /d "a" /f
 ```
 
-最后两行处理的是 `OpenWithList`：`b` 是早已不存在的 `qbittorrent.exe`，删掉后把 `MRUList` 从 `ab` 改成 `a`，免得 Explorer 去找一个不存在的序号。
+后两行处理的是 `OpenWithList`：`b` 是早已不存在的 `qbittorrent.exe`，删掉后把 `MRUList` 从 `ab` 改成 `a`，免得 Explorer 去找一个不存在的序号。
 
 ### `UserChoice` 不要动
 
-`FileExts\.torrent\UserChoice` 里除了 `ProgId` 还有一个 `Hash`，这个哈希由系统按「扩展名 + ProgID + 用户的安全标识符（SID）」算出来[^1]，手工改 `ProgId` 会让哈希失效，Explorer 于是弹一次「你要如何打开这个文件」。这次故障里 `ProgId` 本身没坏（`Applications\Motrix.exe` 是对的，坏的是它背后的命令），所以保持 `UserChoice` 原样、只修命令，哈希仍然有效，也就不会多弹一次选择框。
+`FileExts\.torrent\UserChoice` 里除了 `ProgId` 还有一个 `Hash`，这个哈希由系统按「扩展名 + ProgID + 用户的安全标识符（SID）」算出来[^1]，手工改 `ProgId` 会让哈希失效，Explorer 于是弹一次「你要如何打开这个文件」。
+
+这次故障里 `ProgId` 本身没坏（`Applications\Motrix.exe` 是对的，坏的是它背后的命令），所以保持 `UserChoice` 原样、只修命令。哈希仍然有效，也就不会多弹一次选择框。
 
 ### 顺手清掉夸克残留
 
@@ -206,9 +208,11 @@ C:\Users\<username>\AppData\Local\Programs\QuarkCloudDrive\quark_cloud_drive.exe
     a          REG_SZ    Motrix.exe
 ```
 
-再看系统实际解析出来的东西。我用 `AssocQueryString` 在修复前后各查了一次同一个扩展名：修复前 `EXECUTABLE` 一项直接返回失败码 `0x800401F5`[^2]，`COMMAND` 还是 D 盘路径；修复后 `COMMAND` 是 `"C:\Users\<username>\AppData\Local\Programs\Motrix\Motrix.exe" "%1"`，`EXECUTABLE` 指向真实存在的文件，`FRIENDLYAPPNAME` 变成 `Motrix`，`DEFAULTICON` 变成 `C:\Users\<username>\AppData\Local\Programs\Motrix\Motrix.exe,0`。
+再看系统实际解析出来的东西。用 `AssocQueryString` 在修复前后各查了一次同一个扩展名：修复前 `EXECUTABLE` 一项直接返回失败码 `0x800401F5`[^2]，`COMMAND` 还是 D 盘路径。
 
-最后确认命令里的路径真的在：
+修复后 `COMMAND` 是 `"C:\Users\<username>\AppData\Local\Programs\Motrix\Motrix.exe" "%1"`，`EXECUTABLE` 指向真实存在的文件，`FRIENDLYAPPNAME` 变成 `Motrix`，`DEFAULTICON` 变成 `C:\Users\<username>\AppData\Local\Programs\Motrix\Motrix.exe,0`。
+
+再确认命令里的路径真的在：
 
 ```powershell
 Test-Path 'C:\Users\<username>\AppData\Local\Programs\Motrix\Motrix.exe'
@@ -235,7 +239,7 @@ explorer.exe
 
 回头看，这次故障的成本几乎全在「不知道菜单里的条目从哪来」。知道 `Applications`、ProgID、`FileExts` 三处各自负责什么之后，三个毛病各自归位：两个幽灵是旧路径没清，第三个是通用 ProgID 的名字没被覆盖，默认程序那一层则是被同一条死命令拖坏的。
 
-同一套思路可以用来清理任何软件的关联残留：先用 `reg query` 找到菜单里那条记录的来源，再按「exe 是否存在」判断死活，最后只删死的、只修指向错的，`UserChoice` 尽量留着。
+同一套思路可以用来清理任何软件的关联残留：先用 `reg query` 找到菜单里那条记录的来源，再按「exe 是否存在」判断死活，然后只删死的、只修指向错的，`UserChoice` 尽量留着。
 
 右键菜单本身的清理是另一个话题，之前整理过一份[如何清除右键菜单中选项](context-menu-cleanup-guide.md)，可以对照着看。
 

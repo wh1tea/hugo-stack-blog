@@ -2,7 +2,7 @@
 title: 为右键菜单“新建”添加 Markdown 文件类型
 slug: add-md-to-context-menu
 date: 2026-07-16
-description: 详细介绍了三种为 Windows 右键菜单“新建”添加 Markdown 文件类型的方法，包括手动修改注册表、一键导入 .reg 文件以及利用 Typora 自带功能，助你提升日常写作与笔记管理的效率。
+description: 让右键「新建」里出现 Markdown 文件的三种做法：手改注册表、导入 .reg、用 Typora 自带注册，附各自失效时的排查。
 tags:
   - registry
   - typora
@@ -12,9 +12,9 @@ categories:
   - windows
 ---
 
-在日常写作或笔记管理中，Markdown 已经是我最离不开的格式。无论是用 Typora 写技术文档，还是用 Obsidian 管理知识库，`.md` 文件都是绝对的主力。然而，Windows 系统的右键菜单“新建”里默认只有文本文档、Word 等常见格式，却没有 Markdown。每次新建文件后还要手动重命名后缀，着实不够优雅。
+Windows 右键菜单的“新建”里默认只有文本文档、Word 这些格式，没有 Markdown。每次新建都要手动改名加 `.md`，用久了很碍事。
 
-那么，怎么把 `.md` 文件类型也加入到右键新建菜单里呢？下面分享三种方法，从手动改注册表到一键导入 `.reg` 文件，再到 Typora 自带的“一键注册”，总有一种适合你。
+把 `.md` 加进“新建”有三种做法：手改注册表最通用、导入 `.reg` 文件最省事、Typora 自带注册最省心（但实测未必成功）。三者改的是同一处注册表，任选其一即可。
 
 ## 方法一：手动修改注册表（最通用）
 
@@ -24,7 +24,7 @@ categories:
 2. 按下 `Win + R`，输入 `regedit` 并回车，打开注册表编辑器。
 3. 在顶部地址栏粘贴或导航到：
 
-   ```bash
+   ```text
    Computer\HKEY_CLASSES_ROOT\.md
    ```
 
@@ -79,6 +79,8 @@ Typora 在较新版本中提供了图形化的注册选项，本应是最便捷�
 
 ## 结语
 
-添加右键新建 Markdown 文件后，工作流会顺畅不少——无论是快速记录灵感，还是创建新的文章草稿，都无需再手工改后缀或打开编辑器再新建。推荐先试试 `.reg` 文件，若失败再手动调整。
+三种做法的落点是同一处：`HKEY_CLASSES_ROOT\.md` 下的 `ShellNew` 键，以及 `.md` 默认值指向的那个 ProgID。所以「新建菜单里没有 Markdown」只有两种可能——`ShellNew` 没写进去，或者写进去了但当前用户没有对应权限。
+
+排查按两步走：先 `reg query HKEY_CLASSES_ROOT\.md\ShellNew` 看键在不在；在的话再看 `NullFile` 是不是字符串值。两步都没问题就重启资源管理器，让 Explorer 重新读一次。
 
 [^1]: [Windows 注册表 ShellNew 项说明](https://learn.microsoft.com/en-us/windows/win32/shell/launch)

@@ -12,9 +12,9 @@ categories:
   - windows
 ---
 
-## 引言
+Windows 自带的那个“蓝色窗口”是 **Windows PowerShell 5.1**，已停更多年。**PowerShell 7**（命令为 `pwsh`）是它的继任者：跨平台、性能更强，可与旧版并行安装，配置文件也分开放两份。
 
-你还在用 Windows 自带的“蓝色窗口”吗？那其实是 **Windows PowerShell 5.1**，一个已经停更多年的版本。**PowerShell 7**（命令为 `pwsh`）是它的继任者，跨平台、性能更强，并且能与旧版并行运行。本文带你快速了解 PowerShell 7，并整理一份实用的配置文件指南，帮你打造顺手的终端环境。非常推荐的阅读[**What is a command shell?**](https://learn.microsoft.com/en-us/powershell/utility-modules/aishell/concepts/what-is-a-command-shell?view=ps-modules)
+想先弄清 shell 是什么，可以看 [What is a command shell?](https://learn.microsoft.com/en-us/powershell/utility-modules/aishell/concepts/what-is-a-command-shell?view=ps-modules)。
 
 ## PowerShell 7 是什么
 
@@ -34,13 +34,13 @@ pwsh -NoProfile
 
 PowerShell 配置文件是在每次启动时自动执行的脚本。你可以把别名、函数、变量、模块导入等自定义内容放进去，让它们在所有会话中生效。
 
-配置文件有多个位置，`$PROFILE` 变量指向的是**当前用户、当前主机**的配置文件，通常位于：
+配置文件有多个位置，`$PROFILE` 变量指向的是当前用户、当前主机的配置文件，通常位于：
 
 ```text
 $HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1
 ```
 
-注意：PowerShell 7 和 Windows PowerShell 5.1 的配置文件**是分开存放的**，互不影响。用记事本快速编辑：
+注意：PowerShell 7 和 Windows PowerShell 5.1 的配置文件是分开存放的，互不影响。用记事本快速编辑：
 
 ```powershell
 notepad $PROFILE
@@ -50,7 +50,7 @@ notepad $PROFILE
 
 ## 一份实用的配置文件
 
-下面这份配置涵盖了 oh-my-posh 提示符、x-cmd 集成，以及一个针对 conda 的兼容性修复。
+这份配置涵盖 oh-my-posh 提示符、x-cmd 集成，以及一个针对 conda 的兼容性修复。
 
 ### oh-my-posh 提示符初始化
 
@@ -60,7 +60,7 @@ oh-my-posh 是当前最流行的 PowerShell 提示符美化工具，可以显示
 oh-my-posh init pwsh --config 'dracula' | Invoke-Expression
 ```
 
-**做了什么**：让 oh-my-posh 用指定的主题文件（`dracula`）初始化提示符。你可以换成其他主题文件，或者用 `oh-my-posh init pwsh | Invoke-Expression` 使用默认主题。`dracula`不支持`conda`补丁版教程见[此处](..\..\..\ohmyposh\terminal-theme-conda-prompt.md)
+**做了什么**：让 oh-my-posh 用指定的主题文件（`dracula`）初始化提示符。你可以换成其他主题文件，或者用 `oh-my-posh init pwsh | Invoke-Expression` 使用默认主题。`dracula` 不支持 `conda` 补丁版，教程见 [终端主题与 conda 提示符](../../../ohmyposh/terminal-theme-conda-prompt.md)。
 
 ### conda 兼容性修复（关键）
 
@@ -70,7 +70,7 @@ oh-my-posh init pwsh --config 'dracula' | Invoke-Expression
 error: argument COMMAND: invalid choice: ''
 ```
 
-**原因**：PowerShell 7.5 改变了空环境变量的传递方式。conda 内部依赖两个环境变量 `_CE_M` 和 `_CE_CONDA`，在旧版 PowerShell 中它们被设为空字符串时会被“丢弃”，但在 7.5+ 中空字符串会被**如实传递给 conda 子进程**，导致 conda 把空字符串当成命令名来解析。
+**原因**：PowerShell 7.5 改变了空环境变量的传递方式。conda 内部依赖两个环境变量 `_CE_M` 和 `_CE_CONDA`，在旧版 PowerShell 中它们被设为空字符串时会被“丢弃”，但在 7.5+ 中空字符串会被如实传给 conda 子进程，导致 conda 把空字符串当成命令名来解析。
 
 **修复**：在配置文件中加入：
 
@@ -78,7 +78,7 @@ error: argument COMMAND: invalid choice: ''
 $PSNativeCommandArgumentPassing = 'Legacy'
 ```
 
-这行设置让 PowerShell 恢复旧版的行为：**丢弃空字符串参数**，conda 就能正常工作了。
+这行设置让 PowerShell 恢复旧版的行为（丢弃空字符串参数），conda 就能正常工作了。
 
 > **更彻底的方案**：将 conda 升级到 **25.1.1 或更高版本**，该版本已官方修复此问题，不再需要这行配置。
 
@@ -99,6 +99,6 @@ $PSNativeCommandArgumentPassing = 'Legacy'
 
 ## 结语
 
-PowerShell 7 是 Windows 终端体验的一次实质升级。核心要点有三：**用 `pwsh` 启动**、**配置文件位于 `$PROFILE`**、**conda 用户注意 PowerShell 7.5 的兼容性修复**。
+从 5.1 换到 7 的收益主要在跨平台和启动速度，代价是配置文件要重写一份、conda 用户还要补一行兼容设置。
 
-如果你刚接触，建议先安装 `pwsh`，用 `pwsh -NoProfile` 体验一下默认状态，再逐步把上面的配置按需加入自己的 `$PROFILE`。
+刚开始用时不必照搬上面整份配置：先装 `pwsh`，用 `pwsh -NoProfile` 看默认状态，再把 oh-my-posh、x-cmd、conda 修复逐段加进自己的 `$PROFILE`，哪一段出问题就删掉哪一段。

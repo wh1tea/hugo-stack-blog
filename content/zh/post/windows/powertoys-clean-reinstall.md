@@ -40,7 +40,7 @@ PowerToys 的 per-user 安装主要落在两个目录：
 5. 清 `HKCU\Software\Classes\CLSID` 下指向旧目录的项，再清 `AppUserModelId` 和 `installed`。
 6. 重启一次，再装新版。
 
-顺序的关键是：**先停进程、再删 MSIX、重启 Explorer、最后删目录**。反过来容易被 DLL 占用，删到一半留下半套文件。
+顺序是关键：**先停进程、再删 MSIX、重启 Explorer、然后删目录**。反过来容易被 DLL 占用，删到一半留下半套文件。
 
 这台机器上没有 PowerToys 服务、计划任务或启动项，所以脚本不用管这三处；如果你在别的机器上做，先查一遍再删。
 

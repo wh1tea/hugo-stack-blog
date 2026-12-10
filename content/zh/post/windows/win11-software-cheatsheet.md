@@ -12,7 +12,7 @@ categories:
   - windows
 ---
 
-本文不是「必装推荐」，而是一张「电脑上有什么、分别干什么、授权怎么算」的底图。日常操作和快捷键见 [Win11 高效操作指南](win11-efficient-operations-guide.md)。
+这不是一份「必装推荐」，而是一张「电脑上有什么、分别干什么、授权怎么算」的底图。日常操作和快捷键见 [Win11 高效操作指南](win11-efficient-operations-guide.md)。
 
 读表前先约定标签：
 
@@ -163,7 +163,7 @@ Windows 默认把程序分几个地方放：
 
 ## 开发与运行环境
 
-这一组最杂：编辑器、版本控制、语言运行时、容器和 Linux 子系统都在这里。更细的分层和 PATH 说明在 [Windows 开发环境](dev-env-map.md) 里，下面只列「装了什么、干什么」。
+这一组最杂：编辑器、版本控制、语言运行时、容器和 Linux 子系统都在这里。更细的分层和 PATH 说明在 [Windows 开发环境](dev-env-map.md) 里，这里只列「装了什么、干什么」。
 
 ### 编辑器与版本控制
 
@@ -240,7 +240,7 @@ LibreSprite 单独说一句：它是 Aseprite 的开源分支，适合画 sprite
 
 ## 自己盘点一遍
 
-看完别人的清单，最好能生成自己的。下面几条命令可以直接在 PowerShell 中运行。
+看完别人的清单，最好生成自己的。这几条命令可以直接在 PowerShell 中运行。
 
 ### 用 winget 看已装软件
 
@@ -354,7 +354,9 @@ Bandizip 这次最后没升，是有意留在 6.29；Pandoc、OBS、WSL 都在�
 
 这台机器上的 PowerToys 是 0.96.1，源里最新是 0.102.3101，但 `winget install Microsoft.PowerToys` 一直返回 `No available upgrade found`。
 
-原因是 winget 只识别到三个 MSIX 右键菜单包（FileLocksmith、ImageResizer、PowerRename），都是 0.96.1；主程序在注册表里没有卸载项，`C:\Program Files\PowerToys` 也是空的。源里的 0.102.3101 安装器是 burn EXE，winget 不会把「MSIX 上下文菜单」当成「burn 主程序」来升级。这种情况只能走 Microsoft Store 或官方 `PowerToysUserSetup` 安装器。
+原因是 winget 只识别到三个 MSIX 右键菜单包（FileLocksmith、ImageResizer、PowerRename），都是 0.96.1；主程序在注册表里没有卸载项，`C:\Program Files\PowerToys` 也是空的。
+
+源里的 0.102.3101 安装器是 burn EXE，winget 不会把「MSIX 上下文菜单」当成「burn 主程序」来升级。这种情况只能走 Microsoft Store 或官方 `PowerToysUserSetup` 安装器。
 
 ### 这次学到的几条规则
 
@@ -377,4 +379,4 @@ Bandizip 这次最后没升，是有意留在 6.29；Pandoc、OBS、WSL 都在�
 - **商业使用先看许可证**。个人免费不等于商用免费，Bandizip、TeamSpeak、Unity 这类软件尤其要看清楚。
 - **备份便携目录和 `%APPDATA%` 里的配置**，重装系统时能省很多重新配置的时间。
 
-这份清单会随着机器变化继续改。下次重装时，先跑一遍上面的命令，再决定装什么。
+清单会跟着机器变化继续改。下次重装时，先跑一遍上面的命令，再决定装什么。

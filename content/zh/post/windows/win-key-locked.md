@@ -44,4 +44,4 @@ Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout' |
 
 ## 结语
 
-顺序是：先按 Fn 组合键解锁，再查 `Scancode Map`，最后排除软件劫持；三者都排除后才轮到驱动与键盘硬件。
+排查顺序：先按 Fn 组合键解锁，再查 `Scancode Map`，然后排除软件劫持；三者都排除后才轮到驱动与键盘硬件。

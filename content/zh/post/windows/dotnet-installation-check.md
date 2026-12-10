@@ -2,7 +2,7 @@
 title: .NET 安装与版本管理完全指南
 slug: dotnet-installation-check
 date: 2026-08-19T10:00:00+08:00
-description: 详解如何检查 .NET 是否已安装、管理多个版本、辨别生命周期状态，并安全升级或卸载旧版本。
+description: 检查 .NET 是否已装、读懂版本号与生命周期、多版本共存下怎么升级和卸载（含 dotnet-core-uninstall 与 global.json 锁定）。
 tags:
   - dotnet
   - sdk
@@ -11,7 +11,7 @@ categories:
   - windows
 ---
 
-本文面向有编程基础的开发者，旨在帮助你在 Windows / macOS / Linux 上快速确认 .NET 环境状态，理解版本号含义，并做出合理的升级决策。读完本文，你将能独立检查 .NET 安装、判断版本是否过时，并安全地清理旧版本。起因是台式电脑风扇出问题了需要通过[FanControl](https://getfancontrol.com/)去调控风扇，而 FanControl 需要 .NET 10的支持。
+起因是台式机风扇需要 [FanControl](https://getfancontrol.com/) 调控，而它依赖 .NET 10，才发现机器上装了一堆新旧混杂的 SDK 和运行时。下面把确认安装、读懂版本号、升级与卸载三件事串起来，命令在 Windows / macOS / Linux 上分别给出。
 
 ## 检查 .NET 是否已安装
 
@@ -63,7 +63,7 @@ dotnet --info
 
 使用包管理器（推荐）：
 
-```bash
+```text
 # Windows (winget)
 winget install Microsoft.DotNet.SDK.10
 
@@ -115,14 +115,9 @@ dotnet-core-uninstall remove --runtime 6.0.36
 
 ## 结语
 
-定期检查和更新 .NET 环境是保障开发安全和效率的基础操作。记住：
+多版本共存这件事本身不是问题，问题在「不知道自己装了什么」。SDK 装了七八个、运行时三四个，平时谁也不看，等到某个项目编译报「找不到框架」才回头翻，就得重新摸一遍版本关系。
 
-- 使用 `dotnet --list-sdks` / `--list-runtimes` 快速查看已安装版本。
-- 避免使用已停止支持的版本（如 .NET 6、7、9）。
-- 安装新版本前先备份项目，确保 `global.json` 和项目目标框架与新版本兼容。
-- 卸载旧版本时，务必确认无项目依赖，并谨慎处理 IIS 场景。
-
-现在，请运行 `dotnet --info` 查看你的环境，并根据输出采取相应行动。
+真要动手整理，容易踩的坑集中在两处：卸载前没确认项目依赖，用 `dotnet-core-uninstall` 删掉了某个仍在用的运行时；以及卸载 IIS 上跑着的站点对应的运行时，应用池直接起不来。这两类都不属于「先备份再说」能兜住的，得逐个站点、逐个 `global.json` 对一遍。
 
 [^1]: [dotnet-core-uninstall 工具](https://github.com/dotnet/cli-lab)
 
