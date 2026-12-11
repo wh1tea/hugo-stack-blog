@@ -6,7 +6,7 @@
 
     [social.params]
         icon = "brand-github"
-        
+
 [[social]]
     identifier = "codepen"
     name       = "CodePen"
@@ -14,3 +14,11 @@
 
     [social.params]
         icon = "brand-codepen"
+
+[[social]]
+    identifier = "leetcode"
+    name       = "LeetCode"
+    url        = "https://leetcode.cn/u/wangbaiquan/"
+
+    [social.params]
+        icon = "brand-leetcode"
