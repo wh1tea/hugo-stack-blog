@@ -1,6 +1,6 @@
 ---
 title: DeepSeek Harness 入门：安装、配置与核心能力
-slug: dsh-installation
+slug: dsh-guide
 date: 2026-09-07T21:30:00+08:00
 description: DeepSeek Harness（dsh）是 DeepSeek 官方开源的本地编码 Agent。从定位、桌面版与 npx 两种安装方式，到配模型、选工作目录，以及技能、计划模式、全局指令这三个最实用的能力。
 tags:
@@ -39,7 +39,7 @@ categories:
 
 桌面版是 Windows 安装包，装到 `%LOCALAPPDATA%\Programs\DeepSeek Harness`，从开始菜单启动，不依赖终端的启动命令。当前版本 0.2.2-rc.5，安装目录里的主程序约 235 MB（一个 Electron 应用）。
 
-安装包由官方渠道分发，具体下载页见 `TODO: 出处待补`。装完之后想核对版本和更新来源，看安装目录下的 `resources/app-update.yml`：更新通道是 nightly，地址 `https://download.deepseek.com/dsh-desk/feeds/win-x64/`。
+安装包从官网的 [DeepSeek Harness](https://www.deepseek.com/en/harness/) 页面下载：进页面点下载按钮，按提示装即可。
 
 ### 命令行启动（npx）
 

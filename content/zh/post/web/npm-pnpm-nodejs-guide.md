@@ -169,7 +169,7 @@ Docker 场景下这个差别被放大：镜像层里少一份重复依赖，体�
 ## 延伸阅读
 
 - [npx express-generator 快速生成 Express 项目](npx-express-generator-guide.md)：不装全局也能跑脚手架
-- [DeepSeek Harness 入门：安装、配置与核心能力](../dsh/dsh-installation.md)：Node 18+ 的另一个使用场景
+- [DeepSeek Harness 入门：安装、配置与核心能力](../dsh/dsh-guide.md)：Node 18+ 的另一个使用场景
 
 [^1]: [Node.js 官方文档](https://nodejs.org/zh-cn)
 

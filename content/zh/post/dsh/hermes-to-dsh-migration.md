@@ -159,4 +159,4 @@ dsh 仍是 developer preview，机制会变；但只要资产是纯 markdown，�
 
 [^4]: [deepseek-harness（GitHub）](https://github.com/deepseek-ai/deepseek-harness)
 
-[^5]: [DeepSeek Harness 入门](dsh-installation.md)
+[^5]: [DeepSeek Harness 入门](dsh-guide.md)

@@ -128,7 +128,7 @@ Docker Desktop 直接集成 WSL2，容器跑在 Linux 侧，速度和本地进�
 
 ### CLI Agent 处理重活
 
-真正重的工作交给跑在 WSL2 里的 CLI Agent，也就是 [DeepSeek Harness](../dsh/dsh-installation.md)。它不只是聊天，而是能执行命令、读写文件、操作 Git。
+真正重的工作交给跑在 WSL2 里的 CLI Agent，也就是 [DeepSeek Harness](../dsh/dsh-guide.md)。它不只是聊天，而是能执行命令、读写文件、操作 Git。
 
 典型工作流是在项目目录里起一个会话，用自然语言描述任务：
 
