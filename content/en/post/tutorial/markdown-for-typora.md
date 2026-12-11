@@ -6,8 +6,6 @@ description: Guide to Markdown syntax and usage in Typora, covering blocks, span
 tags:
   - markdown
   - typora
-  - obsidian
-  - vscode
 categories:
   - tutorial
 math: true
@@ -15,7 +13,7 @@ math: true
 
 ## Overview
 
-**Markdown** was created by [John Gruber](http://daringfireball.net/), with the original guide available [here](http://daringfireball.net/projects/markdown/syntax). However, its syntax varies between different parsers or editors. **Typora** uses [GitHub Flavored Markdown][GFM], and Obsidian's basic formatting syntax can be found [here](https://obsidian.md/help/syntax).
+**Markdown** was created by [John Gruber](http://daringfireball.net/), with the original guide available [here](http://daringfireball.net/projects/markdown/syntax). However, its syntax varies between different parsers or editors. **Typora** uses [GitHub Flavored Markdown][GFM], and Obsidian's basic formatting syntax can be found [here](https://obsidian.md/help/syntax).[^1]
 
 Table of Contents
 
@@ -25,7 +23,7 @@ Table of Contents
 
 ### Paragraphs and Line Breaks
 
-A paragraph is one or more consecutive lines of text. In markdown source code, paragraphs are separated by two or more blank lines. In Typora, you only need one blank line (press `Enter` once) to create a new paragraph.
+A paragraph is one or more consecutive lines of text. In markdown source code, paragraphs are separated by two or more blank lines. In Typora, you only need one blank line (press `Enter` once) to create a new paragraph.[^2]
 
 Press `Shift` + `Enter` to create a single line break. Most other markdown parsers ignore single line breaks, so to make your line breaks recognizable by other markdown parsers, you can leave two spaces at the end of a line, or insert `<br/>`.
 
@@ -197,7 +195,7 @@ Enter `[toc]` and press `Enter`. This creates a "Table of Contents" area. The TO
 
 To use this feature, first enable it in the Preferences panel. Typora supports diagrams powered by flowchart, sequence diagrams, and mermaid.js.
 
-[See here for more details](https://support.typora.io/Draw-Diagrams-With-Markdown/).
+[See here for more details](https://support.typora.io/Draw-Diagrams-With-Markdown/).[^3]
 
 ```mermaid
 graph TD;
@@ -394,22 +392,26 @@ You can embed videos using the `<video>` HTML tag. For example:
 <video src="xxx.mp4" />
 ```
 
-<video src="../../assets/audio/FurElise.ogg" controls=""></video>
+<video src="../../assets/audio/FurElise.ogg" controls=""></video>[^4]
 
 ### Other HTML Support
 
-For more details, see [here](https://support.typora.io/HTML/).
+For more details, see [here](https://support.typora.io/HTML/).[^5]
 
 [GFM]: https://help.github.com/articles/github-flavored-markdown/ "GitHub Flavored Markdown"
 
-## Reference
+## References
 
-[Markdown For Typora](https://support.typora.io/Markdown-Reference/)
+- [Mermaid diagram syntax basics](mermaid-intro.md): diagrams inside Markdown
+- [Pandoc basics: document conversion in one command](pandoc.md): turning Markdown into other formats
+- [Front Matter CMS: managing a Hugo blog in VS Code](../vscode/front-matter-cms.md): adding metadata to Markdown
 
-[Obsidian basic formatting syntax](https://obsidian.md/help/syntax)
+[^1]: [Obsidian basic formatting syntax](https://obsidian.md/help/syntax)
 
-[Quickstart for writing on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)
+[^2]: [GitHub Flavored Markdown Spec](https://github.github.com/gfm/)
 
-[CommonMark-Fundamental yet rigorous standardized grammatical norms](https://commonmark.org/)
+[^3]: [Markdown For Typora](https://support.typora.io/Markdown-Reference/)
 
-[GitHub Flavored Markdown Spec](https://github.github.com/gfm/)
+[^4]: [CommonMark-Fundamental yet rigorous standardized grammatical norms](https://commonmark.org/)
+
+[^5]: [Quickstart for writing on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)
