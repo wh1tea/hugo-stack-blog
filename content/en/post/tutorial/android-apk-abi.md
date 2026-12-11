@@ -2,7 +2,7 @@
 title: Choosing the Right ABI Variant for an Android APK
 slug: android-apk-abi
 date: 2026-09-26
-description: What arm64-v8a, armeabi-v7a, x86_64 and universal APKs mean, and which one to download for your device
+description: What arm64-v8a, armeabi-v7a, x86_64 and universal APKs mean, and which one to download for your device.
 tags:
   - android
   - apk

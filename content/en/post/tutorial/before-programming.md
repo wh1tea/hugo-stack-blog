@@ -2,7 +2,7 @@
 title: Before You Start Programming
 slug: before-programming
 date: 2025-03-16
-description: A tour of my development toolchain — terminal, WSL2, VS Code, Git, Docker and AI assistance — and a pre-flight map for anyone starting out
+description: A tour of my development toolchain — terminal, WSL2, VS Code, Git, Docker and AI assistance — and a pre-flight map for anyone starting out.
 tags:
   - windows
   - wsl

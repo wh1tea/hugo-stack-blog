@@ -2,7 +2,7 @@
 title: Building a Number Guessing Game from Scratch
 slug: number-guessing-game
 date: 2026-09-03T10:00:00+08:00
-description: From a blank file to a playable, resettable, screen-reader-friendly number guessing game, with four iterations adding the HTML structure, the styling, a closed game state and the accessibility details
+description: From a blank file to a playable, resettable, screen-reader-friendly number guessing game, with four iterations adding the HTML structure, the styling, a closed game state and the accessibility details.
 tags:
   - javascript
   - html

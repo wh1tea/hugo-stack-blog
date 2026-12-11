@@ -2,7 +2,7 @@
 title: "Git Line Endings: LF, CRLF and the Whole-file Diff Trap"
 slug: git-line-endings
 date: 2026-08-13T21:00:00+08:00
-description: What separates LF from CRLF, where a whole-file diff comes from, and why core.autocrlf=true cannot actually unify line endings in the working tree — only .gitattributes can
+description: What separates LF from CRLF, where a whole-file diff comes from, and why core.autocrlf=true cannot actually unify line endings in the working tree — only .gitattributes can.
 tags:
   - git
   - configuration

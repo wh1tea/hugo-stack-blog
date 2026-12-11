@@ -2,7 +2,7 @@
 title: "JavaScript Strict Mode and the Scope Chain: Nailing It with One Question"
 slug: javascript-strict-mode-scope
 date: 2026-09-09T16:30:00+08:00
-description: A question-and-answer walk through 'use strict' that covers how the scope chain resolves identifiers level by level, and how strict mode keeps developers away from implicit globals and other silent failures
+description: A question-and-answer walk through 'use strict' that covers how the scope chain resolves identifiers level by level, and how strict mode keeps developers away from implicit globals and other silent failures.
 tags:
   - javascript
   - strict-mode

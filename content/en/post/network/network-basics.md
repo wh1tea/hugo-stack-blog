@@ -2,7 +2,7 @@
 title: "Network basics: DNS, CGNAT, MTU and common commands"
 slug: network-basics
 date: 2026-10-03T14:29:40+08:00
-description: DNS resolution, NAT and CGNAT, CDN risk control against shared egress IPs, and MTU versus MSS — the concepts people keep conflating — with commands such as ipconfig /flushdns and a starter reading list
+description: DNS resolution, NAT and CGNAT, CDN risk control against shared egress IPs, and MTU versus MSS — the concepts people keep conflating — with commands such as ipconfig /flushdns and a starter reading list.
 tags:
   - network
   - dns

@@ -2,7 +2,7 @@
 title: How <username>.github.io Works
 slug: how-static-blog-works
 date: 2026-08-03
-description: 'From writing Markdown to going live: the full stack and mechanics behind a zero-framework static blog, and what it takes to run one yourself.'
+description: "From writing Markdown to going live: the full stack and mechanics behind a zero-framework static blog, and what it takes to run one yourself."
 tags:
   - github-pages
   - static-site

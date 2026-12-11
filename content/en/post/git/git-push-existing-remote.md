@@ -2,7 +2,7 @@
 title: Pushing a Local Project to an Existing GitHub Remote
 slug: git-push-existing-remote
 date: 2025-09-02
-description: Getting past refusing to merge unrelated histories — the complete route for joining a local repository to a remote one that already has commits
+description: Getting past refusing to merge unrelated histories — the complete route for joining a local repository to a remote one that already has commits.
 tags:
   - git
   - github

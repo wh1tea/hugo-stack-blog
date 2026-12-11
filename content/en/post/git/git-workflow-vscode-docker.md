@@ -2,7 +2,7 @@
 title: Git Workflow with VS Code and Docker
 slug: git-workflow-vscode-docker
 date: 2026-07-14
-description: Day-to-day use of the VS Code Source Control panel and GitLens, plus the Git workflow and ignore rules for a Docker and Node.js project
+description: Day-to-day use of the VS Code Source Control panel and GitLens, plus the Git workflow and ignore rules for a Docker and Node.js project.
 tags:
   - vscode
   - docker

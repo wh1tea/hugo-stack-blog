@@ -2,7 +2,7 @@
 title: "Setting up a GitHub Pages blog: the minimum viable path"
 slug: setting-up-github-io-blog
 date: 2026-05-15
-description: 'From creating the repository to the first deploy: the minimum GitHub Pages workflow — naming the repo, cloning it locally, the two content options (plain HTML or Jekyll), and how the site goes live after a push.'
+description: "From creating the repository to the first deploy: the minimum GitHub Pages workflow — naming the repo, cloning it locally, the two content options (plain HTML or Jekyll), and how the site goes live after a push."
 tags:
   - github-pages
   - blog
@@ -26,8 +26,8 @@ As soon as content is pushed, the site is live at `https://<your-username>.githu
 ## Clone it locally
 
 ```bash
-git clone https://github.com/<用户名>/<用户名>.github.io.git
-cd <用户名>.github.io
+git clone https://github.com/<your-username>/<your-username>.github.io.git
+cd <your-username>.github.io
 ```
 
 ## Put content in it
@@ -40,15 +40,15 @@ Create an `index.html` in the repository root:
 
 ```html
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>我的博客</title>
+    <title>My Blog</title>
   </head>
   <body>
     <h1>Hello, World!</h1>
-    <p>这是我的 GitHub Pages 站点。</p>
+    <p>This is my GitHub Pages site.</p>
   </body>
 </html>
 ```
@@ -66,7 +66,7 @@ The file has no content of its own; its job is to stop Pages from filtering dire
 GitHub Pages supports Jekyll natively; drop a `_config.yml` into the repository:
 
 ```yaml
-title: 我的博客
+title: My Blog
 theme: jekyll-theme-minimal
 ```
 

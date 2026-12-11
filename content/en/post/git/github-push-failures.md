@@ -2,7 +2,7 @@
 title: Troubleshooting GitHub Push Failures
 slug: github-push-failures
 date: 2026-07-23T13:57:07+08:00
-description: "Three classes of failure when git push to GitHub breaks: credentials that cannot be read, a proxy breaking the TLS handshake, and config scope misuse on a shared repository, with the full commands and fixes"
+description: "Three classes of failure when git push to GitHub breaks: credentials that cannot be read, a proxy breaking the TLS handshake, and config scope misuse on a shared repository, with the full commands and fixes."
 tags:
   - github
   - wsl

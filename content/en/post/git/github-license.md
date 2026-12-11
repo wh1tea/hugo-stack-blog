@@ -2,7 +2,7 @@
 title: Choosing an Open-Source Licence on GitHub
 slug: github-license
 date: 2025-12-07
-description: Keeping commercial use out of a personal project — CC, GPL and MIT licences compared, with a quick LICENSE template
+description: Keeping commercial use out of a personal project — CC, GPL and MIT licences compared, with a quick LICENSE template.
 tags:
   - github
   - open-source

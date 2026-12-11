@@ -2,7 +2,7 @@
 title: Untracking Files and Unlinking a Repository in Git
 slug: git-untrack-and-unlink
 date: 2025-09-04
-description: git rm --cached to stop tracking, tracking only chosen files, removing a remote association, and deleting a whole repository
+description: git rm --cached to stop tracking, tracking only chosen files, removing a remote association, and deleting a whole repository.
 tags:
   - git
   - cli

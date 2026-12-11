@@ -2,7 +2,7 @@
 title: "Git Basics: From Install to First Push"
 slug: git-quickstart
 date: 2025-09-01
-description: Starting from nothing — install Git, set your identity, initialise a repository, commit code and push it to GitHub
+description: Starting from nothing — install Git, set your identity, initialise a repository, commit code and push it to GitHub.
 tags:
   - git
   - github

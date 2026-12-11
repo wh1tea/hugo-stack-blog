@@ -1,5 +1,5 @@
 ---
-title: 'Hugo leaf bundles: what they are and when to use them'
+title: "Hugo leaf bundles: what they are and when to use them"
 slug: hugo-leaf-bundle
 date: 2026-08-16T16:00:00+00:00
 description: What a leaf bundle means, how it differs from a branch bundle, the packaging advantage for page resources, and what it costs you when you go looking for a file.

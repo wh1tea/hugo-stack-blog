@@ -2,7 +2,7 @@
 title: "Google Fonts: What the Embed Code Does and Where to Find Open-Source Fonts"
 slug: how-to-use-googel-frots-in-css-dev
 date: 2026-07-24
-description: A line-by-line breakdown of the parameters in a Google Fonts embed, plus alternative open-source font sources, the steps for swapping fonts safely, and the licensing points to watch
+description: A line-by-line breakdown of the parameters in a Google Fonts embed, plus alternative open-source font sources, the steps for swapping fonts safely, and the licensing points to watch.
 tags:
   - google-fonts
   - font

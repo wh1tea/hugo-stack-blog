@@ -2,7 +2,7 @@
 title: "Building Ball Battle from Scratch: Birth of a Pixel-Art Ball Game"
 slug: ball-battle
 date: 2026-07-30
-description: Starting from a green rectangle on a canvas and building up to a four-ball battle game with collisions, abilities and particle effects, with complete runnable code at every stage
+description: Starting from a green rectangle on a canvas and building up to a four-ball battle game with collisions, abilities and particle effects, with complete runnable code at every stage.
 tags:
   - javascript
   - canvas

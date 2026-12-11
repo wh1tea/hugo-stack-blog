@@ -2,7 +2,7 @@
 title: Undoing and Rewriting Commit History in Git
 slug: git-undo-and-rewrite
 date: 2025-09-03
-description: reset, revert, amend and rebase -i laid out in full — the recovery options once a commit has gone wrong
+description: reset, revert, amend and rebase -i laid out in full — the recovery options once a commit has gone wrong.
 tags:
   - git
   - troubleshooting

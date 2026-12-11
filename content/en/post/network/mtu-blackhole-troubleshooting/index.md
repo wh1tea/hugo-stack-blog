@@ -2,7 +2,7 @@
 title: "Page won't open but ping works: MTU black hole troubleshooting"
 slug: mtu-blackhole-troubleshooting
 date: 2026-10-02T23:54:16+08:00
-description: Some sites would not open while ping worked, TCP connected but the TLS handshake never received data. Ruling out DNS, proxy, TLS implementation, link and response size layer by layer led to a path MTU black hole, with a PowerShell script that prints the verdict
+description: Some sites would not open while ping worked, TCP connected but the TLS handshake never received data. Ruling out DNS, proxy, TLS implementation, link and response size layer by layer led to a path MTU black hole, with a PowerShell script that prints the verdict.
 tags:
   - network
   - mtu

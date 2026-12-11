@@ -2,7 +2,7 @@
 title: Building a blog with Hugo + the Stack theme + GitHub Pages
 slug: hugo-stack-github-pages
 date: 2026-08-12
-description: 'From template to live site: a complete record of building a bilingual blog, with a full walkthrough of the project structure.'
+description: "From template to live site: a complete record of building a bilingual blog, with a full walkthrough of the project structure."
 tags:
   - stack
   - github-pages

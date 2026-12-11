@@ -2,7 +2,7 @@
 title: "Slow GitHub access: find the layer first"
 slug: github-access-troubleshooting
 date: 2021-11-05T16:58:00+08:00
-description: Five commands to tell whether GitHub is failing at resolution, TCP, TLS or the application layer, plus current resolution data showing why pinning IPs in hosts goes stale
+description: Five commands to tell whether GitHub is failing at resolution, TCP, TLS or the application layer, plus current resolution data showing why pinning IPs in hosts goes stale.
 tags:
   - github
   - network

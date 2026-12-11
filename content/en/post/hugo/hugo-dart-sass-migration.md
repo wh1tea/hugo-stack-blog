@@ -1,8 +1,8 @@
 ---
-title: 'Hugo drops libsass: moving to Dart Sass'
+title: "Hugo drops libsass: moving to Dart Sass"
 slug: hugo-dart-sass-migration
 date: 2026-10-23T14:20:00+08:00
-description: 'The bare toCSS call in the theme template fires a libsass deprecation warning on every build. Override the template to use dartsass, silence only the two deprecation classes the theme triggers, and prove with a declaration-level diff that the styles are unchanged.'
+description: The bare toCSS call in the theme template fires a libsass deprecation warning on every build. Override the template to use dartsass, silence only the two deprecation classes the theme triggers, and prove with a declaration-level diff that the styles are unchanged.
 tags:
   - hugo
   - sass

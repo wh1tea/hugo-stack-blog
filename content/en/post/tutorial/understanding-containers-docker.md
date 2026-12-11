@@ -2,7 +2,7 @@
 title: "Container Basics: From LXC to Docker to Kubernetes"
 slug: understanding-containers-docker
 date: 2026-07-15
-description: From Linux Containers through Docker to Kubernetes — the core ideas behind containerisation, how the technology evolved, and when each layer is the right tool
+description: From Linux Containers through Docker to Kubernetes — the core ideas behind containerisation, how the technology evolved, and when each layer is the right tool.
 tags:
   - docker
   - containers

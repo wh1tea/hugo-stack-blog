@@ -2,7 +2,7 @@
 title: Functions, this and Arguments
 slug: js-function-and-this
 date: 2026-09-29T13:10:00+08:00
-description: The four differences between arrow functions and normal functions, the four kinds of this binding and the rule that this is decided at definition time, plus default and rest parameters and the ASI pitfall of a return on its own line
+description: The four differences between arrow functions and normal functions, the four kinds of this binding and the rule that this is decided at definition time, plus default and rest parameters and the ASI pitfall of a return on its own line.
 tags:
   - javascript
   - this

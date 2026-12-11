@@ -2,7 +2,7 @@
 title: "YAML Basics: Syntax and Pitfalls"
 slug: yaml-intro
 date: 2026-08-16T22:28:16+08:00
-description: YAML syntax, data types, lists and mappings, block scalars and the pitfalls around them, with a worked Hugo front matter example
+description: YAML syntax, data types, lists and mappings, block scalars and the pitfalls around them, with a worked Hugo front matter example.
 tags:
   - yaml
   - hugo

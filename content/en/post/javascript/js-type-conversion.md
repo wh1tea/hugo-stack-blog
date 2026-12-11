@@ -2,7 +2,7 @@
 title: JS Type Detection and Type Conversion
 slug: js-type-conversion
 date: 2026-09-28T12:45:00+08:00
-description: The seven primitive types of JS, the eight return values of typeof and three ways to detect types, plus complete rule tables for explicit and implicit conversion and the pitfalls along the way
+description: The seven primitive types of JS, the eight return values of typeof and three ways to detect types, plus complete rule tables for explicit and implicit conversion and the pitfalls along the way.
 tags:
   - javascript
   - type-coercion

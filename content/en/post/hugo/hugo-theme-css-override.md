@@ -2,7 +2,7 @@
 title: Overriding theme CSS in Hugo, and selector specificity
 slug: hugo-theme-css-override
 date: 2026-10-22T14:30:00+08:00
-description: 'A rule written into custom.scss that has no effect usually means the selector is not specific enough. Shrinking the emoji badge in the Stack theme sidebar shows the whole path: find the rule, override the CSS variable, verify the output.'
+description: "A rule written into custom.scss that has no effect usually means the selector is not specific enough. Shrinking the emoji badge in the Stack theme sidebar shows the whole path: find the rule, override the CSS variable, verify the output."
 tags:
   - hugo
   - css

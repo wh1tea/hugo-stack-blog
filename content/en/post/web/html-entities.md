@@ -2,7 +2,7 @@
 title: "HTML Entities: Reserved Characters"
 slug: html-entities
 date: 2026-08-19
-description: 'Why <, > and & have to be written as entities, when to reach for a named entity and when for a numeric one, and a cheat sheet of the ones used most often'
+description: Why <, > and & have to be written as entities, when to reach for a named entity and when for a numeric one, and a cheat sheet of the ones used most often.
 tags:
   - html
   - frontend

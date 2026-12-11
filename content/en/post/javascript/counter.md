@@ -2,7 +2,7 @@
 title: Building a Counter from Scratch
 slug: counter
 date: 2026-09-01T10:00:00+08:00
-description: Starting from a blank file, four iterations build a counter with positive and negative colouring and local storage, and ten questions then test how well you really know HTML, CSS and JavaScript
+description: Starting from a blank file, four iterations build a counter with positive and negative colouring and local storage, and ten questions then test how well you really know HTML, CSS and JavaScript.
 tags:
   - javascript
   - html

@@ -2,7 +2,7 @@
 title: Mermaid Diagram Syntax Basics
 slug: mermaid-intro
 date: 2023-06-25T20:25:00+08:00
-description: Drawing flowcharts and pie charts from code — flowchart directions, node shapes, links and subgraphs, pie syntax, and three pitfalls that break a diagram
+description: Drawing flowcharts and pie charts from code — flowchart directions, node shapes, links and subgraphs, pie syntax, and three pitfalls that break a diagram.
 tags:
   - mermaid
   - markdown

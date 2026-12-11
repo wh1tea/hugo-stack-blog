@@ -2,7 +2,7 @@
 title: "Pandoc Basics: Document Conversion in One Command"
 slug: pandoc
 date: 2024-03-21T19:39:00+08:00
-description: Core usage and high-value tricks for the Pandoc command-line converter, including East Asian line breaks, heading level shifts, media extraction and smart quotes
+description: Core usage and high-value tricks for the Pandoc command-line converter, including East Asian line breaks, heading level shifts, media extraction and smart quotes.
 tags:
   - pandoc
   - cli
