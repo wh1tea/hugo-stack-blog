@@ -2,45 +2,43 @@
 title: WSL2 Installation and Usage Guide
 slug: wsl2
 date: 2026-05-13
-description: 'From install to daily use: a complete WSL2 setup guide covering distro management, resource limits, and troubleshooting.'
+description: "From installation to daily use: a complete guide to setting up WSL2, covering distro management, resource limits, and troubleshooting the problems that actually come up."
 tags:
   - wsl
-  - wsl2
-  - linux
   - windows
 categories:
   - linux
 ---
 
-WSL (Windows Subsystem for Linux) is Microsoft's Linux compatibility layer for Windows 10/11. It lets you run Linux commands and applications natively, without a VM or dual boot. WSL2, the second generation, strikes a better balance between performance, compatibility, and resource usage.
+WSL (Windows Subsystem for Linux) is Microsoft's Linux compatibility layer for Windows 10/11: it runs Linux commands without a virtual machine and without dual booting. WSL2 swaps in a real Linux kernel, striking a better balance between performance, compatibility, and resource usage.[^1]
 
-This guide is for developers with some programming background. It covers installing WSL2, initial setup, resource limits, and troubleshooting. After reading, you'll have a working Linux development environment on Windows.
+The difference between WSL1 and WSL2 is not just a version number — one translates system calls, the other is a lightweight VM. Pick wrong and you walk straight into file I/O and network behavior problems. What follows covers the choice first, then installation, initial setup, resource limits, and troubleshooting.
 
-## WSL1 or WSL2?
+## WSL1 or WSL2
 
-Released with Windows 10 in 2019, WSL2's core improvement is architectural: WSL1 translates Linux syscalls into Windows syscalls with partial compatibility, while WSL2 runs in a lightweight VM with a real Linux kernel and full syscall support.
+WSL2 shipped with Windows 10 in 2019. The core improvement: WSL1 translates Linux system calls into Windows system calls through a translation layer and is only partially compatible, while WSL2 runs in a lightweight VM on a real Linux kernel and offers full system call compatibility.
 
-| Dimension          | WSL1                     | WSL2                      | Traditional VM |
-| :----------------- | :----------------------- | :------------------------ | :------------- |
-| Linux kernel       | None (translation layer) | Full kernel               | Full kernel    |
-| Syscalls           | Partial                  | Full                      | Full           |
-| Linux dir I/O      | Slow                     | 3-5x faster               | Fast           |
-| Windows dir access | Fast                     | Slower (cross-filesystem) | Slow           |
-| Memory usage       | Low                      | Moderate (lightweight VM) | High           |
-| Startup            | Fast                     | Seconds                   | Slow           |
+| Dimension          | WSL1                | WSL2                    | Traditional VM |
+| :----------------- | :------------------ | :---------------------- | :------------- |
+| Linux kernel       | None (translation layer) | Full kernel        | Full kernel    |
+| System calls       | Partial             | Full                    | Full           |
+| Linux directory I/O | Slow               | 3-5x faster             | Fast           |
+| Access to Windows directories | Fast     | Slightly slower (cross-filesystem) | Slow |
+| Memory usage       | Low                 | Slightly higher         | High           |
+| Boot speed         | Fast                | Seconds                 | Slow           |
 
-WSL2 can be up to 20x faster than WSL1 when extracting tar archives, and roughly 2-5x faster for operations like `git clone`. It also supports GPU acceleration and Linux GUI apps.
+WSL2 extracts tar archives up to 20 times faster than WSL1, runs operations like `git clone` roughly 2-5 times faster, and also supports GPU acceleration and Linux GUI applications.
 
-> Verdict: WSL2 is the better choice in almost every scenario. If you frequently access files on Windows drives, you may keep WSL1 for a specific distro.
+> Verdict: pick WSL2 for the vast majority of cases. If you frequently access files in Windows directories, consider keeping WSL1 for a specific distro.
 
 ## Installation
 
 ### Prerequisites
 
-- Windows 10 version 2004 (build 19041) or later, or Windows 11
-- CPU with virtualization enabled (Intel VT-x / AMD-V)
+- OS version: Windows 10 2004 (build 19041) or later, or Windows 11
+- CPU: virtualization supported and enabled (Intel VT-x / AMD-V)
 
-> Tip: Press `Win + R`, type `winver`, and press Enter to check your Windows version.
+> Tip: press `Win + R`, type `winver`, and press Enter to check your OS version.
 
 ### One-command install (recommended)
 
@@ -50,40 +48,40 @@ Open PowerShell or Windows Terminal as administrator:
 wsl --install
 ```
 
-This enables WSL and the Virtual Machine Platform, installs the latest kernel, sets WSL2 as the default, and installs Ubuntu. Restart your computer afterwards.
+The command enables the WSL and Virtual Machine Platform components, installs the latest kernel, sets WSL2 as the default, and installs Ubuntu. Restart the computer afterwards.[^2]
 
-### Install another distro
+### Install other distros
 
 ```powershell
 wsl --list --online        # list available distros
 wsl --install -d Debian    # install a specific one
 ```
 
-| Option           | Description                                    |
-| :--------------- | :--------------------------------------------- |
-| `--distribution` | Distro name                                    |
-| `--no-launch`    | Don't launch after install                     |
-| `--web-download` | Download from the web, not the Microsoft Store |
-| `--location`     | Custom install directory                       |
+| Option           | Description                              |
+| :--------------- | :--------------------------------------- |
+| `--distribution` | Distro name                              |
+| `--no-launch`    | Do not launch automatically after install |
+| `--web-download` | Download from the web instead of the Microsoft Store |
+| `--location`     | Custom install directory                 |
 
 ### Manual install (alternative)
 
-If `wsl --install` is unavailable:
+When `wsl --install` is unavailable:
 
-1. Press `Win + R`, type `appwiz.cpl`, and open "Turn Windows features on or off"
-2. Enable "Windows Subsystem for Linux" and "Virtual Machine Platform", then restart
-3. Run `wsl --set-default-version 2` in an admin PowerShell
-4. Install your distro from the Microsoft Store
+1. Press `Win + R`, type `appwiz.cpl`, press Enter, and click "Turn Windows features on or off"
+2. Tick "Windows Subsystem for Linux" and "Virtual Machine Platform", then restart
+3. In an administrator PowerShell, run `wsl --set-default-version 2`
+4. Install the distro you need from the Microsoft Store[^3]
 
 ## Initial setup
 
 ### Username and password
 
-The first launch prompts you to create a Linux username and password. This account is independent of your Windows account and has `sudo` privileges by default.
+The first launch of a distro prompts you to create a Linux username and password. That account is independent of your Windows account and has `sudo` permission by default.
 
-> Note: the screen shows nothing while typing the password — that's normal security behavior.
+> Note: nothing appears on screen while you type the password — that is normal security behavior.
 
-Forgot your password? Enter as root from PowerShell and reset it:
+If you forget the password, enter as root from PowerShell and reset it:
 
 ```powershell
 wsl -u root
@@ -91,7 +89,7 @@ wsl -u root
 ```
 
 ```bash
-ls /home # View usernames
+ls /home # list user names
 passwd <username>
 ```
 
@@ -102,7 +100,7 @@ sudo apt update
 sudo apt upgrade -y
 ```
 
-### Switch to a faster mirror (China users)
+### Switch the package mirror (users in China)
 
 ```bash
 bash <(curl -sSL https://linuxmirrors.cn/main.sh)
@@ -110,83 +108,90 @@ bash <(curl -sSL https://linuxmirrors.cn/main.sh)
 
 ### Install Windows Terminal
 
-Install "Windows Terminal" from the Microsoft Store for multi-tab management of WSL, PowerShell, and CMD. Set Ubuntu as the default profile for the best experience.
+Install "Windows Terminal" from the Microsoft Store to manage WSL / PowerShell / CMD in tabs. Setting Ubuntu as the default profile is recommended.[^4]
 
-## Limiting resources
+## Resource limits
 
-WSL2 can use up to 80% of your physical memory by default. Limit it via `%UserProfile%\.wslconfig` (that is, `C:\Users\<username>\.wslconfig`):
+By default WSL2 can take up to 80% of your physical memory. Cap it in `%UserProfile%\.wslconfig` (that is `C:\Users\<username>\.wslconfig`):
 
 ```ini
 [wsl2]
-memory=8GB                # max memory
-processors=4              # CPU cores
-swap=4GB                  # swap size
+memory=8GB                # maximum memory
+processors=4              # CPU core count
+swap=4GB                  # swap partition size
 localhostForwarding=true  # localhost forwarding
 ```
 
-> Tip: run `wsl --shutdown` to fully stop WSL, wait about 8 seconds, then start again for changes to take effect.
+> Tip: after editing, run `wsl --shutdown` to shut down completely; it takes effect once WSL starts again about 8 seconds later.
 
 ## Common commands
 
-### WSL management (run in PowerShell / CMD)
+### WSL management commands (run in PowerShell / CMD)
 
-| Command                            | Description                                 |
-| :--------------------------------- | :------------------------------------------ |
-| `wsl --status`                     | Show WSL status and default version         |
-| `wsl -l -v`                        | List distros and their versions             |
-| `wsl` / `wsl -d <distro>`          | Launch the default or a specific distro     |
-| `wsl -t <distro>`                  | Terminate a distro                          |
-| `wsl --shutdown`                   | Shut down all WSL instances                 |
-| `wsl --set-default-version 2`      | Set WSL2 as default                         |
-| `wsl --set-version <distro> 2`     | Convert a distro to WSL2                    |
-| `wsl --update`                     | Update the WSL kernel                       |
-| `wsl --unregister <distro>`        | Uninstall a distro (removes its filesystem) |
-| `wsl --export <distro> <file.tar>` | Export a distro as a tar backup             |
+| Command                            | Description                                  |
+| :--------------------------------- | :------------------------------------------- |
+| `wsl --status`                     | Show WSL status and default version          |
+| `wsl -l -v`                        | List distros and their versions              |
+| `wsl` / `wsl -d <distro>`          | Launch the default or a specific distro      |
+| `wsl -t <distro>`                  | Terminate a specific distro                  |
+| `wsl --shutdown`                   | Terminate all WSL instances and VMs          |
+| `wsl --set-default-version 2`      | Set WSL2 as the default                      |
+| `wsl --set-version <distro> 2`     | Convert a distro to WSL2                     |
+| `wsl --update`                     | Update the WSL kernel                        |
+| `wsl --unregister <distro>`        | Uninstall a distro (deletes the root filesystem) |
+| `wsl --export <distro> <file.tar>` | Export as a tar backup                       |
 
-### Linux basics (run inside WSL)
+### Basic Linux commands (run inside a WSL terminal)
 
 | Command    | Description                       |
 | :--------- | :-------------------------------- |
 | `uname -a` | Kernel version and architecture   |
-| `df -h`    | Disk space usage                  |
+| `df -h`    | Disk space                        |
 | `free -h`  | Memory usage                      |
-| `pwd`      | Current working directory         |
+| `pwd`      | Current directory                 |
 | `ls -lah`  | List all files (including hidden) |
 
-## Troubleshooting
+## FAQ
 
-**Q: "Command not recognized" or install fails?**
-Make sure virtualization is enabled in BIOS (Intel VT-x / AMD-V) and that WSL and the Virtual Machine Platform features are turned on.
+**Q: The command is not recognized, or the install fails?**
+Confirm virtualization is enabled in the BIOS (Intel VT-x / AMD-V) and check that the WSL and Virtual Machine Platform features are on.
 
 **Q: `wsl --list --online` cannot fetch the list?**
-Usually a network issue (cannot reach `raw.githubusercontent.com`). Change your DNS or configure a proxy.
+Usually a network problem (no access to `raw.githubusercontent.com`). Change the DNS or configure a proxy.
 
 **Q: WSL2 uses too much memory?**
-Limit memory and CPU with `.wslconfig`, as described above.
+Limit memory and CPU through `.wslconfig`, as described above.
 
-**Q: Cannot use a proxy in WSL2?**
-WSL2 uses NAT networking and is isolated from the host. Enable mirrored networking in `.wslconfig`:
+**Q: WSL2 cannot use a proxy?**
+The default WSL2 NAT network is isolated from the host. Enable mirrored networking in `.wslconfig`:
 
 ```ini
 [wsl2]
 networkingMode=mirrored
 ```
 
-Or set proxy environment variables manually inside WSL.
+Or set the proxy environment variables manually inside WSL.
 
 ## Conclusion
 
-WSL2 lets Windows developers use a full Linux environment without a VM or dual boot. Core recommendations:
+What WSL2 is worth is turning "I need a Linux" from a chore into one command. Only three things really shape daily use: install with `wsl --install` rather than enabling features by hand (skip it and you are on your own with component versions); use Windows Terminal rather than conhost (copy-paste, split panes, and font rendering are all the latter's weak spots); and cap resources explicitly with `.wslconfig` (the default eats half your memory, and `vmmem` climbing to several GB is routine).
 
-- Use `wsl --install` for a one-command setup
-- Install Windows Terminal for a better experience
-- Cap resource usage with `.wslconfig`
-- Switch to a faster mirror if you're in China
+In a domestic network environment there is one extra step: switch the package mirror, or `apt` crawls along at tens of KB/s.[^5]
+
+Cross-filesystem performance is the last thing that is easy to overlook — keep projects under `/home`, not under `/mnt/c`. The latter goes over the 9P protocol, and small file reads and writes are an order of magnitude slower.
 
 ## References
 
-- [Microsoft Learn - Set up a WSL development environment](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
-- [Microsoft Learn - Compare WSL versions](https://learn.microsoft.com/en-us/windows/wsl/compare-versions)
-- [Microsoft Learn - Advanced settings configuration in WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)
-- [Ubuntu - Install Ubuntu on WSL 2](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2)
-- [Linux Mirrors - one-command mirror switch](https://linuxmirrors.cn/)
+- [Linux command cheatsheet](linux-commands-cheatsheet.md): the Linux commands you use most
+- [PowerShell 7 introduction and setup](../windows/pwsh/pwsh-intro/index.md): the command line on the Windows side
+- [Git line endings: LF, CRLF, and the whole-file diff pitfall](../git/git-line-endings.md): line endings across filesystems
+
+[^1]: [Microsoft Learn - Set up a WSL development environment](https://learn.microsoft.com/zh-cn/windows/wsl/setup/environment)
+
+[^2]: [Ubuntu - Install Ubuntu on WSL 2](https://ubuntu.com/tutorials/install-ubuntu-on-wsl2)
+
+[^3]: [Microsoft Learn - Comparing WSL versions](https://learn.microsoft.com/zh-cn/windows/wsl/compare-versions)
+
+[^4]: [Microsoft Learn - Advanced settings configuration in WSL](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config)
+
+[^5]: [Linux Mirrors - one-command mirror switch](https://linuxmirrors.cn/)
