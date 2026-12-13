@@ -231,7 +231,7 @@ The Docker and Dev Containers sections are really the same thing: put the Node e
 ## References
 
 - [Getting started with npm, pnpm and Node.js](npm-pnpm-nodejs-guide.md): choosing a package manager
-- [Troubleshooting HTTP 4xx status codes: 403, 404, 405, 429](http-4xx-error.md): the status codes that show up once it is running
+- [Troubleshooting HTTP 4xx status codes: 403, 404, 405, 429](./http-4xx-error.md): the status codes that show up once it is running
 - [Git workflow: VS Code and Docker integration](../git/git-workflow-vscode-docker.md): reproducing an environment with Dev Containers
 
 [^1]: [npx documentation](https://docs.npmjs.com/cli/v9/commands/npx)

@@ -231,7 +231,7 @@ Docker 和 Dev Containers 那两节本质上是同一件事——把 Node 环境
 ## 延伸阅读
 
 - [npm、pnpm 与 Node.js 入门指南](npm-pnpm-nodejs-guide.md)：包管理器怎么选
-- [HTTP 4xx 状态码排查指南：403、404、405、429](http-4xx-error.md)：跑起来之后的状态码
+- [HTTP 4xx 状态码排查指南：403、404、405、429](./http-4xx-error.md)：跑起来之后的状态码
 - [Git 开发工作流：VS Code 与 Docker 集成](../git/git-workflow-vscode-docker.md)：用 Dev Containers 复现环境
 
 [^1]: [npx 文档](https://docs.npmjs.com/cli/v9/commands/npx)
