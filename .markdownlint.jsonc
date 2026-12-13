@@ -1,0 +1,55 @@
+// markdownlint 配置 —— 让编辑器的「保存时格式化」与 ~/.dsh/githooks 的 pre-commit 钩子行为一致。
+//
+// 背景：VS Code 的 markdownlint 扩展把「全部可修规则」都注册成 fix-all，Format Document /
+// formatOnSave 会一次跑完。其中几条会把文章内容改坏，所以在两处同时关掉：
+//   钩子里的 MD_CONFIG_BASE（format-staged.mjs）与本文件，改一处记得改另一处。
+//
+// 关掉的规则与原因（都是本仓库实测过的）：
+//   MD060 表格对齐    —— 本站表格是「表头不补空格、表体补空格」的混搭，任何 style 都会
+//                        把整表压成紧凑形式（全站 1668 处）
+//   MD034 裸 URL      —— 会把紧跟在 URL 后的 [^2] 脚注引用吞进 autolink，
+//                        dotnet-installation-check 那篇的脚注会被直接毁掉
+//   MD049 强调符号    —— *文本* 会被强制改成 _文本_
+//   MD029 列表编号    —— 有序列表会从 1. 重新编号，2./3. 被改成 1./2.
+//   MD038 code span 内空格 —— 会吃掉反引号里的前导空格
+//   MD013 行长度      —— 中英混排 + 长表格，5600+ 处误报
+//   MD033 内联 HTML   —— 本站大量 <iframe> / <br>
+//   MD036 / MD024 / MD025 / MD026 / MD028 / MD039 / MD040 / MD044 / MD046 / MD048 /
+//   MD050 / MD052 / MD053 / MD059 / MD004 / MD007 —— 文档风格取舍或必误报，
+//                       且其中 MD052/MD053 会重排脚注定义块
+//
+// 留下的规则只做「改空白、不改渲染结果」的修整：行尾空格、硬 tab、连续空行、
+// 列表符后空格、围栏/列表前后空行、文件末换行。渲染结果不变，diff 也读得懂。
+{
+  "MD004": false,
+  "MD007": false,
+  "MD013": false,
+  "MD024": false,
+  "MD025": false,
+  "MD026": false,
+  "MD028": false,
+  "MD029": false,
+  "MD033": false,
+  "MD034": false,
+  "MD036": false,
+  "MD038": false,
+  "MD039": false,
+  "MD040": false,
+  "MD044": false,
+  "MD046": false,
+  "MD048": false,
+  "MD049": false,
+  "MD050": false,
+  "MD052": false,
+  "MD053": false,
+  "MD059": false,
+  "MD060": false,
+
+  "MD009": { "br_spaces": 2, "strict": false },
+  "MD010": { "code_blocks": false },
+  "MD012": { "maximum": 1 },
+  "MD030": { "ul_single": 1, "ol_single": 1, "ul_multi": 1, "ol_multi": 1 },
+  "MD031": true,
+  "MD032": true,
+  "MD047": true,
+}
