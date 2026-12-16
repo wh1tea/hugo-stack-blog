@@ -1,8 +1,8 @@
 ---
-title: Global and Project-Level Git Ignore Configuration
+title: "Git Ignore Configuration: Global, Project and Repository-Local"
 slug: git-ignore-config
 date: 2026-11-22
-description: Split ignore rules between a global core.excludesFile and the repository .gitignore, with config snippets to copy and ways to verify them
+description: Split ignore rules across the repository .gitignore, the local .git/info/exclude and a global core.excludesFile, with snippets to copy and ways to verify them
 tags:
   - git
   - configuration
@@ -11,14 +11,17 @@ categories:
   - git
 ---
 
-Splitting ignore rules across two files is the least fussy arrangement over time: rules **tied to your machine** go in a global ignore file configured once for every repository, while rules **tied to the project output** go in the repository's `.gitignore` and travel with the code. Git applies both sets, and a project-level `!` rule can re-include a file matched by a global rule.
+Three layers of ignore files cover almost every case: rules **shared with the team** belong in the repository's `.gitignore`, rules that **apply to this repository but only to you** belong in `.git/info/exclude`, and rules **tied to your machine** belong in a global file configured once for every repository. Git applies all three, and a project-level `!` rule can re-include a file matched by a global rule.
 
 ## Division of responsibilities
 
 | Location | What goes there | Why |
 | :--- | :--- | :--- |
+| Project `.gitignore` | Dependencies, build output, environment files, toolchain artifacts, logs and databases | Shared with the team, evolves with the project and must be versioned in the repository |
+| Repository-local `.git/info/exclude` | Personal notes, local debug scripts and one-off temporary directories for this repository only | Affects just this working copy and is never committed, so it neither pollutes team rules nor widens global ones |
 | Global `~/.gitignore_global` (`core.excludesFile`) | Private tool directories, editor swap files, OS metadata, local temporary backups | Tied to your machine, uniform across repositories, nothing to share with the team |
-| Project `.gitignore` | Dependencies, build output, environment files, toolchain artifacts, logs and databases | Needs differ per project and the list must evolve with the repository |
+
+All three sets apply at once. When rules compete for the same path, the precedence order is the project `.gitignore`, then `.git/info/exclude`, then the global `core.excludesFile`; within one file, the last matching pattern wins.
 
 ## Global ignores: personal environment
 
@@ -164,13 +167,27 @@ logs/
 
 The IDE rule has to be `.vscode/*`, not `.vscode/`: Git cannot re-include files whose parent directory is already excluded, so only excluding the directory contents lets the later `!` exceptions work. Drop rules such as `build/` if the project does not actually produce that directory.
 
+## Repository-local ignores: for your eyes only
+
+`.git/info/exclude` lives inside the Git metadata directory. It is never versioned and never travels with `git clone`, so it only affects the current repository. The pattern syntax is identical to `.gitignore`, and the file is the right home for files that should be ignored in this repository but nowhere else: personal notes, local debug scripts, a log directory that exists only on this machine, or an IDE setting you do not want to impose on the team.
+
+```bash
+# Locate the exclude file; the path may differ in worktrees and submodules
+git rev-parse --git-path info/exclude
+
+# Append a rule for this repository only
+echo 'scratch-notes.md' >> "$(git rev-parse --git-path info/exclude)"
+```
+
+Note that `git rev-parse --git-path` prints a path relative to the current directory when run from a subdirectory (for example `../.git/info/exclude`), so wrapping it in `$(...)` is the safe way to use it. Changes take effect immediately with no extra configuration. Like `.gitignore`, `!` rules in `.git/info/exclude` can override a global rule, but cannot re-include a file whose parent directory is excluded. One more thing: because the file is local, it cannot protect secrets or encode team conventions — `.env` still belongs in the project-level `.gitignore`.
+
 ## Verifying and troubleshooting
 
 ```bash
-git check-ignore -v .DS_Store .env.local node_modules .vscode/settings.json
+git check-ignore -v .DS_Store .env.local node_modules .vscode/settings.json scratch-notes.md
 ```
 
-Each `-v` line has the form `source:line:pattern<TAB>path`. A normal pattern match means the file is ignored; `.vscode/settings.json` matches the `!` exception line, which means it is not ignored — running `git check-ignore` on that path alone without `-v` prints nothing (exit status 1 means no path was ignored; 0 means at least one was).
+Each `-v` line has the form `source:line:pattern<TAB>path`; the first column names the layer that matched — `.gitignore`, `.git/info/exclude` or the global path. A normal pattern match means the file is ignored; `.vscode/settings.json` matches the `!` exception line, which means it is not ignored — running `git check-ignore` on that path alone without `-v` prints nothing (exit status 1 means no path was ignored; 0 means at least one was).
 
 Ignore rules never apply retroactively to tracked files. A file that has already been staged or committed has to be removed from the index first, keeping the local copy:
 
@@ -180,7 +197,7 @@ git rm -r --cached <file>
 
 ## Conclusion
 
-Which layer a rule belongs to depends on what it describes: this machine or this project. Rules that hold across machines and repositories go global; rules that must evolve with the code and serve the team go in the project. Files that may contain secrets, `.env` above all, always stay in the project-level file, because that contract is shared by everyone working in the repository.
+Which layer a rule belongs to depends on who it is for: rules the whole team must follow and that evolve with the code go in the project `.gitignore`; rules that are specific to this repository but matter only to you go in `.git/info/exclude`; rules that hold on any machine and in any repository go global. Files that may contain secrets, `.env` above all, always stay in the project-level file, because that contract is shared by everyone working in the repository.
 
 ## References
 
