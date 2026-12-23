@@ -42,14 +42,14 @@ categories:
 | 进行一次提交                                 | `git commit -m 'message'`  |
 | 提交所有未暂存的更改                         | `git commit -am 'message'` |
 
-## 在分支间切换
+## 分支操作
 
 | 场景                       | 命令                                                         |
 | -------------------------- | ------------------------------------------------------------ |
-| 切换分支                   | `git switch <branch>`<br>或<br>`git checkout <branch>`       |
 | 创建分支                   | `git switch -c <branch>`<br>或<br>`git checkout -b <branch>` |
 | 列出分支                   | `git branch`                                                 |
 | 按最近提交时间排序列出分支 | `git branch --sort=-committerdate`                           |
+| 切换分支                   | `git switch <branch>`<br>或<br>`git checkout <branch>`       |
 | 删除分支                   | `git branch -d <branch>`                                     |
 | 强制删除分支               | `git branch -D <branch>`                                     |
 
@@ -85,13 +85,13 @@ categories:
 
 ## 丢弃你的更改
 
-| 场景                                 | 命令                                                         |
-| ------------------------------------ | ------------------------------------------------------------ |
-| 删除某个文件的未暂存更改             | `git restore <file>`<br>或<br>`git checkout <file>`          |
+| 场景                                 | 命令                                                                         |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| 删除某个文件的未暂存更改             | `git restore <file>`<br>或<br>`git checkout <file>`                          |
 | 删除某个文件的全部已暂存和未暂存更改 | `git restore --staged --worktree <file>`<br>或<br>`git checkout HEAD <file>` |
-| 删除全部已暂存和未暂存更改           | `git reset --hard`<br>或<br>`git restore --staged --worktree .` |
-| 删除未跟踪文件                       | `git clean`                                                  |
-| 暂存（stash）全部已暂存和未暂存更改  | `git stash`                                                  |
+| 删除全部已暂存和未暂存更改           | `git reset --hard`<br>或<br>`git restore --staged --worktree .`              |
+| 删除未跟踪文件                       | `git clean`                                                                  |
+| 暂存（stash）全部已暂存和未暂存更改  | `git stash`                                                                  |
 
 `reset` 和 `revert` 都能撤销提交，选哪个取决于是否已经推送。没推送过就用 `git reset` 直接挪指针，改坏了还能靠 `reflog` 找回。
 
@@ -99,13 +99,13 @@ categories:
 
 ## 编辑历史
 
-| 场景                                 | 命令                                                         | 备注                     |
-| ------------------------------------ | ------------------------------------------------------------ | ------------------------ |
-| 回退最近一次提交（保持工作目录不变） | `git reset HEAD^`                                            | `git reset --soft HEAD^` |
-| 将最近 5 次提交压缩为一次            | `git rebase -i HEAD~5`<br>然后将需与上一提交合并的提交的 `pick` 改为 `fixup` |                          |
-| 撤销首个提交                         | `git update-ref -d HEAD`                                     |                          |
+| 场景                                 | 命令                                                                                                     | 备注                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 回退最近一次提交（保持工作目录不变） | `git reset HEAD^`                                                                                        | `git reset --soft HEAD^` |
+| 将最近 5 次提交压缩为一次            | `git rebase -i HEAD~5`<br>然后将需与上一提交合并的提交的 `pick` 改为 `fixup`                             |                          |
+| 撤销首个提交                         | `git update-ref -d HEAD`                                                                                 |                          |
 | 撤销失败的 rebase                    | `git reflog BRANCHNAME`<br>在 reflog 中手动找到正确的提交 ID 后，再运行：<br>`git reset --hard <commit>` |                          |
-| 修改提交信息（或添加忘记的文件）     | `git commit --amend`                                         |                          |
+| 修改提交信息（或添加忘记的文件）     | `git commit --amend`                                                                                     |                          |
 
 ## 代码考古
 
@@ -128,18 +128,29 @@ git diff HEAD                     # 未提交的全部改动
 git show HEAD                     # 最近一次提交
 ```
 
+开临时分支回头查看上一版代码 -> 切回主分支 -> 删掉临时分支（忘记分支使用`git branch`来确定）
+
+```bash
+git checkout -b temp-branch HEAD~1
+# review code...
+git checkout -
+git branch -d temp-branch
+```
+
+*(注：将 `HEAD~1` 替换为具体的 `Commit ID`，即可回退到任意指定的历史版本)*
+
 ## 命令名的来历
 
 Git 的子命令大多取自英文单词的缩写或首字母组合，记住来历比硬背选项省力：
 
-| 命令         | 来源                             |
-| ------------ | -------------------------------- |
-| `git init`   | **Init**ialize（初始化）         |
-| `git rm`     | **R**e**m**ove（删除）           |
-| `git mv`     | **M**o**v**e（移动）             |
-| `git diff`   | **Diff**erence（差异）           |
+| 命令         | 来源                              |
+| ------------ | --------------------------------- |
+| `git init`   | **Init**ialize（初始化）          |
+| `git rm`     | **R**e**m**ove（删除）            |
+| `git mv`     | **M**o**v**e（移动）              |
+| `git diff`   | **Diff**erence（差异）            |
 | `git reflog` | **Ref**erence **Log**（引用日志） |
-| `git config` | **Config**uration（配置）        |
+| `git config` | **Config**uration（配置）         |
 
 ## 合并分叉的分支
 
@@ -265,7 +276,6 @@ GitHub 在 **2020 年 10 月 1 日**正式将新仓库的默认分支名从 `mas
 ## 扩展阅读
 
 表格覆盖的是命令本身，完整流程和更长的排错场景在这里：
-
 
 - [Git 入门：从安装到第一次推送](git-quickstart.md)
 - [GitHub SSH 认证配置指南](git-github-ssh.md)

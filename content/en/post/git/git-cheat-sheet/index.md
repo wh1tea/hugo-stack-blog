@@ -42,14 +42,14 @@ Translated and reorganised from the official git-scm cheat sheet[^1].
 | Make a commit | `git commit -m 'message'` |
 | Commit all unstaged changes | `git commit -am 'message'` |
 
-## Switching between branches
+## Branch operations
 
 | Task | Command |
 | -------------------------- | ------------------------------------------------------------ |
-| Switch branches | `git switch <branch>`<br>or<br>`git checkout <branch>` |
 | Create a branch | `git switch -c <branch>`<br>or<br>`git checkout -b <branch>` |
 | List branches | `git branch` |
 | List branches sorted by most recent commit | `git branch --sort=-committerdate` |
+| Switch branches | `git switch <branch>`<br>or<br>`git checkout <branch>` |
 | Delete a branch | `git branch -d <branch>` |
 | Force-delete a branch | `git branch -D <branch>` |
 
@@ -127,6 +127,17 @@ git log -p                        # History with diffs
 git diff HEAD                     # All uncommitted changes
 git show HEAD                     # The latest commit
 ```
+
+Create a temporary branch to review the previous version of the code, switch back to the main branch, then delete the temporary branch (use `git branch` if you forget the branch name):
+
+```bash
+git checkout -b temp-branch HEAD~1
+# review code...
+git checkout -
+git branch -d temp-branch
+```
+
+*(Note: replace `HEAD~1` with a specific `Commit ID` to go back to any given historical version.)*
 
 ## Where the command names come from
 
@@ -265,7 +276,6 @@ On **1 October 2020** GitHub officially changed the default branch name for new 
 ## References
 
 The tables cover the commands themselves; the full workflows and longer troubleshooting scenarios are here:
-
 
 - [Git Basics: From Install to First Push](git-quickstart.md)
 - [Configuring GitHub SSH Authentication](git-github-ssh.md)
