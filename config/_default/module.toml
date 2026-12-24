@@ -14,15 +14,3 @@
 
     [mounts.sites.matrix]
         languages = ["en"]
-
-[[mounts]]
-    source = "content/private"
-    target = "content"
-    files = [
-        "! _templates/**",
-        "! archives/**",
-        "! README.md",
-    ]
-
-    [mounts.sites.matrix]
-        languages = ["private"]

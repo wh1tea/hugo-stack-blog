@@ -12,7 +12,6 @@ Desktop.ini
 assets/jsconfig.json
 
 # Local dev
-_devlog/
 .workbuddy/
 
 # Obsidian
@@ -27,10 +26,6 @@ frontmatter.json
 # Editor
 .vscode/
 *.code-workspace
-
-# Private (never committed)
-/content/private/
-/config/_default/menu.private.toml
 
 # PDFs
 *.pdf

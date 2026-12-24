@@ -25,13 +25,3 @@
 
     [en.params.sidebar]
         subtitle = "Memento mori"
-
-[private]
-    weight     = 3
-    label      = "Private"
-    title      = "Wh1tea's Blog"
-    contentDir = "content/private"
-    locale     = "zh-cn"
-
-    [private.params.sidebar]
-        subtitle = "hi~ヾ(≧▽≦*)o"
