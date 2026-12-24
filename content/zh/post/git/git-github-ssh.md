@@ -2,7 +2,7 @@
 title: GitHub SSH 认证配置指南
 slug: git-github-ssh
 date: 2025-09-05
-description: 生成 SSH 密钥、启动 ssh-agent、上传公钥，彻底解决 Permission denied (publickey)
+description: git remote set-url origin git@github.com:username/repository.git
 tags:
   - github
   - ssh
@@ -10,7 +10,7 @@ categories:
   - git
 ---
 
-GitHub 早已禁用密码认证，用 HTTPS 方式推送会直接报 `Authentication failed`，即使输对密码也不行。换成 SSH 密钥后可以永久免密推送，代价是每台机器要生成一次密钥、上传一次公钥。
+GitHub 早已禁用密码认证，用 HTTPS 方式推送会直接报 `Authentication failed`，即使输对密码也不行。换成 SSH 密钥后可以永久免密推送，代价是每台机器要生成一次密钥、上传一次公钥。下文通过生成 SSH 密钥、启动 ssh-agent、上传公钥，彻底解决 Permission denied (publickey)。
 
 ## 检查并生成密钥
 
@@ -65,18 +65,14 @@ ssh -T git@github.com
 
 ```bash
 git remote -v
-```
-
-若是 HTTPS 格式，改为 SSH：
-
-```bash
-git remote set-url origin git@github.com:your-username/your-repository.git
+# 若是 HTTPS 格式，改为 SSH：
+git remote set-url origin git@github.com:username/repository.git
 ```
 
 没有远程关联的新仓库则直接添加：
 
 ```bash
-git remote add origin git@github.com:your-username/your-repository.git
+git remote add origin git@github.com:username/repository.git
 git push -u origin main
 ```
 

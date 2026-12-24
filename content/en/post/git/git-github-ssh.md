@@ -2,7 +2,7 @@
 title: Configuring GitHub SSH Authentication
 slug: git-github-ssh
 date: 2025-09-05
-description: Generate an SSH key, start ssh-agent and upload the public key to put Permission denied (publickey) behind you for good.
+description: git remote set-url origin git@github.com:username/repository.git
 tags:
   - github
   - ssh
@@ -10,7 +10,7 @@ categories:
   - git
 ---
 
-GitHub disabled password authentication long ago, so pushing over HTTPS fails outright with `Authentication failed` even when the password is right. An SSH key gives you password-free pushes from then on; the price is generating a key and uploading the public half once per machine.
+GitHub disabled password authentication long ago, so pushing over HTTPS fails outright with `Authentication failed` even when the password is right. An SSH key gives you password-free pushes from then on; the price is generating a key and uploading the public half once per machine. The steps below — generating an SSH key, starting ssh-agent and uploading the public key — put `Permission denied (publickey)` behind you for good.
 
 ## Check for an existing key, then generate one
 
@@ -65,18 +65,14 @@ Check the remote address of an existing repository:
 
 ```bash
 git remote -v
-```
-
-If it is in HTTPS form, change it to SSH:
-
-```bash
-git remote set-url origin git@github.com:your-username/your-repository.git
+# If it is HTTPS format, change it to SSH:
+git remote set-url origin git@github.com:username/repository.git
 ```
 
 A new repository with no remote attached gets one added directly:
 
 ```bash
-git remote add origin git@github.com:your-username/your-repository.git
+git remote add origin git@github.com:username/repository.git
 git push -u origin main
 ```
 
