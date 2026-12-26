@@ -131,10 +131,12 @@ git show HEAD                     # 最近一次提交
 开临时分支回头查看上一版代码 -> 切回主分支 -> 删掉临时分支（忘记分支使用`git branch`来确定）
 
 ```bash
-git checkout -b temp-branch HEAD~1
+git switch -c <new-branch> HEAD~1
 # review code...
-git checkout -
-git branch -d temp-branch
+git switch - && git branch -d <new-branch>
+# Git before 2.23
+git checkout -b temp HEAD~1
+git checkout - && git branch -d <new-branch>
 ```
 
 *(注：将 `HEAD~1` 替换为具体的 `Commit ID`，即可回退到任意指定的历史版本)*

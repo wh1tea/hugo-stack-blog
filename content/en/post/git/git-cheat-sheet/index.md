@@ -131,10 +131,12 @@ git show HEAD                     # The latest commit
 Create a temporary branch to review the previous version of the code, switch back to the main branch, then delete the temporary branch (use `git branch` if you forget the branch name):
 
 ```bash
-git checkout -b temp-branch HEAD~1
+git switch -c <new-branch> HEAD~1
 # review code...
-git checkout -
-git branch -d temp-branch
+git switch - && git branch -d <new-branch>
+# Git before 2.23
+git checkout -b temp HEAD~1
+git checkout - && git branch -d <new-branch>
 ```
 
 *(Note: replace `HEAD~1` with a specific `Commit ID` to go back to any given historical version.)*
